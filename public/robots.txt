@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Host: https://www.votagency.info.az
+Sitemap: https://www.votagency.info.az/sitemap.xml

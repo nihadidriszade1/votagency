@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOT Agency | İnnovativ Rəqəmsal Həllər</title>
+    <style>
+        :root {
+            /* Dəniz dərinliyi və Kiber/Texnologiya Neon rəngləri */
+            --primary-bg: #031124; 
+            --secondary-bg: #061a35;
+            --neon-cyan: #00f0ff;
+            --neon-blue: #0066ff;
+            --neon-purple: #bc13fe;
+            --text-main: #e0f2fe; 
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(0, 240, 255, 0.05);
+            --glass-border: rgba(0, 240, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            /* Kodlama / Matrix-vari tor arxa fonu */
+            background-image: 
+                radial-gradient(circle at 15% 30%, rgba(188, 19, 254, 0.15), transparent 30%),
+                radial-gradient(circle at 85% 70%, rgba(0, 240, 255, 0.15), transparent 30%),
+                linear-gradient(rgba(3, 17, 36, 0.9), rgba(3, 17, 36, 0.9)),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 240, 255, 0.03) 2px, rgba(0, 240, 255, 0.03) 4px);
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(3, 17, 36, 0.85);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-blue);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        /* Ümumi 3D Düymə Stili */
+        .btn-3d {
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            color: #fff;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 0 #3a0ca3, 0 10px 20px rgba(188, 19, 254, 0.4);
+            transition: all 0.15s ease;
+            position: relative;
+            outline: none;
+        }
+
+        .btn-3d:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0 #3a0ca3, 0 4px 10px rgba(188, 19, 254, 0.4);
+        }
+
+        /* --- Hero Section YENİ FON (3D KİBER ŞƏBƏKƏ / DƏRİNLİK) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            margin-top: 80px;
+            perspective: 1000px;
+            position: relative;
+            /* Dərinlik verən 3D Kiber Hörümçək Toru / Abstrakt Network Fonu */
+            background: radial-gradient(circle at center, rgba(3, 17, 36, 0.4) 0%, var(--primary-bg) 100%), 
+                        url('https://images.unsplash.com/photo-1614729939124-03290b5609ce?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
+            background-attachment: fixed;
+        }
+        
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(3, 17, 36, 0.6); /* Mətni oxunaqlı etmək üçün qaranlıq qat */
+            z-index: 1;
+        }
+
+        .hero-content {
+            transform-style: preserve-3d;
+            animation: float 6s ease-in-out infinite;
+            z-index: 2;
+            position: relative;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotateX(2deg) rotateY(-2deg); }
+            50% { transform: translateY(-15px) rotateX(-2deg) rotateY(2deg); }
+            100% { transform: translateY(0px) rotateX(2deg) rotateY(-2deg); }
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #fff;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            line-height: 1.6;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+        }
+
+        /* --- XİDMƏTLƏR --- */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(188, 19, 254, 0.5);
+        }
+
+        .services { padding: 5rem 5%; }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .service-item {
+            background: var(--secondary-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .service-item:hover {
+            transform: translateX(10px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3), inset 0 0 10px rgba(0, 240, 255, 0.1);
+        }
+
+        .service-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .service-item h3 span { color: var(--neon-cyan); font-size: 1.2rem; font-weight: bold; }
+
+        .service-tags {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+        }
+
+        .tag {
+            background: rgba(0, 240, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: var(--neon-cyan);
+        }
+
+        /* --- PORTFEL BÖLMƏSİ --- */
+        .portfolio {
+            padding: 5rem 5%;
+            background: linear-gradient(to bottom, var(--primary-bg), var(--secondary-bg));
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .portfolio-header { text-align: center; margin-bottom: 3rem; }
+        .portfolio-header h2 {
+            font-size: 3.5rem; text-transform: uppercase;
+            background: linear-gradient(90deg, #fff, var(--text-muted));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+        }
+
+        .filters {
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 15px;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            background: var(--secondary-bg);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            font-weight: 600; font-size: 0.9rem;
+            cursor: pointer; transition: all 0.15s;
+            box-shadow: 0 4px 0 #020b18, 0 5px 10px rgba(0,0,0,0.5);
+        }
+
+        .filter-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #020b18, 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .filter-btn.active {
+            background: var(--neon-blue);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 4px 0 #003380, 0 0 15px rgba(0, 240, 255, 0.5);
+            color: #fff; text-shadow: 0 0 5px #fff;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .port-item {
+            background: var(--secondary-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px; overflow: hidden;
+            transition: 0.4s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            display: flex; flex-direction: column;
+        }
+
+        .port-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-purple);
+            box-shadow: 0 15px 40px rgba(188, 19, 254, 0.3);
+        }
+
+        .port-img-area {
+            width: 100%; height: 250px;
+            background: repeating-linear-gradient(45deg, rgba(0,240,255,0.05), rgba(0,240,255,0.05) 10px, transparent 10px, transparent 20px);
+            display: flex; align-items: center; justify-content: center;
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--neon-cyan); font-weight: bold; letter-spacing: 1px;
+            position: relative;
+        }
+        
+        .port-img-area::after {
+            content: '[ FOTO BURA ƏLAVƏ EDİLƏCƏK ]';
+            position: absolute;
+            background: rgba(0,0,0,0.6); padding: 10px 20px; border-radius: 5px;
+            border: 1px dashed var(--neon-cyan);
+        }
+
+        .port-info { padding: 1.5rem; flex-grow: 1; }
+        .port-info h4 { font-size: 1.5rem; margin-bottom: 10px; color: #fff; }
+        .port-info p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }
+
+        /* --- BİZİM HAQQIMIZDA / DƏYƏRLƏRİMİZ --- */
+        .about {
+            padding: 5rem 5%;
+            background: var(--primary-bg);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: var(--secondary-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--neon-purple);
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 15px 30px rgba(0,240,255,0.2);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .value-card h4 { margin-bottom: 1rem; font-size: 1.3rem; color: #fff; }
+        .value-card h4 span { color: var(--text-muted); margin-right: 10px; }
+        .value-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+
+        /* --- YARADICILIQ PORTFELİ MƏTNİ --- */
+        .creative-text {
+            padding: 6rem 10%;
+            background: var(--primary-bg);
+            text-align: center;
+            position: relative;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .creative-text::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(188, 19, 254, 0.05) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .creative-text h2 { font-size: 3rem; margin-bottom: 1rem; color: #fff; }
+        .creative-text h3 { font-size: 1.3rem; margin-bottom: 3rem; color: var(--neon-cyan); font-weight: normal; }
+        .creative-text p {
+            font-size: 1.1rem; color: var(--text-main); margin-bottom: 1.5rem; line-height: 1.8;
+            max-width: 900px; margin-left: auto; margin-right: auto;
+        }
+
+        .career-btn {
+            margin-top: 3rem;
+            background: transparent; color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 12px 24px; border-radius: 30px;
+            font-size: 0.9rem; letter-spacing: 1px; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 15px;
+            transition: 0.3s;
+        }
+        .career-btn:hover { border-color: var(--neon-purple); background: rgba(188, 19, 254, 0.1); }
+        .career-btn .arrow {
+            width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--neon-purple);
+            display: flex; align-items: center; justify-content: center; color: var(--neon-purple);
+        }
+
+        /* --- KOMANDAMIZ --- */
+        .team-section {
+            padding: 5rem 5%;
+            background: linear-gradient(to top, var(--secondary-bg), var(--primary-bg));
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .team-grid {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .team-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            min-width: 300px;
+            backdrop-filter: blur(10px);
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 240, 255, 0.05);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2);
+        }
+
+        .team-avatar {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-bg);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 1.5rem; color: #fff;
+        }
+
+        .ceo-avatar-glow { border: 2px solid var(--neon-cyan); box-shadow: 0 0 15px var(--neon-cyan); }
+        .cto-avatar-glow { border: 2px solid var(--neon-purple); box-shadow: 0 0 15px var(--neon-purple); }
+
+        .team-info h4 { font-size: 1.3rem; color: #fff; margin-bottom: 5px; }
+        .role-cyan { color: var(--neon-cyan); font-weight: bold; letter-spacing: 1px; font-size: 0.9rem;}
+        .role-purple { color: var(--neon-purple); font-weight: bold; letter-spacing: 1px; font-size: 0.9rem;}
+
+        /* --- ƏLAQƏ FORMU --- */
+        .contact-section {
+            padding: 6rem 10%;
+            background: var(--secondary-bg);
+            border-top: 1px solid var(--glass-border);
+        }
+        
+        .contact-section h2 { font-size: 3.5rem; color: #fff; margin-bottom: 3rem; max-width: 800px;}
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-group { position: relative; }
+        .form-group.full { grid-column: 1 / -1; }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 1.2rem;
+            color: #fff; font-size: 1.1rem;
+            border-radius: 4px; outline: none; transition: 0.3s;
+        }
+
+        .contact-form textarea { resize: vertical; min-height: 200px; }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .form-footer {
+            grid-column: 1 / -1;
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 1rem; flex-wrap: wrap; gap: 2rem;
+        }
+
+        .checkbox-group {
+            display: flex; gap: 15px; align-items: flex-start; color: var(--text-muted); font-size: 0.95rem; max-width: 600px;
+        }
+        .checkbox-group input { width: 20px; height: 20px; margin-top: 4px; cursor: pointer; accent-color: var(--neon-purple);}
+        .checkbox-group a { color: #ff3366; text-decoration: none; }
+
+        .submit-btn {
+            background: #b0b0b0; color: #fff; border: none;
+            padding: 15px 40px; font-size: 1rem; font-weight: bold; letter-spacing: 1px;
+            cursor: pointer; transition: 0.3s;
+            clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 100%, 0 100%);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        .submit-btn:hover { background: #fff; color: #000; transform: translateY(-2px); }
+
+        /* --- SAĞ KÜNCDƏKİ SABİT (FLOATING) ƏLAQƏ PANELİ --- */
+        .floating-contact {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 15px;
+            z-index: 9999;
+        }
+
+        .float-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-bg);
+            border: 2px solid var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-cyan);
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+
+        .float-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--neon-cyan);
+            background: var(--neon-cyan);
+            color: #000;
+        }
+
+        .float-icon svg { width: 22px; height: 22px; fill: currentColor; }
+
+        .float-btn {
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(188, 19, 254, 0.4);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid transparent;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--neon-purple);
+            border-color: #fff;
+        }
+
+
+        /* --- XİDMƏT MODAL POPUP --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(2, 5, 10, 0.85); backdrop-filter: blur(15px);
+            z-index: 2000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.5s ease; perspective: 1200px;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        .modal-content {
+            background: linear-gradient(135deg, var(--secondary-bg), #110526);
+            width: 85%; max-width: 1000px; border-radius: 20px; padding: 3rem;
+            border: 1px solid var(--neon-cyan);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 0 40px rgba(0, 240, 255, 0.2);
+            transform: rotateX(25deg) translateY(50px) scale(0.9);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.6s; position: relative;
+        }
+        .modal-overlay.active .modal-content { transform: rotateX(0deg) translateY(0) scale(1); }
+        .close-btn { position: absolute; top: 20px; right: 25px; font-size: 2.5rem; color: #fff; cursor: pointer; transition: 0.3s; background: none; border: none; }
+        .close-btn:hover { color: #ff3366; transform: rotate(90deg); text-shadow: 0 0 10px #ff3366;}
+        
+        .modal-title { font-size: 3rem; margin-bottom: 1rem; color: #fff; }
+        .modal-tags { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 2rem; }
+        .modal-tags .tag { font-size: 1rem; border-color: var(--neon-purple); color: var(--neon-purple); }
+        .modal-desc { font-size: 1.2rem; line-height: 1.6; color: #e2e8f0; }
+        .modal-bullets { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
+        .bullet-item { display: flex; align-items: center; gap: 15px; font-size: 1.1rem; font-weight: 600; color: #fff;}
+        .bullet-icon { min-width: 28px; height: 28px; background: var(--neon-cyan); color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;}
+        .modal-btn { margin-top: 2rem; background: transparent; color: var(--neon-cyan); border: 2px solid var(--neon-cyan); padding: 12px 30px; font-weight: bold; cursor: pointer; display: inline-flex; transition: 0.3s; }
+        .modal-btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 15px var(--neon-cyan);}
+
+        /* --- KOMANDA (CV) MODAL --- */
+        .team-modal-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3rem;
+            margin-top: 1rem;
+        }
+        .team-photo-placeholder {
+            width: 100%; height: 350px; background: rgba(0, 240, 255, 0.05);
+            border: 2px dashed var(--neon-cyan); border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-muted); text-align: center; padding: 20px;
+        }
+        .team-modal-details h2 { font-size: 2.5rem; color: #fff; margin-bottom: 5px; }
+        .team-modal-details h4 { font-size: 1.2rem; margin-bottom: 20px; }
+        .team-modal-cv {
+            background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px;
+            border-left: 3px solid var(--neon-purple); color: var(--text-main);
+            line-height: 1.7; font-size: 1.05rem; min-height: 250px;
+        }
+
+        footer { background: #01060e; padding: 3rem 5%; border-top: 1px solid var(--neon-blue); text-align: center;}
+        .footer-content { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+        @media (max-width: 768px) {
+            .services-container, .contact-form, .modal-bullets, .team-modal-layout { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+            .portfolio-header h2, .creative-text h2, .contact-section h2 { font-size: 2.2rem; }
+            .team-photo-placeholder { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">VOT Agency</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Ana Səhifə</a></li>
+                <li><a href="#services">Xidmətlər</a></li>
+                <li><a href="#portfolio">Portfel</a></li>
+                <li><a href="#team">Komanda</a></li>
+                <li><a href="#contact">Əlaqə</a></li>
+            </ul>
+        </nav>
+        <button class="btn-3d" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Layihə Sifarişi</button>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Rəqəmsal Dərinliyə Səyahət</h1>
+            <p>Kompüter elmləri, mürəkkəb kodlama arxitekturası və AI avtomatlaşdırma həlləri ilə biznesinizi gələcəyə daşıyın. İnnovativ veb və mobil texnologiyalarla sərhədləri aşın.</p>
+            <button class="btn-3d" onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})" style="padding: 15px 35px; font-size: 1.1rem;">Daha Çox Kəşf Et</button>
+        </div>
+    </section>
+
+    <div class="floating-contact">
+        <a href="tel:+994000000000" class="float-icon" title="Zəng et">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </a>
+        <a href="https://wa.me/994000000000" class="float-icon" target="_blank" title="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.06c-1.46 0-2.88-.39-4.14-1.14l-.3-.18-3.08.81.82-3-.2-.32c-.82-1.28-1.25-2.77-1.25-4.32 0-4.5 3.66-8.15 8.15-8.15s8.15 3.66 8.15 8.15-3.66 8.16-8.15 8.16zm4.47-6.1c-.25-.12-1.45-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.63.8-.78.96-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.45-1.37-1.7-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.32-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31s-.85.83-.85 2.03.87 2.37.99 2.53c.12.16 1.72 2.63 4.17 3.68.58.25 1.04.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.45-.59 1.65-1.16.2-.57.2-.1.14-.12z"/></svg>
+        </a>
+        <a href="https://instagram.com/" class="float-icon" target="_blank" title="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        </a>
+        <div class="float-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+            Layihə sifarişi
+        </div>
+    </div>
+
+    <section class="services" id="services">
+        <h2 class="section-title">KOMPLEKS VEB & MOBİL DEVELOPMENT</h2>
+        <div class="services-container">
+            <div style="display: flex; align-items: center; justify-content: center; perspective: 1000px;">
+                <div style="width: 100%; height: 500px; background: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop') center/cover; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,240,255,0.3); transform: rotateY(15deg) rotateX(5deg); border: 2px solid var(--neon-blue); display: flex; align-items: center; justify-content: center; position: relative;">
+                    <div style="position: absolute; inset: 0; background: rgba(3, 17, 36, 0.6); border-radius: 20px;"></div>
+                    <h2 style="text-align: center; color: #fff; z-index: 1; text-shadow: 0 0 10px var(--neon-cyan);">İnteraktiv Sistem<br><span style="font-size: 1rem; color: var(--neon-cyan); font-weight: normal;">Xidmətlərdən birinə klikləyin</span></h2>
+                </div>
+            </div>
+            
+            <div class="services-list">
+                <div class="service-item" onclick="openModal(1)"><h3><span>01/</span> Saytların Hazırlanması</h3><div class="service-tags"><span class="tag">Frontend</span> <span class="tag">Backend</span> <span class="tag">React</span> <span class="tag">Node.js</span></div></div>
+                <div class="service-item" onclick="openModal(2)"><h3><span>02/</span> Korporativ Saytlar</h3><div class="service-tags"><span class="tag">B2B</span> <span class="tag">Tibb və Təhsil</span> <span class="tag">Turizm</span></div></div>
+                <div class="service-item" onclick="openModal(3)"><h3><span>03/</span> Elektron Ticarət Mağazaları</h3><div class="service-tags"><span class="tag">E-commerce</span> <span class="tag">B2C</span></div></div>
+                <div class="service-item" onclick="openModal(4)"><h3><span>04/</span> Android & iOS Apps</h3><div class="service-tags"><span class="tag">Mobil Həllər</span> <span class="tag">Cross-Platform</span></div></div>
+                <div class="service-item" onclick="openModal(5)"><h3><span>05/</span> UX/UI Design & Prototyping</h3><div class="service-tags"><span class="tag">Figma</span> <span class="tag">Wireframing</span></div></div>
+                <div class="service-item" onclick="openModal(6)"><h3><span>06/</span> AdWords/Yandex.Direct</h3><div class="service-tags"><span class="tag">Axtarış motoru</span> <span class="tag">Reklam opt.</span></div></div>
+                <div class="service-item" onclick="openModal(7)"><h3><span>07/</span> Server & Texniki Dəstək</h3><div class="service-tags"><span class="tag">Server İdarəetmə</span> <span class="tag">Cloud Xidmətləri</span></div></div>
+                <div class="service-item" onclick="openModal(8)" style="border-left: 3px solid var(--neon-purple);"><h3><span>08/</span> Süni İntellekt Avtomatlaşdırmaları</h3><div class="service-tags"><span class="tag">Make.com</span> <span class="tag">OpenAI API</span> <span class="tag">n8n</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+        <div class="portfolio-header">
+            <h2>İnnovativ, Çeşidli, Təsir Göstərən.</h2>
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterData('all')">Bütün layihələr</button>
+                <button class="filter-btn" onclick="filterData('korporativ')">Korporativ</button>
+                <button class="filter-btn" onclick="filterData('e-commerce')">E-kommersiya</button>
+                <button class="filter-btn" onclick="filterData('uxui')">UX/UI dizayn</button>
+                <button class="filter-btn" onclick="filterData('texniki')">Texniki dəstək</button>
+                <button class="filter-btn" onclick="filterData('error')">Error və bugların aradan qaldırılması</button>
+            </div>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+            <div class="port-item korporativ">
+                <div class="port-img-area"></div>
+                <div class="port-info">
+                    <h4>Baku Fond Birjası (Nümunə)</h4>
+                    <p>Korporativ sektor üçün yüksək təhlükəsizlikli və məlumatların vizualizasiyası ilə təchiz olunmuş platformanın inşası.</p>
+                </div>
+            </div>
+            
+            <div class="port-item e-commerce">
+                <div class="port-img-area"></div>
+                <div class="port-info">
+                    <h4>Məhsul Satış Platforması</h4>
+                    <p>B2C elektron ticarət ehtiyacları üçün sürətli, inteqrasiya olunmuş ödəmə sisteminə malik mobil uyğun vebsayt.</p>
+                </div>
+            </div>
+
+            <div class="port-item uxui error">
+                <div class="port-img-area"></div>
+                <div class="port-info">
+                    <h4>Sistem Yenilənməsi & UI Dizayn</h4>
+                    <p>Köhnəlmiş tətbiqin interfeysinin müasir standartlara uyğun yenidən qurulması və mövcud arxitektura xətalarının (bug-ların) təmizlənməsi.</p>
+                </div>
+            </div>
+            
+            <div class="port-item texniki korporativ">
+                <div class="port-img-area"></div>
+                <div class="port-info">
+                    <h4>Davamlı Texniki Dəstək</h4>
+                    <p>Böyük həcmli məlumat bazalarının idarə olunması və server optimizasiyası layihəsi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2 class="section-title">BİZİM HAQQIMIZDA / DƏYƏRLƏRİMİZ</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <h4><span>01</span> Möhtəşəm Nəticələr üçün Yaradıcılıq</h4>
+                <p>Hər bir iş prosesində və hər bir layihədə innovativ və effektiv yolları tətbiq edirik.</p>
+            </div>
+            <div class="value-card">
+                <h4><span>02</span> Misilsiz Unikallıq</h4>
+                <p>Müştərilərimizin gözləntilərini aşan, elit və fərqli dizayn yanaşmasına diqqət yetiririk.</p>
+            </div>
+            <div class="value-card">
+                <h4><span>03</span> Dürüstlük və Şəffaflıq</h4>
+                <p>Müştərilərimiz və tərəfdaşlarımız ilə əlaqələrimizdə hər zaman dürüstlük əsasdır.</p>
+            </div>
+            <div class="value-card">
+                <h4><span>04</span> Əməkdaşlıq və Məsuliyyət</h4>
+                <p>Komanda daxilində və müştərilərimizlə güclü sinergiya yaradaraq nəticəyə zəmanət veririk.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="creative-text">
+        <h2>Yaradıcılıq Portfelimizə Baxın</h2>
+        <h3>İnnovasiyanın Uçuş Aldığı Yer</h3>
+        <p>Bizim yaradıcı portfelimiz, müştərilərimizin maraqlı və fərqli ideyalarını həyata keçirməkdə olan bacarığımızın bir təzahürüdür. Hər bir layihədə, texnologiya sahəsində üstün bacarığa sahib komandamız, müştərilərimizə unikal və diqqət çəkici dizaynlar təklif etməkdədir.</p>
+        <p>Şirkətimizin keyfiyyət və yaradıcılıq prinsipləri altında əhatə olunan portfelimiz, müxtəlif sahələrdə təcrübəyə sahib olduğumuzu və müştərilərimizin istəklərinə uyğun şəkildə xidmət etdiyimizi nümayiş etdirir.</p>
+        <p>Bizim yaradıcı portfelimizə nəzər yetirin və bizimlə əlaqə saxlayın, çünki birgə nailiyyətlər əldə etməyə hazırıq.</p>
+        
+        <button class="career-btn" onclick="document.getElementById('team').scrollIntoView({behavior: 'smooth'})">
+            BİZİMLƏ TANIŞ OL
+            <span class="arrow">&#x2197;</span>
+        </button>
+    </section>
+
+    <section class="team-section" id="team">
+        <h2 class="section-title">KOMANDAMIZ</h2>
+        <div class="team-grid">
+            <div class="team-card" onclick="openTeamModal('ceo')">
+                <div class="team-avatar ceo-avatar-glow">TN</div>
+                <div class="team-info">
+                    <h4>Tamerlan Nəsrullayev</h4>
+                    <p class="role-cyan">CEO & FOUNDER</p>
+                </div>
+            </div>
+            <div class="team-card" onclick="openTeamModal('cto')">
+                <div class="team-avatar cto-avatar-glow">RS</div>
+                <div class="team-info">
+                    <h4>Rafiq Səfərov</h4>
+                    <p class="role-purple">CTO</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2>İşinizi inkişaf etdirmək üçün bizimlə əməkdaşlıq edin</h2>
+        
+        <div class="contact-form">
+            <div class="form-group"><input type="text" placeholder="Ad*"></div>
+            <div class="form-group"><input type="email" placeholder="E-poçt*"></div>
+            <div class="form-group"><input type="tel" placeholder="Telefon*"></div>
+            <div class="form-group"><input type="text" placeholder="Şirkət"></div>
+            
+            <div class="form-group full">
+                <textarea placeholder="Mesaj*"></textarea>
+            </div>
+            
+            <div class="form-footer">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="privacy">
+                    <label for="privacy">Zəhmət olmasa razılaşma və bəyannamənizi göstərmək üçün qutunu işarələyin. Ətraflı məlumat üçün zəhmət olmasa bizim <a href="#">məxfilik siyasətimizə</a> baxın.</label>
+                </div>
+                <button class="submit-btn btn-3d">MESAJ GÖNDƏR</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="serviceModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('serviceModal')">&times;</button>
+            <div class="modal-title-area">
+                <h2 class="modal-title" id="modalTitle">Başlıq</h2>
+                <div class="modal-tags" id="modalTags"></div>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc" id="modalDesc">Mətn</p>
+                <div class="modal-bullets" id="modalBullets"></div>
+                <div>
+                    <button class="modal-btn" onclick="closeModal('serviceModal'); document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">BİZƏ SUAL VERİN &#x2197;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="teamModal">
+        <div class="modal-content" style="max-width: 1100px;">
+            <button class="close-btn" onclick="closeModal('teamModal')">&times;</button>
+            <div class="team-modal-layout">
+                <div class="team-photo-placeholder">[ ŞƏKİL BURA ƏLAVƏ EDİLƏCƏK ]</div>
+                <div class="team-modal-details">
+                    <h2 id="teamModalName">Ad Soyad</h2>
+                    <h4 id="teamModalTitle">Vəzifə</h4>
+                    <div class="team-modal-cv" id="teamModalDesc">
+                        <p>CV və Portfolio məlumatları bura yazılacaq...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h2 class="logo" style="font-size: 1.5rem; text-shadow: none;">VOT Agency</h2>
+            <p style="color: var(--text-muted); margin-top: 5px;">İnnovativ rəqəmsal həllər mərkəzi. Bütün hüquqlar qorunur &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        const serviceData = {
+            1: {
+                title: "Saytların hazırlanması",
+                tags: ["Frontend", "Backend", "React", "PHP", "Javascript", "jQuery", "Laravel", "Wordpress"],
+                desc: "Biz geniş funksionallığa və responsiv interfeysə malik veb proqramlar və xidmətlər yaradırıq, həmçinin müəssisələrin idarə edilməsi və avtomatlaşdırılması üçün sistemlər tətbiq edirik.",
+                bullets: ["Unikal ehtiyacları ödəmək üçün xüsusi həllər", "Effektiv istifadəçi təcrübəsi üçün responsiv dizayn", "SEO standartlarına uyğun veb saytlar", "Davamlı texniki dəstək xidməti"]
+            },
+            2: {
+                title: "Korporativ saytlar",
+                tags: ["Texnologiya və İT Xidmətləri", "Maliyyə Xidmətləri və Bankçılıq", "Səhiyyə və Tibbi Xidmətlər", "Qonaqpərvərlik və Turizm", "Peşəkar Xidmətlər və Konsaltinq", "Təhsil və Online Tədris", "İstehsal və Sənaye", "Pərakəndə və İstehlak Malları"],
+                desc: "Biz hər bir korporativ vebsaytı sahənizin unikal ehtiyaclarına və məqsədlərinə uyğunlaşdırırıq. Veb inkişafı və innovativ texnologiyalar sahəsində təcrübəmizlə biznesinizi rəqəmsal aləmdə güclü təsir göstərmək üçün inkişaf etdiririk.",
+                bullets: ["Cəlbedici Vizuallıq", "İstifadəçi Mərkəzli Dizayn", "Gələcək Yönümlü", "Güclü Təhlükəsizlik Tədbirləri"]
+            },
+            3: {
+                title: "Elektron ticarət mağazaları",
+                tags: ["B2C Mağazaları", "B2B Mağazaları", "C2C Mağazaları", "C2B Mağazaları", "Çox satıcılı bazarlar", "Rəqəmsal Məhsul Mağazaları", "Brick-and-Click Mağazaları"],
+                desc: "Hər bir e-ticarət mağazası növü fərqli məqsədlərə xidmət edir və müxtəlif müştəri ehtiyaclarına və seçimlərinə cavab verir. Müəssisələr hədəf auditoriyasına, məhsul təkliflərinə və marketinq strategiyalarına əsaslanaraq ən uyğun e-ticarət modelini seçə bilərlər.",
+                bullets: ["Fərdi Alış-veriş Təcrübəsi", "Sadələşdirilmiş Checkout Prosesi", "İnventar İdarəetmə və Sifariş izləmə", "Davamlı Texniki Dəstək"]
+            },
+            4: {
+                title: "Android & iOS apps",
+                tags: ["E-ticarət Tətbiqləri", "Sosial Media Tətbiqləri", "Mesajlaşma Tətbiqləri", "Səyahət və Naviqasiya", "Fitness & Health", "Maliyyə və Bank", "Əyləncə", "Təhsil Tətbiqləri"],
+                desc: "Biznesinizin daim texnoloji tərəqqinin üstündə olması üçün Android və iOS üçün ideal həllərin hazırlanması. Bu proqramlar və istifadəçilərə proqram mağazasında və ya mobil platformada mövcud olan proqram növlərini asanlıqla müəyyən etməyə kömək edir.",
+                bullets: ["Platformalar Arası Uyğunluq", "Fərqli İstifadəçi İnterfeysi", "Optimallaşdırılmış Performans", "Problemsiz İnteqrasiya"]
+            },
+            5: {
+                title: "UX/UI design-prototyping",
+                tags: ["UX/UI Dizayn", "İstifadəçi Təcrübəsi (UX)", "İstifadəçi interfeysi (UI)", "Wireframing", "Responsive Dizayn", "Platformalar arası", "Real-Time Əməkdaşlıq"],
+                desc: "UX/UI dizaynı və prototipləmə tətbiqləri dizaynerlərə innovativ və istifadəçi mərkəzli rəqəmsal məhsulları həyata keçirmək imkanı verir, daha yaxşı istifadəçi cəlb edilməsinə, məmnunluğuna və məhsulun ümumi uğuruna gətirib çıxarır.",
+                bullets: ["İntuitiv İstifadəçi Təcrübəsi", "Vizual Apellyasiya və Brend", "İnteraktiv Prototiplər", "Məlumata əsaslanan Qərar"]
+            },
+            6: {
+                title: "AdWords/Yandex.Direct",
+                tags: ["Axtarış motoru reklamı", "Açar Söz Araşdırması və Hədəfləmə", "Reklamın yaradılması və Optimizasiyası", "Büdcə İdarəetmə", "Reklam Performansının İzlənməsi və Hesabatı", "Geo-Hədəfləmə və Yerli Reklam", "Mobil Reklam", "Performans Əsaslı Təkliflər və Xərclərə Nəzarət", "Reklam Genişləndirmələri və Zəng İzləmə"],
+                desc: "AdWords və Yandex.Direct onlayn görünmələrini artırmaq, potensial müştəriləri cəlb etmək və dönüşümləri artırmaq istəyən bizneslər üçün güclü reklam həlləri təklif edir. Bu platformalardan səmərəli istifadə etməklə müəssisələr onlayn mövcudluğunu artıra və marketinq məqsədlərinə nail ola bilərlər.",
+                bullets: ["Məqsədli Reklam Strategiyaları", "Açar Söz Tədqiqatı və Optimizasiyası", "Reklam Kopiraytinqi və A/B Testi", "Performans Analitikası və Hesabat"]
+            },
+            7: {
+                title: "Server & texniki dəstək",
+                tags: ["Server İdarəetmə və Konfiqurasiya", "Monitorinq və Texniki Dəstək", "Texniki problemlərin aradan qaldırılması və problemin həlli", "Təhlükəsizlik və Məlumatların Mühafizəsi", "Performansın Optimizasiyası və Tənzimlənməsi", "Server Təkmilləşdirmələri və Miqrasiyaları", "Cloud Xidmətləri və İnteqrasiya", "Backup və Yenilənmə", "Email & Rabitə Dəstəyi", "Texniki Konsultasiya və Rəhbərlik", "Müştəri dəstəyi"],
+                desc: "Server və texniki dəstək xidmətləri rəqəmsal platformalara arxalanan müəssisələr və təşkilatlar üçün çox vacibdir. Etibarlı dəstək komandası server infrastrukturunun möhkəm və funksional qalmasını təmin edir, müştərilərə öz əsas fəaliyyətlərinə inamla diqqət yetirmək imkanı verir.",
+                bullets: ["Etibarlı Server İdarəçiliyi", "Təhlükəsizlik və Məlumatların Mühafizəsi", "Resurs Optimizasiyası", "24/7 Texniki Dəstək"]
+            },
+            8: {
+                title: "Süni İntellekt (AI) Avtomatlaşdırmaları",
+                tags: ["Make.com", "n8n", "OpenAI API", "Manychat", "Odoo ERP"],
+                desc: "Make.com, n8n və OpenAI API kimi qabaqcıl alətlərlə biznes proseslərinin avtomatlaşdırılması. Xüsusilə tibb klinikaları və turizm (hospitality) sektorları üçün xüsusi AI sistemlərinin, virtual asistanların və avtomatik analiz/hesabat çatdırılma strukturlarının qurulması.",
+                bullets: ["API vasitəsilə mürəkkəb inteqrasiyalar", "Süni intellekt əsaslı qeydiyyat sistemləri", "Vaxta və xərclərə qənaət", "Çoxkanallı kommunikasiya (Manychat)"]
+            }
+        };
+
+        const teamData = {
+            'ceo': {
+                name: 'Tamerlan Nəsrullayev',
+                title: 'CEO & FOUNDER',
+                colorClass: 'role-cyan',
+                desc: 'Tamerlan Nəsrullayev haqqında geniş CV və Portfolio məlumatlarını bura daxil edə bilərsiniz. Layihələr, təcrübə, idarəetmə bacarıqları və s.'
+            },
+            'cto': {
+                name: 'Rafiq Səfərov',
+                title: 'CTO',
+                colorClass: 'role-purple',
+                desc: 'Rafiq Səfərov haqqında texniki bacarıqlar, idarə etdiyi layihələr və CV məlumatlarını bura daxil edə bilərsiniz.'
+            }
+        };
+
+        function openModal(id) {
+            const data = serviceData[id];
+            if(!data) return;
+            document.getElementById('modalTitle').innerHTML = data.title;
+            document.getElementById('modalDesc').innerHTML = data.desc;
+            document.getElementById('modalTags').innerHTML = data.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+            document.getElementById('modalBullets').innerHTML = data.bullets.map(b => `<div class="bullet-item"><div class="bullet-icon">&#10003;</div><span>${b}</span></div>`).join('');
+            document.getElementById('serviceModal').classList.add('active');
+        }
+
+        function openTeamModal(role) {
+            const data = teamData[role];
+            if(!data) return;
+            document.getElementById('teamModalName').innerText = data.name;
+            document.getElementById('teamModalTitle').innerText = data.title;
+            document.getElementById('teamModalTitle').className = data.colorClass;
+            document.getElementById('teamModalDesc').innerHTML = '<p>' + data.desc + '</p>';
+            document.getElementById('teamModal').classList.add('active');
+        }
+
+        function closeModal(modalId) { 
+            document.getElementById(modalId).classList.remove('active'); 
+        }
+
+        window.onclick = function(event) { 
+            const sModal = document.getElementById('serviceModal');
+            const tModal = document.getElementById('teamModal');
+            if (event.target == sModal) closeModal('serviceModal'); 
+            if (event.target == tModal) closeModal('teamModal'); 
+        }
+
+        function filterData(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const items = document.querySelectorAll('.port-item');
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.style.display = 'flex';
+                } else {
+                    if (item.classList.contains(category)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

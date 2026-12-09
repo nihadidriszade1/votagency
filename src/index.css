@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+@theme {
+  /* Relay üslubu: tünd fon, VOT rəngləri bənövşəyi + mavi, Geist + kursiv serif vurğu + mono etiketlər.
+     Şriftlər ə hərfi üçün yoxlanılıb (Instrument Serif-də ə yoxdur → Playfair Display Italic). */
+  --font-sans: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* VOT Agency rəngləri (əvvəlki brend rəngləri saxlanılır — yalnız üslub Relay-dəndir) */
+  --color-mor: #8b5cf6;       /* Bright Brand Violet */
+  --color-tund-mor: #5b21b6;  /* Deep Purple */
+  --color-tund-qara: #030712; /* Rich Dark Background */
+  --color-qara: #090f1e;      /* Premium Card Surface */
+  --color-boz: #a3afc2;       /* WCAG AA+ Readable Muted Body Text */
+  --color-border-rengi: #1e293b; /* Subtle Slate Border */
+
+  --color-glow-start: #8b5cf6;
+  --color-glow-end: #3b82f6;  /* Mavi — ikinci brend rəngi (bənövşəyi → mavi) */
+  --color-mavi: #3b82f6;
+  --color-goy: #38bdf8;       /* Açıq mavi parıltı */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Offset for floating sticky header */
+  }
+  
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-tund-qara);
+    color: var(--color-boz);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: #ffffff;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection { background: var(--color-mor); color: #fff; }
+  
+  a, button {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Keyboard focus outline style */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid var(--color-mor);
+    outline-offset: 4px;
+  }
+}
+
+/* Custom premium scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-tund-qara);
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+  border: 2px solid var(--color-tund-qara);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mor);
+}
+
+/* Custom CSS Keyframes and Animation Utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes bg-gradient-pulse {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Layout and interaction animations */
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: bg-gradient-pulse 10s ease infinite;
+}
+
+/* Glassmorphism utility */
+.glass-effect {
+  background: rgba(3, 7, 18, 0.72);
+  backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(12, 18, 34, 0.7) 0%, rgba(3, 7, 18, 0.85) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(139, 92, 246, 0.28);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px -14px rgba(139, 92, 246, 0.18);
+}
+
+@layer components {
+/* Kursiv serif vurğu sözü ("Boring in the ways that matter" prinsipi) */
+.vurgu {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Mono status pill: ● yazı */
+.mono-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+  text-transform: lowercase;
+  color: #d4d4d4;
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+.mono-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-mor);
+  box-shadow: 0 0 10px var(--color-mor);
+}
+}
+
+/* Aurora fonu — bənövşəyi/çəhrayı işıq pərdələri (Relay-in yuxarı-sağ parıltısı) */
+@keyframes aurora-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(-8deg) scale(1); }
+  50% { transform: translate3d(-4%, 3%, 0) rotate(-4deg) scale(1.06); }
+  100% { transform: translate3d(0, 0, 0) rotate(-8deg) scale(1); }
+}
+.aurora-layer {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  mix-blend-mode: screen;
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+
+/* Scroll progress bar tracking (native CSS scroll-driven animation) */
+@supports (animation-timeline: scroll()) {
+  @keyframes grow-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  #scroll-progress-bar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-mor) 0%, var(--color-glow-end) 100%);
+    transform-origin: 0 50%;
+    animation: grow-progress auto linear;
+    animation-timeline: scroll();
+    z-index: 9999;
+  }
+}
+
+/* Native scroll reveal on scroll port */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .scroll-reveal-active {
+    animation: fadeInUp auto linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+}
+
+/* Disable scroll-driven animations for users with reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  
+  #scroll-progress-bar, .scroll-reveal-active {
+    animation: none !important;
+  }
+}
+
+/* Custom scrollbar class for internal layout elements */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.2);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mor);
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* ── Hörümçək (HangingSpider) ── sapdan asılır, yellənir, üstünə gələndə yuxarı dırmaşır */
+.hormucek { position: absolute; top: 0; z-index: 5; }
+.hormucek-yelle { transform-origin: top center; animation: hormucek-yelle 6s ease-in-out infinite; display: flex; flex-direction: column; align-items: center; }
+.hormucek-sap { width: 1px; height: var(--sap, 190px); background: linear-gradient(to bottom, rgba(148,163,184,0), rgba(148,163,184,0.55)); animation: hormucek-en 7s ease-in-out infinite; transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.hormucek-beden { margin-top: -6px; cursor: pointer; filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.55)); transition: transform 0.3s; }
+.hormucek-ayaq { transform-origin: 30px 34px; animation: hormucek-ayaq 1.4s ease-in-out infinite; }
+.hormucek-goz { animation: hormucek-goz 4s infinite; }
+.hormucek:hover .hormucek-sap, .hormucek:has(.hormucek-beden:hover) .hormucek-sap { animation: none; height: 40px; }
+@keyframes hormucek-yelle { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+@keyframes hormucek-en { 0%, 100% { height: var(--sap, 190px); } 50% { height: calc(var(--sap, 190px) + 36px); } }
+@keyframes hormucek-ayaq { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.92); } }
+@keyframes hormucek-goz { 0%, 92%, 100% { opacity: 1; } 95% { opacity: 0.1; } }
+
+/* ── Kartlarda kursoru izləyən mavi işıq (useKartIsigi) ── */
+.glass-card:not(.absolute):not(.fixed):not(.sticky) { position: relative; }
+.glass-card { isolation: isolate; }
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(59, 130, 246, 0.14), rgba(139, 92, 246, 0.06) 40%, transparent 70%);
+}
+.glass-card:hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hormucek-yelle, .hormucek-sap, .hormucek-ayaq, .hormucek-goz { animation: none !important; }
+}

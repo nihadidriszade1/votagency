@@ -1,0 +1,42 @@
+import { StrictMode } from 'react'
+import { renderToString } from 'react-dom/server'
+import { StaticRouter } from 'react-router'
+import App, { type DemoComponentMap } from './App.tsx'
+
+// SSR prerender zamanı demolar sinxron yüklənir ki, hər demo səhifəsi tam HTML-ə çevrilsin
+import WebsiteBuilderShowcase from './pages/demos/website-builder/WebsiteBuilderShowcase'
+import CRMDemo from './pages/demos/crm/CRMDemo'
+import AccountingDemo from './pages/demos/accounting/AccountingDemo'
+import MarketingAutomationDemo from './pages/demos/marketing-automation/MarketingAutomationDemo'
+import AppointmentsProjectDemo from './pages/demos/appointments-project/AppointmentsProjectDemo'
+import ERPDemo from './pages/demos/erp/ERPDemo'
+import InventoryResourceDemo from './pages/demos/inventory-resource/InventoryResourceDemo'
+import ECommerceDemo from './pages/demos/ecommerce/ECommerceDemo'
+import AIAutomationDemo from './pages/demos/ai-automation/AIAutomationDemo'
+import AnalyticsBIDemo from './pages/demos/analytics-bi/AnalyticsBIDemo'
+
+export { seoXidmetler } from './data/seoXidmetler'
+
+const ssrDemos: DemoComponentMap = {
+  WebsiteBuilderShowcase,
+  CRMDemo,
+  AccountingDemo,
+  MarketingAutomationDemo,
+  AppointmentsProjectDemo,
+  ERPDemo,
+  InventoryResourceDemo,
+  ECommerceDemo,
+  AIAutomationDemo,
+  AnalyticsBIDemo,
+}
+
+// Build zamanı hər səhifəni HTML-ə çevirir (SEO: axtarış botları mətni JavaScript-siz görür)
+export function render(url: string) {
+  return renderToString(
+    <StrictMode>
+      <StaticRouter location={url}>
+        <App demos={ssrDemos} />
+      </StaticRouter>
+    </StrictMode>,
+  )
+}

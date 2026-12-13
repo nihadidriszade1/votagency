@@ -1,0 +1,287 @@
+// Axtarış niyyətinə görə əlavə səhifələr (2026-12-13 açar söz analizi əsasında).
+// Google autocomplete (gl=az): "restoran ucun proqram", "klinik crm sistemi", "erp sistemi nədir", "anbar proqrami",
+// "anbar satış proqramı", rusca "программа для ресторана/клиники/отеля/учебного центра", "erp baku", "crm baku".
+// Qayda: qiymət yoxdur, uydurma rəqəm yoxdur — yalnız sistemin nə etdiyi.
+import type { SeoXidmet } from './seoXidmetler'
+
+export const seoSaheler: SeoXidmet[] = [
+  {
+    slug: 'erp-sistemi',
+    ad: 'ERP sistemi',
+    qisaTesvir: 'Satış, anbar, işçilər və maliyyə bir sistemdə: hər şöbə eyni məlumatla işləyir.',
+    title: 'ERP sistemi nədir? Biznes üçün ERP qurulması — Bakı | VOT Agency',
+    description:
+      'ERP sistemi satış, anbar, istehsal, işçi və maliyyəni bir proqramda birləşdirir. VOT Agency Bakıda şirkətinizə uyğun ERP qurur. Canlı ERP demosuna baxın.',
+    h1: 'ERP sistemi',
+    vurgu: 'bütün şirkət bir ekranda',
+    giris:
+      'ERP sistemi şirkətin bütün şöbələrini (satış, anbar, istehsal, işçilər və maliyyə) bir proqramda birləşdirən idarəetmə sistemidir. Satış olanda anbar qalığı və kassa özü yenilənir, rəhbər isə hər şöbənin işini bir ekrandan görür. VOT Agency ERP-ni hazır qəlibə salmır, şirkətinizin iş qaydasına uyğun qurur.',
+    gostericiler: [
+      { deyer: '1 baza', etiket: 'bütün şöbələr eyni məlumatla işləyir' },
+      { deyer: 'Canlı demo', etiket: 'qurmadan əvvəl özünüz sınayın' },
+      { deyer: 'Bakı', etiket: 'yerində analiz, qurulum və təlim' },
+    ],
+    daxildir: [
+      { b: 'Satış və sifarişlər', t: 'Sifariş, qaimə və ödəniş bir yerdə; satış olan kimi anbar və maliyyə yenilənir.' },
+      { b: 'Anbar və təchizat', t: 'Mal girişi-çıxışı, qalıq, rəf yeri və az qalan mal üçün xəbərdarlıq.' },
+      { b: 'İstehsal və növbə', t: 'İstehsal planı, növbə təhvili, avadanlıq və xammal uçotu.' },
+      { b: 'İşçilər', t: 'Vəzifə, icazə, tapşırıq və iş saatı; hər işçi yalnız öz hissəsini görür.' },
+      { b: 'Maliyyə', t: 'Gəlir, xərc, borc və mənfəət gündəlik görünür, ay sonu hesabat hazır olur.' },
+      { b: 'Rəhbər paneli', t: 'Bütün şöbələrin əsas göstəriciləri bir dashboard-da.' },
+    ],
+    proses: ['Şöbələrin iş qaydasının analizi', 'Modulların seçimi və dizayn', 'Köhnə Excel və 1C məlumatlarının köçürülməsi', 'Komandaya təlim', 'Dəstək və yeni modullar'],
+    kimler: ['Zavod və istehsalat', 'Distribütor və topdan satış', 'Bir neçə filialı olan şirkətlər', 'Tikinti şirkətləri', 'Böyüyən orta biznes'],
+    faq: [
+      { s: 'ERP sistemi nədir?', c: 'ERP (Enterprise Resource Planning) şirkətin satış, anbar, istehsal, işçi və maliyyə proseslərini bir proqramda birləşdirən sistemdir. Hər şöbə eyni bazadan işləyir, məlumat əl ilə köçürülmür.' },
+      { s: 'ERP ilə CRM-in fərqi nədir?', c: 'CRM müştəri və satışla işləyir: müraciət, danışıq, satış hunisi. ERP isə bütün şirkəti əhatə edir: anbar, istehsal, maliyyə, işçilər. Çox vaxt CRM ERP-nin bir hissəsi kimi qurulur.' },
+      { s: 'Kiçik biznesə ERP lazımdır?', c: 'Bir neçə şöbəniz, anbarınız və ya filialınız varsa və məlumat Excel-lər arasında itirsə, bəli. Tək mağaza üçün çox vaxt anbar proqramı və CRM kifayət edir; görüşdə hansının lazım olduğunu açıq deyirik.' },
+      { s: '1C və ya Excel-dəki məlumatlarımız itəcək?', c: 'Xeyr. Mövcud məhsul, müştəri və qalıq məlumatlarını yeni sistemə köçürürük.' },
+      { s: 'Sistemi əvvəlcə görmək olar?', c: 'Bəli, saytımızda canlı ERP demosu var: satış, anbar və maliyyə panellərini özünüz yoxlaya bilərsiniz.' },
+    ],
+    demo: '/demo/erp',
+    demoBasliq: 'Canlı ERP demosuna baxın',
+    demoTesvir: 'Satış, anbar, işçi və maliyyə modullarının bir sistemdə necə işlədiyini özünüz yoxlayın.',
+    acarSozler: ['erp sistemi', 'erp sistemi nədir', 'erp proqramı', 'erp azərbaycan', 'erp baku', 'idarəetmə sistemi', 'biznes avtomatlaşdırılması'],
+    ruQisa:
+      'ERP-система для бизнеса в Баку: продажи, склад, производство, сотрудники и финансы в одной программе. VOT Agency внедряет ERP под ваши процессы, переносит данные из Excel и 1С и обучает команду. Посмотрите живое демо.',
+  },
+  {
+    slug: 'anbar-proqrami',
+    ad: 'Anbar proqramı',
+    qisaTesvir: 'Mal girişi-çıxışı, qalıq və satış bir proqramda; az qalan mal üçün xəbərdarlıq.',
+    title: 'Anbar proqramı — anbar və satış uçotu sistemi | VOT Agency',
+    description:
+      'Anbar proqramı: mal girişi və çıxışı, anlıq qalıq, satışla bağlı avtomatik silinmə, az qalan mal xəbərdarlığı. Mağaza və distribütorlar üçün. Canlı demo.',
+    h1: 'Anbar proqramı',
+    vurgu: 'qalıq hər an görünür',
+    giris:
+      'Anbar proqramı hansı maldan nə qədər qaldığını, malın harada durduğunu və nə vaxt bitəcəyini göstərən uçot sistemidir. Satış olanda mal anbardan özü silinir, az qalan mal üçün xəbərdarlıq gəlir, kağız qaimə və əl ilə sayım ehtiyacı azalır.',
+    gostericiler: [
+      { deyer: 'Anlıq qalıq', etiket: 'hər malın sayı və yeri' },
+      { deyer: 'Barkod', etiket: 'giriş və çıxış bir kliklə' },
+      { deyer: 'Canlı demo', etiket: 'qurmadan əvvəl özünüz sınayın' },
+    ],
+    daxildir: [
+      { b: 'Mal girişi və çıxışı', t: 'Qaimə, təchizatçı və tarix ilə; barkod oxuyucu ilə sürətli qeyd.' },
+      { b: 'Anlıq qalıq', t: 'Hər mal üzrə say, rəf və bölmə; bir neçə anbar və filial ayrıca.' },
+      { b: 'Satışla əlaqə', t: 'Kassa və ya onlayn mağazada satılan mal anbardan özü silinir.' },
+      { b: 'Xəbərdarlıqlar', t: 'Az qalan və ya müddəti bitən mal üçün bildiriş.' },
+      { b: 'İnventarizasiya', t: 'Sayım nəticəsi sistemdəki qalıqla müqayisə olunur, fərq göstərilir.' },
+      { b: 'Hesabatlar', t: 'Ən çox satılan, yatıb qalan mal və təchizatçı üzrə hesabat.' },
+    ],
+    proses: ['Anbar və satış qaydasının analizi', 'Mal kataloqunun köçürülməsi', 'Barkod və kassa inteqrasiyası', 'İşçilərə təlim', 'Dəstək'],
+    kimler: ['Mağazalar və butiklər', 'Distribütor və topdan satış', 'Onlayn mağazalar', 'Restoran və kafelər', 'İstehsalat'],
+    faq: [
+      { s: 'Anbar proqramı nə işə yarayır?', c: 'Malın girişini, çıxışını və qalığını avtomatik aparır. Nə qədər malınız olduğunu, nəyin bitdiyini və nəyin yatıb qaldığını hər an görürsünüz.' },
+      { s: 'Satış proqramı ilə birlikdə işləyir?', c: 'Bəli. Kassa, onlayn mağaza və ya CRM-də satılan mal anbardan özü silinir; ayrıca anbar-satış proqramı kimi də qurula bilər.' },
+      { s: 'Bir neçə anbar və filial üçün olur?', c: 'Bəli, hər anbar və filialın qalığı ayrıca görünür, mallar arasında köçürmə qeyd olunur.' },
+      { s: 'Sistemi əvvəlcə görmək olar?', c: 'Bəli, saytımızda canlı anbar demosu var.' },
+    ],
+    demo: '/demo/inventory-resource',
+    demoBasliq: 'Canlı anbar demosuna baxın',
+    demoTesvir: 'Mal girişi, qalıq və xəbərdarlıqların necə işlədiyini özünüz yoxlayın.',
+    acarSozler: ['anbar proqramı', 'anbar satış proqramı', 'anbar uçotu', 'anbar sistemi', 'mal uçotu proqramı', 'складской учет'],
+    ruQisa:
+      'Программа складского учета: приход и расход товара, остатки в реальном времени, списание при продаже, уведомления о заканчивающемся товаре, несколько складов и филиалов. Внедрение в Баку, живое демо на сайте.',
+  },
+  {
+    slug: 'restoran-ucun-proqram',
+    ad: 'Restoran üçün proqram',
+    qisaTesvir: 'Sifariş, masa rezervi, anbar və müştəri bazası bir sistemdə; mesajlara AI cavab verir.',
+    title: 'Restoran üçün proqram — sifariş, rezerv və anbar sistemi | VOT Agency',
+    description:
+      'Restoran və kafe üçün proqram: masa rezervi, sifariş, anbar qalığı, müştəri bazası və WhatsApp/Instagram mesajlarına AI ilə avtomatik cavab. Bakıda qurulum.',
+    h1: 'Restoran üçün proqram',
+    vurgu: 'sifarişdən anbara qədər',
+    giris:
+      'Restoran üçün proqram sifarişi, masa rezervini, anbar qalığını və müştəri bazasını bir yerdə idarə edir. Rezerv üçün yazan müştəriyə gecə də AI cavab verir, satılan yeməyin inqrediyentləri anbardan özü silinir, rəhbər isə günün satışını telefonda görür.',
+    gostericiler: [
+      { deyer: '7/24', etiket: 'WhatsApp və Instagram-da rezerv qəbulu' },
+      { deyer: '1 panel', etiket: 'sifariş, anbar və müştəri bir yerdə' },
+      { deyer: 'Video', etiket: 'avtomatik cavab sistemini aşağıda görün' },
+    ],
+    daxildir: [
+      { b: 'Masa rezervi', t: 'Boş masalar görünür, rezerv WhatsApp, Instagram və saytdan qəbul olunur, müştəriyə təsdiq gedir.' },
+      { b: 'Sifariş və çatdırılma', t: 'Zal, götürmə və çatdırılma sifarişləri bir siyahıda.' },
+      { b: 'Anbar qalığı', t: 'Məhsul girişi və sərfiyyat; az qalan məhsul üçün xəbərdarlıq.' },
+      { b: 'AI cavab', t: 'Menyu, iş saatı və ünvan haqqında suallara AI dərhal cavab verir.' },
+      { b: 'Müştəri bazası', t: 'Daimi qonaqlar, ad günləri və təkrar təklif üçün kampaniyalar.' },
+      { b: 'Gündəlik hesabat', t: 'Satış, ən çox satılan yeməklər və xərclər rəhbərin telefonunda.' },
+    ],
+    proses: ['Restoranın iş axınının analizi', 'Menyu və anbarın sistemə köçürülməsi', 'WhatsApp və Instagram qoşulması', 'Heyətə təlim', 'Dəstək'],
+    kimler: ['Restoranlar', 'Kafe və qəhvəxanalar', 'Fast-food və çatdırılma', 'Şadlıq sarayları', 'Restoran şəbəkələri'],
+    faq: [
+      { s: 'Restoran üçün hansı proqram lazımdır?', c: 'Ən azı üç şey bir yerdə olmalıdır: sifariş/rezerv, anbar qalığı və müştəri bazası. Biz bunları bir sistemdə qururuq, mesajlara cavabı isə AI çatbota veririk.' },
+      { s: 'Masa rezervini WhatsApp-dan qəbul etmək olar?', c: 'Bəli. AI çatbot WhatsApp və Instagram-da boş masanı yoxlayır, rezervi qeyd edir və müştəriyə təsdiq göndərir.' },
+      { s: 'Anbar qalığı avtomatik azalır?', c: 'Bəli, satılan yeməyin tərkibindəki məhsullar anbardan özü silinir və az qalan məhsul üçün xəbərdarlıq gəlir.' },
+      { s: 'Şadlıq sarayı üçün də uyğundur?', c: 'Bəli, tarix rezervi, menyu seçimi və müştəri ilə yazışma üçün uyğunlaşdırılır.' },
+    ],
+    demo: '/demo/appointments-project',
+    demoBasliq: 'Rezerv sisteminin demosuna baxın',
+    demoTesvir: 'Boş saatların, təsdiqin və xatırlatmanın necə işlədiyini özünüz yoxlayın.',
+    acarSozler: ['restoran üçün proqram', 'restoran proqramı', 'kafe üçün proqram', 'restoran rezerv sistemi', 'restoran anbar proqramı', 'программа для ресторана'],
+    ruQisa:
+      'Программа для ресторана и кафе в Баку: бронирование столов, заказы и доставка, складской учет продуктов, база гостей и автоответ в WhatsApp и Instagram с помощью AI. Владелец видит продажи дня в телефоне.',
+    sahe: 3,
+  },
+  {
+    slug: 'klinika-ucun-crm',
+    ad: 'Klinika üçün CRM',
+    qisaTesvir: 'Onlayn qəbul, pasiyent bazası, AI qəbul köməkçisi və nəticə bildirişləri.',
+    title: 'Klinika üçün CRM və onlayn qəbul sistemi | VOT Agency',
+    description:
+      'Klinika və laboratoriya üçün CRM: onlayn qəbul, pasiyent bazası, WhatsApp-da AI qəbul köməkçisi, xatırlatma və nəticə hazır olanda avtomatik bildiriş.',
+    h1: 'Klinika üçün CRM',
+    vurgu: 'heç bir zəng cavabsız qalmır',
+    giris:
+      'Klinika üçün CRM pasiyent bazasını, həkimlərin qəbul cədvəlini və gələn müraciətləri bir sistemdə saxlayır. Pasiyent boş saatı özü seçir, WhatsApp-da yazana AI qəbul köməkçisi cavab verir, qəbuldan əvvəl xatırlatma gedir, laboratoriya nəticəsi hazır olanda pasiyentə özü göndərilir.',
+    gostericiler: [
+      { deyer: '7/24', etiket: 'WhatsApp-da qəbula yazılma' },
+      { deyer: 'Xatırlatma', etiket: 'gəlməyən pasiyent azalır' },
+      { deyer: 'Təqdimat', etiket: 'klinika üçün 10 həll, ana səhifədə' },
+    ],
+    daxildir: [
+      { b: 'Onlayn qəbul', t: 'Hər həkimin cədvəli; pasiyent boş saatı saytdan və ya WhatsApp-dan seçir.' },
+      { b: 'AI qəbul köməkçisi', t: 'Xidmət, həkim və iş saatı haqqında suallara cavab, qəbula yazma.' },
+      { b: 'Pasiyent bazası', t: 'Əlaqə, qəbul tarixçəsi və qeydlər bir kartda.' },
+      { b: 'Xatırlatma və təsdiq', t: 'Qəbuldan əvvəl avtomatik mesaj; ləğv olunan saat yenidən açılır.' },
+      { b: 'Nəticə bildirişi', t: 'Laboratoriya nəticəsi hazır olan kimi pasiyentə göndərilir.' },
+      { b: 'Rəhbər hesabatı', t: 'Həkim yüklənməsi, müraciət kanalları və təkrar gələn pasiyentlər.' },
+    ],
+    proses: ['Qəbul qaydasının analizi', 'Həkim cədvəlləri və xidmətlərin qurulması', 'WhatsApp və sayt qoşulması', 'Qeydiyyat heyətinə təlim', 'Dəstək'],
+    kimler: ['Özəl klinikalar', 'Stomatologiya', 'Laboratoriyalar', 'Estetik və gözəllik mərkəzləri', 'Fizioterapiya və reabilitasiya'],
+    faq: [
+      { s: 'Klinika üçün CRM nə verir?', c: 'Zəng və mesajlar itmir, qəbul cədvəli avtomatik dolur, pasiyentə xatırlatma gedir, rəhbər isə hansı həkimin nə qədər yükləndiyini görür.' },
+      { s: 'Pasiyent WhatsApp-dan qəbula yazıla bilər?', c: 'Bəli. AI köməkçi boş saatları göstərir, qəbulu qeyd edir və təsdiq göndərir; çətin sualı qeydiyyat işçisinə ötürür.' },
+      { s: 'Laboratoriya nəticəsi avtomatik göndərilir?', c: 'Bəli, nəticə sistemə düşən kimi pasiyentə bildiriş gedir. Bunun necə işlədiyini ana səhifədəki videoda görə bilərsiniz.' },
+      { s: 'Pasiyent məlumatları təhlükəsizdir?', c: 'Hər işçi yalnız öz icazəsi olan məlumatı görür, bütün dəyişikliklər qeyd olunur.' },
+    ],
+    demo: '/demo/appointments-project',
+    demoBasliq: 'Onlayn qəbul demosuna baxın',
+    demoTesvir: 'Pasiyentin saat seçməsini, təsdiqi və həkim cədvəlini özünüz yoxlayın.',
+    acarSozler: ['klinika üçün crm', 'klinika proqramı', 'klinik crm sistemi', 'onlayn qəbul sistemi', 'stomatologiya proqramı', 'программа для клиники'],
+    ruQisa:
+      'CRM для клиники и лаборатории в Баку: онлайн-запись к врачу, база пациентов, AI-администратор в WhatsApp, напоминания о приеме и автоматическая отправка результатов анализов.',
+    sahe: 1,
+  },
+  {
+    slug: 'otel-ucun-proqram',
+    ad: 'Otel üçün proqram',
+    qisaTesvir: 'Birbaşa rezervasiya qəbul edən AI bot, otaq və qonaq idarəsi, qonaq bazası.',
+    title: 'Otel üçün proqram — birbaşa rezervasiya və AI bot | VOT Agency',
+    description:
+      'Otel və qonaq evi üçün proqram: WhatsApp və saytda birbaşa rezervasiya qəbul edən AI bot, otaq təqvimi, qonaq bazası və avtomatik mesajlar. Bakı və regionlar.',
+    h1: 'Otel üçün proqram',
+    vurgu: 'birbaşa rezervasiya',
+    giris:
+      'Otel üçün proqram otaqların doluluğunu, rezervasiyaları və qonaq məlumatlarını bir yerdə idarə edir. Əsas fərq: WhatsApp və saytda yazan qonağa AI bot dərhal cavab verir, boş otağı göstərir və rezervasiyanı özü qəbul edir. Beləliklə daha çox rezervasiya komissiya alan platformalardan deyil, birbaşa sizə gəlir.',
+    gostericiler: [
+      { deyer: '7/24', etiket: 'WhatsApp və saytda rezervasiya' },
+      { deyer: '15 həll', etiket: 'otel təqdimatı ana səhifədə' },
+      { deyer: 'Bakı + region', etiket: 'otel və qonaq evləri üçün' },
+    ],
+    daxildir: [
+      { b: 'AI rezervasiya botu', t: 'Qonağın tarixini yoxlayır, boş otağı göstərir, rezervi qeyd edir.' },
+      { b: 'Otaq təqvimi', t: 'Hər otağın doluluğu bir ekranda; ikiqat rezerv olmur.' },
+      { b: 'Qonaq bazası', t: 'Əvvəlki gəlişlər, istəklər və əlaqə; təkrar gələn qonağa xüsusi təklif.' },
+      { b: 'Avtomatik mesajlar', t: 'Təsdiq, gəlişdən əvvəl məlumat, çıxışdan sonra rəy istəyi.' },
+      { b: 'Sayt və mobil görünüş', t: 'Otaqların şəkilləri və birbaşa rezerv formu olan sayt.' },
+      { b: 'Hesabat', t: 'Doluluq, kanal üzrə rezervasiyalar və gəlir.' },
+    ],
+    proses: ['Rezervasiya axınının analizi', 'Otaq və qiymət qaydalarının sistemə yazılması', 'WhatsApp və sayt qoşulması', 'Resepşn heyətinə təlim', 'Dəstək'],
+    kimler: ['Otellər', 'Butik otellər', 'Qonaq evləri və villalar', 'İstirahət mərkəzləri', 'Regionlardakı turizm obyektləri'],
+    faq: [
+      { s: 'Otel üçün proqram nə edir?', c: 'Otaqların doluluğunu, rezervasiyaları və qonaq məlumatlarını bir yerdə saxlayır; AI bot isə WhatsApp və saytda rezervasiyanı özü qəbul edir.' },
+      { s: 'Booking kimi platformalardan asılılığı necə azaldır?', c: 'Qonaq sizə birbaşa yazanda dərhal cavab alır və rezervasiyanı elə orada tamamlayır. Sürətli cavab birbaşa rezervasiyanın əsas şərtidir.' },
+      { s: 'Qonaq evi üçün də uyğundur?', c: 'Bəli, bir neçə otağı olan qonaq evi üçün sadələşdirilmiş versiya qurulur.' },
+      { s: 'Otel üçün nümunə görmək olar?', c: 'Bəli, ana səhifənin "Sahələr" bölməsində otel üçün hazırladığımız 15 həllik təqdimat var.' },
+    ],
+    demo: '/demo/ai-automation',
+    demoBasliq: 'AI bot demosuna baxın',
+    demoTesvir: 'Botun qonaqla necə yazışdığını və rezervasiyanı necə qəbul etdiyini özünüz yoxlayın.',
+    acarSozler: ['otel üçün proqram', 'otel proqramı', 'otel rezervasiya sistemi', 'qonaq evi proqramı', 'otel ai bot', 'программа для отеля'],
+    ruQisa:
+      'Программа для отеля и гостевого дома: AI-бот принимает бронирования в WhatsApp и на сайте, календарь номеров, база гостей, автоматические сообщения. Больше прямых бронирований без комиссии платформ.',
+    sahe: 2,
+  },
+  {
+    slug: 'tedris-merkezi-ucun-proqram',
+    ad: 'Tədris mərkəzi üçün proqram',
+    qisaTesvir: 'Qəbul, davamiyyət, imtahan, ödəniş və sertifikat bir platformada (Prisma).',
+    title: 'Tədris mərkəzi üçün proqram — kurs idarəetmə sistemi | VOT Agency',
+    description:
+      'Tədris mərkəzi və kurslar üçün idarəetmə sistemi: qəbul, davamiyyət, imtahan, ödəniş və sertifikat bir platformada. Müəllim, tələbə və rəhbər üçün ayrı panel.',
+    h1: 'Tədris mərkəzi üçün proqram',
+    vurgu: 'qəbuldan sertifikata qədər',
+    giris:
+      'Tədris mərkəzi üçün proqram tələbə qəbulunu, qrupları, davamiyyəti, imtahanları, ödənişləri və sertifikatları bir platformada aparır. Müəllim, tələbə və rəhbər hər biri öz panelində işləyir. Instagram-dan gələn müraciət itmir, ödəniş dəftərdə yox, sistemdə görünür. Bu sahədə hazır nümunəmiz Prisma platformasıdır.',
+    gostericiler: [
+      { deyer: 'Prisma', etiket: 'tədris mərkəzləri üçün qurduğumuz platforma' },
+      { deyer: '3 panel', etiket: 'müəllim, tələbə və rəhbər' },
+      { deyer: 'SMM + sistem', etiket: 'həm tələbə cəlbi, həm idarəetmə' },
+    ],
+    daxildir: [
+      { b: 'Qəbul və müraciətlər', t: 'Instagram, WhatsApp və saytdan gələn müraciətlər bir siyahıda, statusu ilə.' },
+      { b: 'Qruplar və cədvəl', t: 'Qrup, müəllim, otaq və dərs cədvəli.' },
+      { b: 'Davamiyyət', t: 'Müəllim dərsdə qeyd edir, valideyn və rəhbər görür.' },
+      { b: 'İmtahan və qiymətlər', t: 'Onlayn imtahan, nəticə və irəliləyiş tarixçəsi.' },
+      { b: 'Ödənişlər', t: 'Kimin nə vaxt ödədiyi, gecikən ödəniş üçün xatırlatma.' },
+      { b: 'Sertifikat', t: 'Kursu bitirən tələbəyə sertifikat sistemdən verilir.' },
+    ],
+    proses: ['Mərkəzin iş qaydasının analizi', 'Qrup, müəllim və tələbələrin köçürülməsi', 'Panellərin qurulması', 'Müəllim və administratora təlim', 'Dəstək'],
+    kimler: ['Tədris mərkəzləri', 'Dil və IT kursları', 'Abituriyent hazırlığı', 'Uşaq inkişaf mərkəzləri', 'Peşə kursları'],
+    faq: [
+      { s: 'Tədris mərkəzi üçün hansı proqram var?', c: 'Biz Prisma platformasını qurmuşuq: qəbul, davamiyyət, imtahan, ödəniş və sertifikat bir yerdə, müəllim, tələbə və rəhbər üçün ayrı panellə. Mərkəzinizə uyğunlaşdırırıq.' },
+      { s: 'Valideyn davamiyyəti görə bilir?', c: 'Bəli, tələbə və ya valideyn öz panelində davamiyyət və nəticələri görür.' },
+      { s: 'Instagram-dan gələn müraciətlər sistemə düşür?', c: 'Bəli, müraciətlər itmir, statusu ilə siyahıda qalır və cavablandırılır.' },
+      { s: 'Tələbə cəlbinə də kömək edirsiniz?', c: 'Bəli, eyni komanda SMM, Reels çəkilişi və target reklamla tələbə axını da qurur. Talant Tədris Mərkəzi üçün çəkdiyimiz videolar SMM səhifəmizdədir.' },
+    ],
+    demo: '/demo/crm',
+    demoBasliq: 'CRM demosuna baxın',
+    demoTesvir: 'Müraciətlərin, statusların və hesabatların necə işlədiyini özünüz yoxlayın.',
+    acarSozler: ['tədris mərkəzi üçün proqram', 'kurs idarəetmə sistemi', 'tədris mərkəzi proqramı', 'davamiyyət proqramı', 'Prisma', 'программа для учебного центра'],
+    ruQisa:
+      'Программа для учебного центра и курсов: прием заявок, группы и расписание, посещаемость, экзамены, оплаты и сертификаты на одной платформе (Prisma). Отдельные кабинеты для преподавателя, ученика и руководителя.',
+    sahe: 4,
+  },
+  {
+    slug: 'zavod-ucun-erp',
+    ad: 'Zavod üçün ERP',
+    qisaTesvir: 'İstehsal, anbar, növbə təhvili, işçi və avadanlıq uçotu bir sistemdə.',
+    title: 'Zavod və istehsalat üçün ERP — növbə təhvili, anbar | VOT Agency',
+    description:
+      'Zavod və istehsalat üçün ERP: növbə təhvili, istehsal planı, anbar, xammal, işçi və avadanlıq uçotu bir sistemdə. Sənaye 4.0 yanaşması, Bakıda qurulum.',
+    h1: 'Zavod üçün ERP',
+    vurgu: 'növbə dəyişəndə məlumat itmir',
+    giris:
+      'Zavod üçün ERP istehsal planını, xammal və hazır məhsul anbarını, növbə təhvilini, işçiləri və avadanlıqları bir sistemdə birləşdirir. Növbə dəyişəndə nə edildiyi, hansı avadanlıqda problem olduğu və nə qədər məhsul çıxdığı yazılı qalır. Bu sahədə hazırladığımız TƏHVİL həlli Sənaye 4.0 hakatonunda təqdim olunub.',
+    gostericiler: [
+      { deyer: 'TƏHVİL', etiket: 'ağıllı növbə təhvili həllimiz' },
+      { deyer: 'Sənaye 4.0', etiket: 'hakatonda təqdim olunub' },
+      { deyer: '1 sistem', etiket: 'istehsal, anbar və işçi bir yerdə' },
+    ],
+    daxildir: [
+      { b: 'Növbə təhvili', t: 'Hər növbənin işi, problemləri və tapşırıqları rəqəmsal qeyd olunur, növbəti növbəyə ötürülür.' },
+      { b: 'İstehsal planı', t: 'Plan, faktiki istehsal və geriləmə bir ekranda.' },
+      { b: 'Xammal və hazır məhsul anbarı', t: 'Giriş, sərfiyyat və qalıq; az qalan xammal üçün xəbərdarlıq.' },
+      { b: 'Avadanlıq uçotu', t: 'Texniki baxış, nasazlıq qeydləri və dayanma vaxtı.' },
+      { b: 'İşçilər', t: 'Növbə cədvəli, tapşırıq və məsuliyyət.' },
+      { b: 'Rəhbər paneli', t: 'İstehsal, anbar və problemlər üzrə gündəlik xülasə.' },
+    ],
+    proses: ['Sexdə iş axınının yerində öyrənilməsi', 'Modulların seçimi', 'Planşet və ya terminal üçün interfeys', 'Usta və operatorlara təlim', 'Dəstək və genişlənmə'],
+    kimler: ['Zavodlar', 'Qida istehsalı', 'Tikinti materialları istehsalı', 'Tekstil və mebel istehsalı', 'Logistika və anbar mərkəzləri'],
+    faq: [
+      { s: 'Zavod üçün ERP nə verir?', c: 'İstehsal, anbar və növbə məlumatı bir sistemdə olur: kağız jurnal və ayrı-ayrı Excel cədvəlləri yox olur, rəhbər sexdə nə baş verdiyini real vaxtda görür.' },
+      { s: 'Növbə təhvili necə işləyir?', c: 'Növbəni bitirən usta işi, problemləri və tapşırıqları sistemdə qeyd edir, növbəti usta hamısını görüb təsdiqləyir. Ana səhifədə TƏHVİL təqdimatına baxa bilərsiniz.' },
+      { s: 'Operatorlar kompüterlə işləməyi bilmir, problem olar?', c: 'İnterfeys planşet üçün sadə düymələrlə qurulur, hər usta və operatora yerində təlim keçirik.' },
+      { s: 'Mövcud 1C ilə işləyər?', c: 'Bəli, lazım olan məlumatları 1C ilə inteqrasiya edirik və ya köçürürük.' },
+    ],
+    demo: '/demo/erp',
+    demoBasliq: 'Canlı ERP demosuna baxın',
+    demoTesvir: 'Satış, anbar və maliyyə modullarının bir sistemdə necə işlədiyini özünüz yoxlayın.',
+    acarSozler: ['zavod üçün erp', 'istehsalat proqramı', 'növbə təhvili', 'istehsal uçotu', 'sənaye 4.0', 'erp для производства'],
+    ruQisa:
+      'ERP для завода и производства: передача смены, план производства, склад сырья и готовой продукции, учет оборудования и сотрудников в одной системе. Решение ТƏHVİL представлено на хакатоне «Индустрия 4.0».',
+    sahe: 0,
+  },
+]

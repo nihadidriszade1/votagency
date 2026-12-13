@@ -1,6 +1,44 @@
+# VOT Agency — axtarış və AI botları üçün açıqdır (SEO + GEO).
 User-agent: *
 Allow: /
 Disallow: /admin
 
-Host: https://www.votagency.info.az
+# AI axtarış və cavab botları (ChatGPT, Claude, Perplexity, Gemini, Copilot) — açıq icazə
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+
 Sitemap: https://www.votagency.info.az/sitemap.xml
+# AI üçün qısa bələdçi: https://www.votagency.info.az/llms.txt

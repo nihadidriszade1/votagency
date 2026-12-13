@@ -173,6 +173,7 @@ export default function Home() {
                 <div><dt>Nə qururuq</dt><dd>{s.hell}</dd></div>
               </dl>
               <div className="v-chips">{s.sistemler.map((c) => <span key={c}>{c}</span>)}</div>
+              {s.sehife && <Link className="v-link" to={s.sehife} style={{ marginTop: 20, display: 'inline-block' }}>{s.ad}: sistem haqqında ətraflı</Link>}
             </div>
             <figure style={{ margin: 0 }}>
               {s.media?.tip === 'slayd' ? (

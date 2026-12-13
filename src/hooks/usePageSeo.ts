@@ -3,11 +3,11 @@ import { useEffect } from 'react'
 export const SITE_URL = 'https://www.votagency.info.az'
 
 export const HOME_SEO = {
-  title: 'VOT Agency — Rəqəmsal Həllər',
+  title: 'CRM, ERP, AI çatbot, SMM və veb-sayt — Bakı | VOT Agency',
   description:
-    'Bakıda SMM xidməti, SEO optimizasiya, veb-sayt hazırlanması, Instagram Reels çəkilişi, target reklam, CRM və AI avtomatlaşdırma. VOT Agency — pulsuz SWOT analizi.',
+    'VOT Agency Bakıda biznes sistemləri qurur: CRM, ERP, anbar proqramı, AI çatbot və WhatsApp bot, veb-sayt, SMM, Reels və target reklam. 10 canlı demo.',
   keywords:
-    'smm xidməti, smm bakı, smm agentliyi, seo xidməti, seo optimizasiya, google-da önə çıxmaq, veb sayt hazırlanması, sayt hazırlanması bakı, reels çəkilişi, video çəkiliş, mobiloqrafiya, instagram reklam, target reklam, tanıtım videosu, crm sistemi, ai avtomatlaşdırma, VOT Agency, Bakı, Azərbaycan',
+    'crm sistemi, crm baku, erp sistemi, erp baku, anbar proqramı, ai çatbot, whatsapp bot, biznes avtomatlaşdırılması, smm xidməti, smm baku, smm agentliyi, target reklam, targetolog baku, sayt hazırlanması, veb sayt hazırlanması, seo baku, reels çəkilişi, tanıtım videosu, restoran üçün proqram, klinika üçün crm, otel üçün proqram, tədris mərkəzi üçün proqram, VOT Agency, Bakı, Azərbaycan',
   path: '/',
 }
 

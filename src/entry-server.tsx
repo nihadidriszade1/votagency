@@ -40,3 +40,4 @@ export function render(url: string) {
     </StrictMode>,
   )
 }
+export { musteriler } from './data/vot'

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { YeniNav, YeniFooter, YeniFloat } from '../components/yeni/Qabiq'
-import { butunIsler, sistemler, waLink } from '../data/vot'
+import { butunIsler, sistemler, saheler, waLink } from '../data/vot'
 import { type SeoXidmet } from '../data/seoXidmetler'
 import { usePageSeo, SITE_URL } from '../hooks/usePageSeo'
 import { useSiteData } from '../context/SiteDataContext'
@@ -67,6 +67,7 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
 
   const diger = data.seoServices.filter((d) => d.slug !== x.slug)
   const whatsappLink = waLink(`Salam, VOT! "${x.ad}" xidməti haqqında məlumat almaq istəyirəm.`)
+  const sahe = x.sahe !== undefined ? saheler[x.sahe] : undefined
   const sistem = x.demo ? sistemler.find((s) => s.demo === x.demo) : undefined
 
   return (
@@ -112,6 +113,37 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
             </ul>
           </div>
         </section>
+
+        {/* Sahə nümunəsi */}
+        {sahe && (
+          <section className="v-sec v-dark" aria-labelledby="numune">
+            <div className="v-wrap">
+              <div className="v-head">
+                <div>
+                  <h2 id="numune" className="v-h2">Bu sahə üçün hazırladığımız nümunə</h2>
+                  <p className="v-lead">{sahe.problem} Həll: {sahe.hell}</p>
+                </div>
+              </div>
+              {sahe.media?.tip === 'slayd' && sahe.media.slaydlar && (
+                <div className="v-xslayd" role="region" aria-label={sahe.media.izah} tabIndex={0}>
+                  {sahe.media.slaydlar.map((src, i) => (
+                    <img key={src} src={src} alt={`${sahe.media!.izah}, slayd ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} decoding="async" />
+                  ))}
+                </div>
+              )}
+              {sahe.media?.tip === 'sekil' && <img className="v-xsekil" src={sahe.media.src} alt={sahe.media.izah} loading="lazy" />}
+              {(sahe.media?.tip === 'video' || sahe.video) && (
+                <figure className="v-xvideo">
+                  {sahe.media?.tip === 'video'
+                    ? <video src={sahe.media.src} poster={sahe.media.poster} controls playsInline preload="none" aria-label={sahe.media.izah} />
+                    : <video src={sahe.video!.src} poster={sahe.video!.poster} controls playsInline preload="none" aria-label={sahe.video!.izah} />}
+                  <figcaption>{sahe.media?.tip === 'video' ? sahe.media.izah : sahe.video!.izah}</figcaption>
+                </figure>
+              )}
+              {sahe.media && sahe.media.tip !== 'video' && <p className="v-cap" style={{ color: '#B9B3CB' }}>{sahe.media.izah}</p>}
+            </div>
+          </section>
+        )}
 
         {/* Bütün işlərimiz */}
         {x.videolar && (
@@ -190,6 +222,19 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
             </div>
           </div>
         </section>
+
+        {/* Rusca qısa */}
+        {x.ruQisa && (
+          <section className="v-sec v-xru" lang="ru" aria-label="Кратко на русском" style={{ paddingTop: 0 }}>
+            <div className="v-wrap">
+              <div className="v-xrubox">
+                <span>Кратко на русском</span>
+                <p>{x.ruQisa}</p>
+                <a className="v-link" href={whatsappLink} target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* CTA */}
         <section className="v-sec v-brand v-xcta" aria-labelledby="cta">

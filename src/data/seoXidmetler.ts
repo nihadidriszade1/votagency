@@ -21,6 +21,8 @@ export interface SeoXidmet {
   demoBasliq?: string
   demoTesvir?: string
   acarSozler: string[]
+  ruQisa?: string // rusca qısa xülasə (Bakıda axtarışın bir hissəsi rusca gedir)
+  sahe?: number // data/vot.ts saheler indeksi: səhifədə həmin sahənin real nümunəsi göstərilir
 }
 
 export const seoXidmetler: SeoXidmet[] = [
@@ -36,7 +38,7 @@ export const seoXidmetler: SeoXidmet[] = [
     giris:
       'VOT Agency biznesinizin sosial media hesablarını başdan-ayağa idarə edir: strategiya, kontent planı, çəkiliş, montaj, paylaşım, şərhlərə cavab və reklam. Məqsəd izləyici saymaq deyil — səhifədən gələn zəng, mesaj və satışdır.',
     gostericiler: [
-      { deyer: '3x–8x', etiket: 'orqanik baxış artımı' },
+      { deyer: '13 video', etiket: 'real işlərimiz bu səhifədə' },
       { deyer: '100%', etiket: 'öz çəkiliş və montaj heyəti' },
       { deyer: '24 saat', etiket: 'pulsuz SWOT analiz təhvil' },
     ],
@@ -106,8 +108,8 @@ export const seoXidmetler: SeoXidmet[] = [
     giris:
       'Reklam "boost" düyməsi deyil. Kimə göstəriləcəyini, hansı videonun işləyəcəyini və bir müraciətin neçəyə başa gəldiyini əvvəlcədən hesablayırıq. Hər həftə nəticəyə baxıb büdcəni ən çox satış gətirən reklama yönəldirik.',
     gostericiler: [
-      { deyer: '-30%', etiket: 'müraciət xərcində (CPL) azalma' },
-      { deyer: '+4.2%', etiket: 'ortalama CTR artımı' },
+      { deyer: 'Meta + Google', etiket: 'Instagram, Facebook və Google bir planda' },
+      { deyer: 'A/B test', etiket: 'hər kampaniyada bir neçə kreativ yoxlanır' },
       { deyer: 'Həftəlik', etiket: 'şəffaf ROI və xərc hesabatı' },
     ],
     daxildir: [
@@ -241,7 +243,7 @@ export const seoXidmetler: SeoXidmet[] = [
     slug: 'crm-sistemi',
     ad: 'CRM sistemi',
     qisaTesvir: 'Müştəri bazası, satış hunisi, Instagram/WhatsApp inteqrasiyası və analitika bir paneldə.',
-    title: 'CRM sistemi qurulması — satış və müştəri idarəsi | VOT Agency',
+    title: 'CRM sistemi nədir? Biznes üçün CRM qurulması — Bakı | VOT Agency',
     description:
       'Biznesiniz üçün CRM sistemi: müştəri bazası, satış hunisi, Instagram və WhatsApp müraciətləri bir paneldə, AI ilə avtomatik cavab. Canlı demoya baxın.',
     h1: 'CRM sistemi',
@@ -250,7 +252,7 @@ export const seoXidmetler: SeoXidmet[] = [
       'Instagram-dan, WhatsApp-dan və saytdan gələn müraciətlər itməsin. Qurduğumuz CRM sistemi hər müştərini bir kartda saxlayır, satış mərhələsini göstərir, menecerə tapşırıq verir və təkrarlanan işləri avtomatlaşdırır.',
     gostericiler: [
       { deyer: '0 itki', etiket: 'bütün müraciətlər bir bazada' },
-      { deyer: '+125%', etiket: 'satış konversiyasında yüksəliş' },
+      { deyer: 'Canlı demo', etiket: 'qurmadan əvvəl özünüz sınayın' },
       { deyer: '1–4 həftə', etiket: 'qurulum və komanda təlimi' },
     ],
     daxildir: [
@@ -278,7 +280,7 @@ export const seoXidmetler: SeoXidmet[] = [
     slug: 'ai-avtomatlasdirma',
     ad: 'AI avtomatlaşdırma',
     qisaTesvir: '24/7 WhatsApp və Instagram AI çatbotları, ağıllı satış agentləri və iş axını avtomatlaşdırması.',
-    title: 'AI avtomatlaşdırma və ağıllı çatbotlar — Bakı | VOT Agency',
+    title: 'AI çatbot və WhatsApp bot — biznes avtomatlaşdırma, Bakı | VOT Agency',
     description:
       'Biznesiniz üçün süni intellekt (AI) avtomatlaşdırması: 24/7 WhatsApp və Instagram AI agentləri, n8n/Make axınları və CRM inteqrasiyası. Canlı demoya baxın.',
     h1: 'AI avtomatlaşdırma',
@@ -288,7 +290,7 @@ export const seoXidmetler: SeoXidmet[] = [
     gostericiler: [
       { deyer: '24/7', etiket: 'fasiləsiz ani cavablama' },
       { deyer: '<5 san', etiket: 'ortalama cavab müddəti' },
-      { deyer: '70%', etiket: 'rutin iş yükündə qənaət' },
+      { deyer: 'Azərbaycanca', etiket: 'müştəri ilə təbii yazışma' },
     ],
     daxildir: [
       { b: 'WhatsApp & Instagram AI agentləri', t: 'Məhsul kataloqunuzu bilən, sualları Azərbaycanca cavablandıran və sifariş toplayan AI köməkçilər.' },
@@ -312,3 +314,7 @@ export const seoXidmetler: SeoXidmet[] = [
     acarSozler: ['ai avtomatlaşdırma', 'süni intellekt avtomatlaşdırması', 'whatsapp bot', 'instagram avtocavab', 'ai çatbot bakı', 'biznes avtomatlaşdırılması'],
   },
 ]
+
+// Sahə və əlavə xidmət səhifələri (açar söz analizi, 2026-12-13)
+import { seoSaheler } from './seoSaheler'
+seoXidmetler.push(...seoSaheler)

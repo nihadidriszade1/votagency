@@ -75,6 +75,7 @@ export const aiHeller = [
 
 export type Sahe = {
   ad: string
+  sehife?: string // ətraflı SEO səhifəsi
   problem: string
   hell: string
   sistemler: string[]
@@ -85,6 +86,7 @@ export type Sahe = {
 export const saheler: Sahe[] = [
   {
     ad: 'Sənaye və zavodlar',
+    sehife: '/zavod-ucun-erp',
     problem: 'Növbə dəyişəndə məlumat itir, anbar və istehsal ayrı-ayrı cədvəllərdə aparılır.',
     hell: 'A-dan Z-yə sistem: ERP, anbar, növbə təhvili, işçi və avadanlıq uçotu.',
     sistemler: ['ERP', 'Anbar', 'Növbə təhvili', 'Analitika'],
@@ -92,6 +94,7 @@ export const saheler: Sahe[] = [
   },
   {
     ad: 'Klinika və laboratoriya',
+    sehife: '/klinika-ucun-crm',
     problem: 'Zənglər və mesajlar cavabsız qalır, qəbul cədvəli əl ilə aparılır.',
     hell: 'AI qəbul köməkçisi, onlayn növbə, pasiyent bazası və nəticə bildirişləri.',
     sistemler: ['AI çatbot', 'Görüş və növbə', 'CRM'],
@@ -100,6 +103,7 @@ export const saheler: Sahe[] = [
   },
   {
     ad: 'Otel',
+    sehife: '/otel-ucun-proqram',
     problem: 'Rezervasiyaların böyük hissəsi komissiya alan platformalardan gəlir.',
     hell: 'WhatsApp və saytda birbaşa rezervasiya qəbul edən AI bot, otaq və qonaq idarəsi.',
     sistemler: ['AI çatbot', 'Rezervasiya', 'CRM'],
@@ -107,6 +111,7 @@ export const saheler: Sahe[] = [
   },
   {
     ad: 'Restoran və kafe',
+    sehife: '/restoran-ucun-proqram',
     problem: 'Sifariş, masa rezervi və anbar ayrı-ayrı yerlərdə izlənir.',
     hell: 'Sifariş və rezerv sistemi, anbar qalığı, müştəri bazası, avtomatik cavab.',
     sistemler: ['Sifariş', 'Anbar', 'AI çatbot'],
@@ -114,6 +119,7 @@ export const saheler: Sahe[] = [
   },
   {
     ad: 'Tədris mərkəzi',
+    sehife: '/tedris-merkezi-ucun-proqram',
     problem: 'Müraciətlər Instagram-da itir, qeydiyyat və ödəniş dəftərdə aparılır.',
     hell: 'İmtahan, davamiyyət, qəbul, ödəniş və sertifikat bir platformada. Müəllim, tələbə və rəhbər hər biri öz panelində.',
     sistemler: ['Prisma', 'Davamiyyət', 'İmtahan', 'SMM'],

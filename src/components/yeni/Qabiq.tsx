@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { xidmetler, waLink, TELEFON, EMAIL, INSTAGRAM, UNVAN, IS_SAATI } from '../../data/vot'
+import { saheler, xidmetler, waLink, TELEFON, EMAIL, INSTAGRAM, UNVAN, IS_SAATI } from '../../data/vot'
 
 export const TEL_GOSTER = '070 544 80 01'
 export const TEL_URL = `tel:+994${TELEFON.slice(1)}`
@@ -85,10 +85,14 @@ export function YeniFooter({ ev = false }: { ev?: boolean }) {
           <h3>Keçidlər</h3>
           <a href={k('#xidmetler')}>Xidmətlər</a><a href={k('#sistemler')}>Sistemlər və demolar</a><a href={k('#saheler')}>Sahələr</a>
           <a href={k('#isler')}>SMM işləri</a><a href={k('#komanda')}>Komanda</a><a href={k('#faq')}>Suallar (FAQ)</a><a href={k('#elaqe')}>Əlaqə</a>
+          <h3 style={{ marginTop: 20 }}>Sahələr</h3>
+          {saheler.filter((x) => x.sehife).map((x) => <Link key={x.sehife} to={x.sehife!}>{x.ad}</Link>)}
         </nav>
         <nav aria-label="Xidmətlər">
           <h3>Xidmətlər</h3>
           {xidmetler.map((x) => <Link key={x.ad} to={x.link}>{x.ad}</Link>)}
+          <Link to="/erp-sistemi">ERP sistemi</Link>
+          <Link to="/anbar-proqrami">Anbar proqramı</Link>
         </nav>
         <div className="v-fcon">
           <h3>Əlaqə</h3>

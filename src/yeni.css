@@ -441,3 +441,14 @@
   .v-gost div { padding: 14px 0; }
   .vy .v-dxgrid, .vy .v-xdiger ul { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Sahə nümunəsi + rusca blok */
+.v-xslayd { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+.v-xslayd img { flex: 0 0 min(560px, 82%); aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; scroll-snap-align: start; background: #211C38; }
+.v-xsekil { width: 100%; max-width: 980px; border-radius: 16px; display: block; }
+.v-xvideo { margin: 24px 0 0; max-width: 360px; }
+.v-xvideo video { width: 100%; aspect-ratio: 9 / 16; border-radius: 16px; background: #000; object-fit: cover; }
+.v-xvideo figcaption { color: #B9B3CB; font-size: 14px; margin-top: 10px; }
+.v-xrubox { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--cyan); border-radius: 16px; padding: 28px 32px; display: grid; gap: 12px; max-width: 860px; }
+.v-xrubox span { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.vy .v-xrubox p { font-size: 17px; color: var(--ink); }

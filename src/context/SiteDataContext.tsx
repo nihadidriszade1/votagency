@@ -153,6 +153,7 @@ interface SiteDataContextValue {
 const SiteDataContext = createContext<SiteDataContextValue | null>(null)
 
 const LEGACY_HOME_TITLES = new Set([
+  'VOT Agency — Rəqəmsal Həllər',
   'SMM xidməti, Reels çəkilişi, reklam və CRM | VOT Agency Bakı',
   'SMM xidməti, SEO, veb-sayt, Reels çəkilişi və CRM | VOT Agency Bakı',
 ])

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(kok, 'dist')
 const SAYT = 'https://www.votagency.info.az'
-const { render, seoXidmetler } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
+const { render, seoXidmetler, musteriler } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
 const sablon = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8')
 
 const demo = (slug, ad, tesvir, keywords) => ({
@@ -142,4 +142,40 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
 ).join('\n')}\n</urlset>\n`
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), xml)
 console.log('✓ sitemap.xml', SEHIFELER.length, 'səhifə')
+// llms.txt — AI axtarış sistemləri (ChatGPT, Claude, Perplexity) üçün saytın qısa xəritəsi (GEO).
+// Mətn seoXidmetler-dən qurulur: yeni səhifə əlavə olunanda avtomatik yenilənir. Qiymət yoxdur.
+{
+  const xidmet = seoXidmetler.filter((x) => !x.sahe && x.sahe !== 0)
+  const sahe = seoXidmetler.filter((x) => x.sahe !== undefined)
+  const sətir = (x) => `- [${x.ad}](${SAYT}/${x.slug}): ${x.qisaTesvir}`
+  const demolar = SEHIFELER.filter((s) => s.url.startsWith('/demo/')).map((s) => `- [${s.title.replace(' | VOT Agency Bakı', '')}](${SAYT}${s.url}): ${s.desc}`)
+  const musteriAdlari = musteriler.join(', ')
+  const llms = `# VOT Agency
+
+> VOT Agency Bakıda (Azərbaycan) fəaliyyət göstərən rəqəmsal agentlikdir. Bizneslər üçün CRM, ERP, anbar proqramı, AI çatbot (WhatsApp, Instagram, sayt), veb-sayt və onlayn mağaza qurur; eyni komanda SMM, Reels və tanıtım videosu çəkilişi, target reklam və SEO xidməti göstərir. Restoran, klinika, otel, tədris mərkəzi və zavodlar üçün sahəyə uyğun sistemlər hazırlayır. Saytda 10 sistemin canlı demosu var.
+
+Əlaqə: telefon və WhatsApp +994 70 544 80 01, e-poçt info@votagency.az, Instagram https://www.instagram.com/votagency_, ünvan Baku White City, Bakı. İş saatı: bazar ertəsi – şənbə, 09:00–19:00. Dillər: Azərbaycan, rus. Xidmət ərazisi: Bakı və bütün Azərbaycan.
+Qiymətlər saytda göstərilmir: hər layihə biznesin ehtiyacına görə görüşdə müəyyən olunur.
+
+## Xidmətlər
+${xidmet.map(sətir).join('\n')}
+
+## Sahələr üzrə həllər
+${sahe.map(sətir).join('\n')}
+
+## Canlı demolar
+${demolar.join('\n')}
+
+## Nümunə işlər
+- Prisma: tədris mərkəzləri üçün idarəetmə platforması (qəbul, davamiyyət, imtahan, ödəniş, sertifikat)
+- TƏHVİL: zavodlar üçün ağıllı növbə təhvili sistemi (Sənaye 4.0 hakatonu)
+- Yığdığımız saytlar: Sibtal, Wave Solutions, Decoria (decoria.az), Güllərim (gullerim.az)
+- Müştərilər: ${musteriAdlari}
+
+## Кратко на русском
+VOT Agency — digital-агентство в Баку: CRM, ERP, складской учет, AI-чат-боты для WhatsApp и Instagram, сайты и интернет-магазины, SMM, съемка Reels, таргетированная реклама и SEO. Решения для ресторанов, клиник, отелей, учебных центров и производств. Телефон и WhatsApp: +994 70 544 80 01.
+`
+  fs.writeFileSync(path.join(dist, 'llms.txt'), llms)
+  console.log('✓ llms.txt')
+}
 fs.rmSync(path.join(kok, 'dist-ssr'), { recursive: true, force: true })

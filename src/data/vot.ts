@@ -168,6 +168,15 @@ export const smmIsler: Is[] = [
   { src: '/isler/tanitim-2.mp4', poster: '/isler/tanitim-2.jpg', musteri: 'Sosial media', ne: 'Aparıcı ilə tanıtım videosu' },
 ]
 
+// Bütün video işlərimiz (xidmət səhifələrində hamısı göstərilir). Son 4-ü Nihadın reposundakı public/portfel-dəndir.
+export const butunIsler: Is[] = [
+  ...smmIsler,
+  { src: '/portfel/talant-reqemsal-bacariq.mp4', poster: '/portfel/talant-reqemsal-bacariq.jpg', musteri: 'Talant Tədris Mərkəzi', ne: 'Şəkidə rəqəmsal bacarıqlar' },
+  { src: '/portfel/gitara-cekilis.mp4', poster: '/portfel/gitara-cekilis.jpg', musteri: 'Çəkiliş', ne: 'Gitara ifası, Reels' },
+  { src: '/portfel/vot-backstage.mp4', poster: '/portfel/vot-backstage.jpg', musteri: 'VOT', ne: 'Backstage, motion qrafika' },
+  { src: '/portfel/vot-kofe-karikatura.mp4', poster: '/portfel/vot-kofe-karikatura.jpg', musteri: 'VOT', ne: 'Karikatura animasiyası' },
+]
+
 export type Uzv = { ad: string; vezife: string; sahe: string; foto?: string }
 
 export const komanda: Uzv[] = [

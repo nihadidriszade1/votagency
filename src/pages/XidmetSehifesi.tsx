@@ -1,6 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import Button from '../components/ui/Button'
+import { YeniNav, YeniFooter, YeniFloat } from '../components/yeni/Qabiq'
+import { butunIsler, sistemler, waLink } from '../data/vot'
 import { type SeoXidmet } from '../data/seoXidmetler'
 import { usePageSeo, SITE_URL } from '../hooks/usePageSeo'
 import { useSiteData } from '../context/SiteDataContext'
@@ -48,8 +49,9 @@ function schema(x: SeoXidmet) {
 }
 
 export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
-  const { data, whatsappUrl } = useSiteData()
+  const { data } = useSiteData()
   const x = data.seoServices.find((s) => s.slug === propX.slug) ?? propX
+  const [faqAciq, setFaqAciq] = useState<number | null>(0)
 
   usePageSeo({
     title: x.title,
@@ -60,255 +62,160 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    setFaqAciq(0)
   }, [x.slug])
 
   const diger = data.seoServices.filter((d) => d.slug !== x.slug)
-  const whatsappLink = whatsappUrl(`Salam VOT Agency! "${x.ad}" xidməti üzrə pulsuz analiz və qiymət təklifi almaq istəyirəm.`)
+  const whatsappLink = waLink(`Salam, VOT! "${x.ad}" xidməti haqqında məlumat almaq istəyirəm.`)
+  const sistem = x.demo ? sistemler.find((s) => s.demo === x.demo) : undefined
 
   return (
-    <article className="relative px-6 pt-32 pb-24 lg:pt-40">
-      <div className="max-w-6xl mx-auto">
-        <nav aria-label="Breadcrumb" className="mb-8">
-          <ol className="flex items-center gap-2 font-mono text-xs text-boz list-none">
-            <li>
-              <Link to="/" className="hover:text-white transition-colors">
-                ana səhifə
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-white">
-              {x.ad.toLowerCase()}
-            </li>
-          </ol>
-        </nav>
-
+    <div className="vy">
+      <YeniNav />
+      <main>
         {/* Başlıq */}
-        <header className="max-w-3xl">
-          <span className="mono-pill">vot agency · bakı, azərbaycan</span>
-          <h1 className="mt-6 text-4xl sm:text-6xl font-semibold tracking-[-0.035em] leading-[1.03] text-white">
-            {x.h1} <span className="vurgu font-normal">{x.vurgu}</span>
-          </h1>
-          <p className="mt-6 text-slate-300 text-base sm:text-lg leading-relaxed">{x.giris}</p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Button
-              as="a"
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="primary"
-              size="lg"
-            >
-              WhatsApp-da yazın
-            </Button>
-            <Link to="/#contact" className="inline-flex">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                Pulsuz SWOT & SEO analizi
-              </Button>
-            </Link>
-          </div>
-        </header>
-
-        {/* Key Results / Trust Strip */}
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {x.gostericiler.map((g) => (
-            <div key={g.etiket} className="glass-card rounded-2xl p-6 hover:translate-y-0">
-              <div className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">{g.deyer}</div>
-              <div className="mt-1.5 font-mono text-xs text-mor">{g.etiket}</div>
+        <section className="v-dark v-xhero">
+          <div className="v-wrap">
+            <nav aria-label="Breadcrumb">
+              <ol className="v-bc">
+                <li><Link to="/">Ana səhifə</Link></li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page">{x.ad}</li>
+              </ol>
+            </nav>
+            <h1 className="v-h1">{x.h1} <em>{x.vurgu}</em></h1>
+            <p className="v-lead">{x.giris}</p>
+            <div className="v-cta">
+              <a className="v-btn v-btn--p" href={whatsappLink} target="_blank" rel="noopener noreferrer">WhatsApp-da yazın</a>
+              <a className="v-btn v-btn--s" href="/#elaqe">Pulsuz görüş təyin edin</a>
             </div>
-          ))}
-        </div>
-
-        {/* Nələr daxildir */}
-        <section aria-labelledby="daxildir" className="mt-24">
-          <h2 id="daxildir" className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
-            {x.ad} — <span className="vurgu font-normal">nələr daxildir</span>
-          </h2>
-          <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 list-none">
-            {x.daxildir.map((d, i) => (
-              <li key={d.b} className="glass-card rounded-2xl p-6">
-                <span className="font-mono text-[11px] text-mor bg-mor/10 border border-mor/20 px-2 py-0.5 rounded-full">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-4 text-lg font-semibold text-white">{d.b}</h3>
-                <p className="mt-2 text-sm text-boz leading-relaxed">{d.t}</p>
-              </li>
-            ))}
-          </ul>
+            <dl className="v-gost">
+              {x.gostericiler.map((g) => (
+                <div key={g.etiket}><dt>{g.etiket}</dt><dd>{g.deyer}</dd></div>
+              ))}
+            </dl>
+          </div>
         </section>
 
-        {/* Nümunə işlər */}
-        {x.videolar && (
-          <section aria-labelledby="isler" className="mt-24">
-            <h2 id="isler" className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
-              Gördüyümüz <span className="vurgu font-normal">işlərdən</span>
-            </h2>
-            <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-4xl">
-              {x.videolar.map((v) => (
-                <video
-                  key={v}
-                  src={`/portfel/${v}.mp4`}
-                  poster={`/portfel/${v}.jpg`}
-                  controls
-                  preload="none"
-                  playsInline
-                  aria-label={`VOT Agency — ${x.ad.toLowerCase()} nümunəsi`}
-                  className="aspect-[9/16] w-full rounded-2xl border border-white/10 bg-black object-cover"
-                />
+        {/* Nələr daxildir */}
+        <section className="v-sec" aria-labelledby="daxildir">
+          <div className="v-wrap">
+            <h2 id="daxildir" className="v-h2">Xidmətə nələr daxildir?</h2>
+            <ul className="v-dxgrid">
+              {x.daxildir.map((d, i) => (
+                <li key={d.b} className="v-dx">
+                  <span className="v-snum">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{d.b}</h3>
+                  <p>{d.t}</p>
+                </li>
               ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Bütün işlərimiz */}
+        {x.videolar && (
+          <section className="v-sec v-dark" aria-labelledby="isler" id="isler">
+            <div className="v-wrap">
+              <div className="v-head">
+                <div>
+                  <h2 id="isler" className="v-h2">Gördüyümüz işlər</h2>
+                  <p className="v-lead">{butunIsler.length} video: ssenari, çəkiliş və montaj öz komandamızdadır. Səsli izləmək üçün videoya toxunun.</p>
+                </div>
+                <a className="v-link" href={whatsappLink} target="_blank" rel="noopener noreferrer">Bizim üçün də belə video çəkin</a>
+              </div>
+              <div className="v-reels">
+                {butunIsler.map((v) => (
+                  <figure className={`v-reel${v.uf ? ' v-reel--uf' : ''}`} key={v.src}>
+                    <video src={v.src} poster={v.poster} controls playsInline preload="none" aria-label={`${v.musteri}: ${v.ne}`} />
+                    <figcaption><b>{v.musteri}</b>{v.ne}</figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
-            <Link to="/#smm-portfel" className="inline-block mt-6 font-mono text-xs text-boz hover:text-white transition-colors">
-              bütün portfelə bax →
-            </Link>
           </section>
         )}
 
-        {/* Canlı Demo bloku */}
+        {/* Canlı demo */}
         {x.demo && (
-          <section aria-labelledby="demo" className="mt-24 glass-card rounded-3xl p-8 sm:p-10 border border-mor/25">
-            <span className="mono-pill mb-4">interaktiv önizləmə</span>
-            <h2 id="demo" className="text-2xl sm:text-3xl font-semibold text-white">
-              {x.demoBasliq ?? (
-                <>
-                  Canlı <span className="vurgu font-normal">demoya</span> baxın
-                </>
+          <section className="v-sec v-dark v-sist" aria-labelledby="demo">
+            <div className="v-wrap v-xdemo">
+              <div>
+                <h2 id="demo" className="v-h2">{x.demoBasliq ?? 'Canlı demoya baxın'}</h2>
+                <p className="v-lead">{x.demoTesvir ?? 'Qurduğumuz sistemin real interfeysini özünüz yoxlayın.'}</p>
+                <Link className="v-btn v-btn--p" to={x.demo} style={{ marginTop: 28 }}>Canlı demoya bax →</Link>
+              </div>
+              {sistem && (
+                <Link to={x.demo} className="v-xdshot" aria-label={`${sistem.ad} demosunu açın`}>
+                  <img src={sistem.sekil} alt={`${sistem.ad} demosunun ekranı`} />
+                </Link>
               )}
-            </h2>
-            <p className="mt-3 text-boz max-w-xl leading-relaxed">
-              {x.demoTesvir ?? 'Qurduğumuz sistemin real interfeysini sınayın — canlı panellər və hesabatlar.'}
-            </p>
-            <div className="mt-6">
-              <Link to={x.demo}>
-                <Button variant="primary">Canlı demoya bax →</Button>
-              </Link>
             </div>
           </section>
         )}
 
         {/* Proses + kimlər üçün */}
-        <div className="mt-24 grid lg:grid-cols-2 gap-10">
-          <section aria-labelledby="proses">
-            <h2 id="proses" className="text-3xl font-semibold tracking-tight text-white">
-              Necə <span className="vurgu font-normal">işləyirik</span>
-            </h2>
-            <ol className="mt-8 flex flex-col gap-3 list-none">
-              {x.proses.map((p, i) => (
-                <li
-                  key={p}
-                  className="flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-5 py-4"
-                >
-                  <span className="font-mono text-xs text-mor font-semibold">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-white">{p}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section aria-labelledby="kimler">
-            <h2 id="kimler" className="text-3xl font-semibold tracking-tight text-white">
-              Kimlər <span className="vurgu font-normal">üçün</span>
-            </h2>
-            <ul className="mt-8 flex flex-wrap gap-2.5 list-none">
-              {x.kimler.map((k) => (
-                <li key={k} className="mono-pill normal-case">
-                  {k}
-                </li>
-              ))}
-            </ul>
-
-            {/* Semantic keyword scope */}
-            <div className="mt-10 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-3">
-                Əhatə olunan əsas istiqamətlər
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {x.acarSozler.map((kw) => (
-                  <span
-                    key={kw}
-                    className="rounded-lg bg-mor/10 border border-mor/20 px-3 py-1 text-xs text-slate-200"
-                  >
-                    {kw}
-                  </span>
+        <section className="v-sec" aria-label="İş qaydası">
+          <div className="v-wrap v-xiki">
+            <div>
+              <h2 className="v-h2" id="proses">Necə işləyirik?</h2>
+              <ol className="v-xproses">
+                {x.proses.map((p, i) => (
+                  <li key={p}><span>{String(i + 1).padStart(2, '0')}</span>{p}</li>
                 ))}
-              </div>
+              </ol>
             </div>
-          </section>
-        </div>
+            <div>
+              <h2 className="v-h2" id="kimler">Kimlər üçündür?</h2>
+              <ul className="v-chips v-xkim">
+                {x.kimler.map((k) => <li key={k}><span>{k}</span></li>)}
+              </ul>
+            </div>
+          </div>
+        </section>
 
         {/* FAQ */}
-        <section aria-labelledby="faq" className="mt-24 max-w-3xl">
-          <h2 id="faq" className="text-3xl font-semibold tracking-tight text-white">
-            Tez-tez verilən <span className="vurgu font-normal">suallar</span>
-          </h2>
-          <div className="mt-8 flex flex-col gap-3">
-            {x.faq.map((f) => (
-              <details
-                key={f.s}
-                className="group rounded-2xl border border-white/[0.07] bg-white/[0.02] px-6 py-5 open:border-mor/40 open:bg-qara/70 transition-colors"
-              >
-                <summary className="cursor-pointer list-none flex items-center justify-between gap-4 text-white font-medium">
-                  <h3 className="text-base font-medium">{f.s}</h3>
-                  <span className="font-mono text-mor transition-transform group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-3 text-slate-300 text-sm leading-relaxed">{f.c}</p>
-              </details>
-            ))}
+        <section className="v-sec" id="faq" style={{ paddingTop: 0 }} aria-labelledby="xfaq">
+          <div className="v-wrap v-faq">
+            <h2 className="v-h2" id="xfaq">Tez-tez verilən suallar</h2>
+            <div>
+              {x.faq.map((f, i) => (
+                <div className="v-fq" key={f.s}>
+                  <button aria-expanded={faqAciq === i} aria-controls={`x-fq-${i}`} onClick={() => setFaqAciq(faqAciq === i ? null : i)}>
+                    <span>{f.s}</span><i aria-hidden="true">{faqAciq === i ? '−' : '+'}</i>
+                  </button>
+                  <div id={`x-fq-${i}`} hidden={faqAciq !== i}><p>{f.c}</p></div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Direct Conversion Banner */}
-        <section
-          aria-labelledby="cta-banner"
-          className="mt-24 rounded-3xl border border-mor/30 bg-gradient-to-br from-mor/15 via-qara to-mavi/10 p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8"
-        >
-          <div className="max-w-xl">
-            <span className="mono-pill mb-4">pulsuz ilkin audit</span>
-            <h2 id="cta-banner" className="text-2xl sm:text-3xl font-semibold text-white">
-              {x.ad} üzrə <span className="vurgu font-normal">pulsuz strategiya</span> alın
-            </h2>
-            <p className="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-              Biznesinizi analiz edək, rəqiblərinizlə müqayisə aparaq və 24 saat ərzində sizə uyğun dəqiq yol xəritəsi təqdim edək.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <Button
-              as="a"
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="primary"
-              size="lg"
-            >
-              WhatsApp-da yazın
-            </Button>
-            <Link to="/#contact" className="inline-flex">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                Formu doldurun
-              </Button>
-            </Link>
+        {/* CTA */}
+        <section className="v-sec v-brand v-xcta" aria-labelledby="cta">
+          <div className="v-wrap">
+            <h2 id="cta" className="v-h2">{x.ad}: biznesinizə necə uyğunlaşır?</h2>
+            <p className="v-lead">Yazın, görüş təyin edək: işinizə baxırıq, nəyi necə edəcəyimizi aydın danışırıq.</p>
+            <div className="v-cta">
+              <a className="v-btn v-btn--w" href={whatsappLink} target="_blank" rel="noopener noreferrer">WhatsApp-da yazın</a>
+              <a className="v-btn v-btn--o" href="/#elaqe">Formu doldurun</a>
+            </div>
           </div>
         </section>
 
-        {/* Digər xidmətlər — daxili keçidlər */}
-        <nav aria-label="Digər xidmətlər" className="mt-20">
-          <h2 className="text-2xl font-semibold text-white">
-            Digər <span className="vurgu font-normal">xidmətlərimiz</span>
-          </h2>
-          <ul className="mt-6 flex flex-wrap gap-3 list-none">
-            {diger.map((d) => (
-              <li key={d.slug}>
-                <Link
-                  to={`/${d.slug}`}
-                  className="inline-flex rounded-full border border-white/15 px-5 py-2.5 text-sm text-white hover:border-mor/50 hover:bg-mor/10 transition-all"
-                >
-                  {d.ad}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        {/* Digər xidmətlər */}
+        <nav className="v-sec v-xdiger" aria-label="Digər xidmətlər">
+          <div className="v-wrap">
+            <h2 className="v-h2">Digər xidmətlərimiz</h2>
+            <ul>
+              {diger.map((d) => <li key={d.slug}><Link to={`/${d.slug}`}>{d.ad} <i aria-hidden="true">→</i></Link></li>)}
+            </ul>
+          </div>
         </nav>
-      </div>
-
+      </main>
+      <YeniFooter />
+      <YeniFloat />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(x)) }} />
-    </article>
+    </div>
   )
 }

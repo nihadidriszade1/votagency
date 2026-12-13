@@ -388,3 +388,56 @@
 .v-fq i { font-style: normal; font-size: 26px; color: var(--acc); line-height: 1; }
 .vy .v-fq p { color: var(--muted); padding: 0 0 22px; max-width: 68ch; }
 @media (max-width: 960px) { .v-faq { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+/* Xidmət səhifəsi */
+.v-dark h2, .v-dark h3 { color: #fff; }
+.v-xhero { padding: 56px 0 88px; background: radial-gradient(1100px 480px at 90% 0%, rgba(91,46,229,.32), transparent 60%), var(--dark); }
+.vy .v-bc { list-style: none; padding: 0; margin: 0 0 32px; display: flex; gap: 10px; font-size: 14px; color: #8A839F; }
+.vy .v-bc a { color: #B9B3CB; text-decoration: none; }
+.vy .v-bc a:hover { color: #fff; }
+.vy .v-bc [aria-current] { color: #fff; }
+.vy .v-h1 { color: #fff; font-size: clamp(42px, 6vw, 80px); line-height: .98; max-width: 16ch; text-wrap: balance; }
+.v-h1 em { font-style: normal; color: var(--cyan); display: block; }
+.v-xhero .v-lead { max-width: 60ch; }
+.v-gost { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 56px 0 0; }
+.v-gost div { border-top: 1px solid #3A3354; padding-top: 18px; display: flex; flex-direction: column-reverse; gap: 6px; }
+.v-gost dd { margin: 0; font-family: 'VHead', sans-serif; font-weight: 700; font-size: clamp(28px, 3vw, 40px); color: #fff; letter-spacing: -.03em; }
+.v-gost dt { color: #B9B3CB; font-size: 15px; }
+.vy .v-dxgrid { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.v-dx { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px; transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s; }
+.v-dx:hover { transform: translateY(-4px); border-color: rgba(91,46,229,.4); }
+.v-dx .v-snum { color: var(--acc); }
+.v-dx h3 { font-size: 21px; line-height: 1.15; }
+.vy .v-dx p { color: var(--muted); font-size: 15.5px; }
+.v-xdemo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+.v-xdemo .v-btn { display: inline-flex; }
+.v-xdshot { display: block; border-radius: 18px; overflow: hidden; border: 1px solid #332C4E; background: #F4F1EA; box-shadow: 0 40px 80px -40px rgba(0,0,0,.6); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.v-xdshot:hover { transform: translateY(-6px) rotate(-.4deg); }
+.v-xdshot img { width: 100%; display: block; }
+.v-xiki { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+.v-xiki .v-h2 { font-size: clamp(30px, 3.4vw, 44px); }
+.vy .v-xproses { list-style: none; padding: 0; margin: 32px 0 0; border-top: 1px solid var(--ink); }
+.v-xproses li { display: flex; gap: 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 600; color: var(--ink); }
+.v-xproses span { color: var(--acc); font-weight: 700; font-size: 14px; }
+.vy .v-xkim { list-style: none; padding: 0; margin-top: 32px; }
+.v-xcta .v-h2 { color: #fff; }
+.vy .v-xcta .v-lead { color: #E6DEFF; }
+.vy .v-btn--w { background: #fff; color: var(--acc-ink); }
+.vy .v-btn--w:hover { background: var(--dark); color: #fff; }
+.vy .v-btn--o { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+.vy .v-btn--o:hover { background: #fff; color: var(--acc-ink); }
+.v-xdiger .v-h2 { font-size: clamp(28px, 3vw, 40px); }
+.vy .v-xdiger ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.vy .v-xdiger a { display: flex; justify-content: space-between; align-items: center; min-height: 64px; padding: 0 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; font-weight: 700; }
+.vy .v-xdiger a:hover { border-color: var(--acc); color: var(--acc); }
+.v-xdiger i { font-style: normal; transition: transform .3s; }
+.v-xdiger a:hover i { transform: translateX(5px); }
+@media (max-width: 960px) {
+  .v-xdemo, .v-xiki { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .vy .v-dxgrid, .vy .v-xdiger ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .v-gost { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 40px; }
+  .v-gost div { padding: 14px 0; }
+  .vy .v-dxgrid, .vy .v-xdiger ul { grid-template-columns: minmax(0, 1fr); }
+}

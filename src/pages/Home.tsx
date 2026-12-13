@@ -2,67 +2,24 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router'
 import '../yeni.css'
+import { YeniNav, YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
 import { usePageSeo } from '../hooks/usePageSeo'
 import { useSiteData } from '../context/SiteDataContext'
 import {
   sistemler, aiHeller, saheler, evezEdir, musteriler, elaveMusteriler, saytlar,
-  smmIsler, komanda, proses, xidmetler, kateqoriyalar,
+  smmIsler, komanda, proses, xidmetler, kateqoriyalar, waLink, EMAIL,
 } from '../data/vot'
 import type { Kateqoriya } from '../data/vot'
-
-function Loqo({ acik = false }: { acik?: boolean }) {
-  const herf = acik ? '#FFFFFF' : '#2F3238'
-  const alt = acik ? '#B9B3CB' : '#5F6368'
-  return (
-    <svg width="113" height="47" viewBox="0 0 220 92" role="img" aria-label="VOT Agency">
-      <defs>
-        <linearGradient id={acik ? 'vy-og2' : 'vy-og'} x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor={acik ? '#7B5CFF' : '#5B2EE5'} /><stop offset="1" stopColor={acik ? '#A77BFF' : '#8A3BE0'} />
-        </linearGradient>
-      </defs>
-      <text x="0" y="62" fontFamily="VLogo, sans-serif" fontWeight="800" fontSize="74" fill={herf} letterSpacing="-2">V</text>
-      <circle cx="97" cy="36" r="24" fill="none" stroke={`url(#${acik ? 'vy-og2' : 'vy-og'})`} strokeWidth="13" />
-      <circle cx="116" cy="15" r="8" fill="#4FD8E0" />
-      <text x="129" y="62" fontFamily="VLogo, sans-serif" fontWeight="800" fontSize="74" fill={herf}>T</text>
-      <text x="4" y="88" fontFamily="VLogo, sans-serif" fontWeight="600" fontSize="17" fill={alt} letterSpacing="10.5">AGENCY</text>
-    </svg>
-  )
-}
-
-function IkonIG() {
-  return <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
-}
-function IkonWA() {
-  return <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z" /></svg>
-}
-function IkonTel() {
-  return <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
-}
-
-const menyu = [
-  { href: '#xidmetler', ad: 'Xidmətlər' },
-  { href: '#sistemler', ad: 'Sistemlər' },
-  { href: '#saheler', ad: 'Sahələr' },
-  { href: '#isler', ad: 'SMM işləri' },
-  { href: '#komanda', ad: 'Komanda' },
-  { href: '#faq', ad: 'Suallar' },
-  { href: '#elaqe', ad: 'Əlaqə' },
-]
 
 const ehtiyaclar = ['CRM', 'ERP', 'AI çatbot', 'Veb-sayt', 'SMM və reklam', 'Başqa sistem']
 
 export default function Home() {
-  const { data, whatsappUrl, telUrl, addLead } = useSiteData()
+  const { data, addLead } = useSiteData()
   const { settings, faqs } = data
   usePageSeo({ title: settings.homeSeoTitle, description: settings.homeSeoDescription, keywords: settings.homeSeoKeywords, path: '/' })
-  const waLink = (t: string) => whatsappUrl(t)
-  const EMAIL = settings.email
-  const INSTAGRAM = settings.instagramUrl
-  const UNVAN = settings.address
-  const IS_SAATI = settings.workingHours
-  const telGoster = settings.phoneDisplay
+  const telGoster = TEL_GOSTER
+  const telUrl = TEL_URL
   const [faqAciq, setFaqAciq] = useState<number | null>(0)
-  const [menyuAciq, setMenyuAciq] = useState(false)
   const [sahe, setSahe] = useState(0)
   const [kat, setKat] = useState<Kateqoriya | 'hamisi'>('hamisi')
   const [slayd, setSlayd] = useState(0)
@@ -86,21 +43,7 @@ export default function Home() {
 
   return (
     <div className="vy">
-      <header className="v-nav">
-        <div className="v-wrap">
-          <Link to="/" aria-label="VOT Agency, ana səhifə"><Loqo acik /></Link>
-          <nav aria-label="Əsas menyu">
-            {menyu.map((m) => <a key={m.href} href={m.href}>{m.ad}</a>)}
-          </nav>
-          <a className="v-btn v-btn--p" href="#elaqe">Demo sifariş et</a>
-          <button className="v-menu" aria-expanded={menyuAciq} aria-controls="v-mob" onClick={() => setMenyuAciq(!menyuAciq)}>
-            {menyuAciq ? 'Bağla' : 'Menyu'}
-          </button>
-        </div>
-        <div className="v-mob" id="v-mob" data-open={menyuAciq}>
-          {menyu.map((m) => <a key={m.href} href={m.href} onClick={() => setMenyuAciq(false)}>{m.ad}</a>)}
-        </div>
-      </header>
+      <YeniNav ev />
 
       {/* 1. Hero */}
       <section className="v-hero">
@@ -374,46 +317,8 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="v-foot">
-        <div className="v-wrap v-fgrid">
-          <div>
-            <Loqo acik />
-            <p className="v-fdesc">Bakıda SMM, Reels çəkilişi, target reklam, veb-sayt, CRM, ERP və AI avtomatlaşdırma: hamısı bir komandada.</p>
-            <p className="v-fslogan">Visual. Optimization. Targeting.</p>
-          </div>
-          <nav aria-label="Keçidlər">
-            <h3>Keçidlər</h3>
-            <a href="#xidmetler">Xidmətlər</a><a href="#sistemler">Sistemlər və demolar</a><a href="#saheler">Sahələr</a>
-            <a href="#isler">SMM işləri</a><a href="#komanda">Komanda</a><a href="#faq">Suallar (FAQ)</a><a href="#elaqe">Əlaqə</a>
-          </nav>
-          <nav aria-label="Xidmətlər">
-            <h3>Xidmətlər</h3>
-            {xidmetler.map((x) => x.link.startsWith('#')
-              ? <a key={x.ad} href={x.link}>{x.ad}</a>
-              : <Link key={x.ad} to={x.link}>{x.ad}</Link>)}
-          </nav>
-          <div className="v-fcon">
-            <h3>Əlaqə</h3>
-            <p><span>Zəng və WhatsApp</span><a href={telUrl}>{telGoster}</a></p>
-            <p><span>E-poçt</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-            <p><span>Ünvan</span>{UNVAN}</p>
-            <p><span>İş saatı</span>{IS_SAATI}</p>
-            <div className="v-sosial">
-              <a href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram: votagency_"><IkonIG /></a>
-              <a href={waLink('Salam, VOT!')} target="_blank" rel="noopener" aria-label="WhatsApp"><IkonWA /></a>
-            </div>
-          </div>
-        </div>
-        <div className="v-wrap v-falt">
-          <span>© {new Date().getFullYear()} VOT Agency. Bütün hüquqlar qorunur. Bakı, Azərbaycan.</span>
-        </div>
-      </footer>
-
-      <div className="v-float" aria-label="Sürətli əlaqə">
-        <a href={telUrl} aria-label={`Zəng edin: ${telGoster}`}><IkonTel /></a>
-        <a href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram"><IkonIG /></a>
-        <a className="v-float--wa" href={waLink('Salam, VOT!')} target="_blank" rel="noopener" aria-label="WhatsApp-da yazın"><IkonWA /></a>
-      </div>
+      <YeniFooter ev />
+      <YeniFloat />
     </div>
   )
 }

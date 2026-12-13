@@ -45,7 +45,7 @@ export default function Button({
   if (as === 'a') {
     const anchorProps = props as ComponentPropsWithoutRef<'a'>;
     return (
-      <a className={combinedClasses} {...anchorProps}>
+      <a className={combinedClasses} data-btn={variant} {...anchorProps}>
         {children}
       </a>
     );
@@ -53,7 +53,7 @@ export default function Button({
 
   const buttonProps = props as ComponentPropsWithoutRef<'button'>;
   return (
-    <button className={combinedClasses} {...buttonProps}>
+    <button className={combinedClasses} data-btn={variant} {...buttonProps}>
       {children}
     </button>
   );

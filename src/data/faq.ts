@@ -39,6 +39,6 @@ export const homeFaqItems: FaqItem[] = [
     kateqoriya: 'Başlanğıc',
     sual: 'Pulsuz SWOT və SEO analizini necə əldə edə bilərəm?',
     cavab:
-      'Aşağıdakı əlaqə formunu doldurun və ya birbaşa WhatsApp (+994 51 233 78 47) üzərindən biznesinizin adını göndərin. Komandamız 24 saat ərzində rəqib müqayisəsi, zəif nöqtələr və konkret inkişaf planı (Roadmap) ilə sizə geri dönür.',
+      'Aşağıdakı əlaqə formunu doldurun və ya birbaşa WhatsApp (070 544 80 01) üzərindən biznesinizin adını göndərin. Komandamız 24 saat ərzində rəqib müqayisəsi, zəif nöqtələr və konkret inkişaf planı (Roadmap) ilə sizə geri dönür.',
   },
 ]

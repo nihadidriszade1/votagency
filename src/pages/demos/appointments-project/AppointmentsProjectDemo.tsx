@@ -102,14 +102,14 @@ export default function AppointmentsProjectDemo() {
       title="Görüşlər və Layihə İdarəedilməsi"
       description="Avtomatlaşdırılmış görüş təqvimi (appointment scheduling) müştərilərə uyğun günü və saatı sərbəst seçib, 24/7 görüş təyin etməyə imkan verir. Bu, menecerlərin iş yükünü azaldır, zəng itkilərinin qarşısını alır. Aşağıdakı təqvimdən istədiyiniz günü və saatı seçib, görüş sifarişini simulyasiya edə bilərsiniz."
       ctaText="Təqvim Sistemini İnteqrasiya Et"
-      ctaHash="#contact"
+      ctaHash="#elaqe"
     >
       <div className="space-y-8">
         
         {/* Success Alert Banner */}
         {successMsg && (
-          <div className="p-5 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-400 text-sm font-semibold flex items-start gap-3 shadow-lg shadow-emerald-500/2 animate-scale-up">
-            <svg className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+          <div className="p-5 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 text-sm font-semibold flex items-start gap-3 shadow-lg shadow-emerald-500/2 animate-scale-up">
+            <svg className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span>{successMsg}</span>
@@ -119,8 +119,8 @@ export default function AppointmentsProjectDemo() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Day / Təqvim Selector Column (Left side) */}
-          <div className="lg:col-span-5 p-6 rounded-2xl bg-qara/20 border border-white/5 space-y-4">
-            <h3 className="text-white font-extrabold text-sm font-heading border-b border-white/5 pb-3">Görüş Gününü Seçin</h3>
+          <div className="lg:col-span-5 p-6 rounded-2xl bg-white/20 border border-black/5 space-y-4">
+            <h3 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3">Görüş Gününü Seçin</h3>
             
             <div className="flex flex-col gap-2.5">
               {schedule.map((day, idx) => (
@@ -133,17 +133,17 @@ export default function AppointmentsProjectDemo() {
                   }}
                   className={`w-full text-left p-4 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${
                     selectedDayIndex === idx 
-                      ? 'bg-mor/10 border-mor text-white shadow-lg shadow-mor/5' 
-                      : 'bg-qara/35 border-white/5 hover:border-slate-700 text-slate-400 hover:text-white'
+                      ? 'bg-mor/10 border-mor text-slate-900 shadow-lg shadow-mor/5' 
+                      : 'bg-white/35 border-black/5 hover:border-slate-200 text-slate-500 hover:text-slate-900'
                   }`}
                 >
                   <div>
                     <h4 className="font-extrabold text-sm leading-snug">{day.dayName}</h4>
-                    <span className="text-[10px] text-slate-500 font-medium block mt-0.5">{day.date}</span>
+                    <span className="text-[10px] text-slate-600 font-medium block mt-0.5">{day.date}</span>
                   </div>
                   
                   {/* Slots left counter */}
-                  <span className="bg-white/2 border border-white/5 text-slate-400 text-xs px-2.5 py-1 rounded-md font-bold">
+                  <span className="bg-black/[0.03] border border-black/5 text-slate-500 text-xs px-2.5 py-1 rounded-md font-bold">
                     {day.slots.filter(s => !s.booked).length} boş yer
                   </span>
                 </button>
@@ -152,9 +152,9 @@ export default function AppointmentsProjectDemo() {
           </div>
 
           {/* Slots & Registration Form Column (Right side) */}
-          <div className="lg:col-span-7 p-6 rounded-2xl bg-qara/30 border border-white/5 space-y-6">
+          <div className="lg:col-span-7 p-6 rounded-2xl bg-white/30 border border-black/5 space-y-6">
             <div>
-              <h3 className="text-white font-extrabold text-sm font-heading border-b border-white/5 pb-3 mb-4">
+              <h3 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3 mb-4">
                 {selectedDay.dayName} ({selectedDay.date}) üçün Boş Saatlar
               </h3>
               
@@ -165,7 +165,7 @@ export default function AppointmentsProjectDemo() {
                     return (
                       <div 
                         key={slot.id} 
-                        className="p-3 rounded-xl border border-red-500/10 bg-red-500/5 text-red-400/60 text-xs text-center font-bold select-none cursor-not-allowed flex items-center justify-center gap-1.5"
+                        className="p-3 rounded-xl border border-red-500/10 bg-red-500/5 text-red-600/60 text-xs text-center font-bold select-none cursor-not-allowed flex items-center justify-center gap-1.5"
                       >
                         🚫 Məşğuldur ({slot.time})
                       </div>
@@ -182,7 +182,7 @@ export default function AppointmentsProjectDemo() {
                       className={`p-3 rounded-xl border text-xs text-center font-bold transition-all cursor-pointer ${
                         isSelected 
                           ? 'bg-mor text-white border-mor shadow-lg shadow-mor/20' 
-                          : 'bg-qara/45 border-white/5 hover:border-mor/40 text-slate-300 hover:text-white'
+                          : 'bg-white/45 border-black/5 hover:border-mor/40 text-slate-600 hover:text-white'
                       }`}
                     >
                       {slot.time}
@@ -194,30 +194,30 @@ export default function AppointmentsProjectDemo() {
 
             {/* Registration fields (shown only when a slot is chosen) */}
             {selectedSlotId ? (
-              <form onSubmit={handleBook} className="border-t border-white/5 pt-6 space-y-4 animate-fade-in">
-                <h4 className="text-white font-extrabold text-xs uppercase tracking-wider mb-2">Qeydiyyat Məlumatları</h4>
+              <form onSubmit={handleBook} className="border-t border-black/5 pt-6 space-y-4 animate-fade-in">
+                <h4 className="text-slate-900 font-extrabold text-xs uppercase tracking-wider mb-2">Qeydiyyat Məlumatları</h4>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1.5">Adınız Soyadınız</label>
+                    <label className="block text-slate-500 text-[10px] font-bold uppercase tracking-wider mb-1.5">Adınız Soyadınız</label>
                     <input 
                       type="text" 
                       placeholder="Məs. Kamil Kazımov"
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
                       required
-                      className="w-full bg-[#030712] border border-border-rengi/80 hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all"
+                      className="w-full bg-[#FFFFFF] border border-[#E4E4E0]/80 hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1.5">E-poçt Ünvanı</label>
+                    <label className="block text-slate-500 text-[10px] font-bold uppercase tracking-wider mb-1.5">E-poçt Ünvanı</label>
                     <input 
                       type="email" 
                       placeholder="Məs. kamil@gmail.com"
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
                       required
-                      className="w-full bg-[#030712] border border-border-rengi/80 hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all"
+                      className="w-full bg-[#FFFFFF] border border-[#E4E4E0]/80 hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -227,7 +227,7 @@ export default function AppointmentsProjectDemo() {
                 </Button>
               </form>
             ) : (
-              <div className="border-t border-white/5 pt-6 text-center text-slate-500 text-xs font-medium py-6">
+              <div className="border-t border-black/5 pt-6 text-center text-slate-600 text-xs font-medium py-6">
                 Zəhmət olmasa, qeydiyyat üçün yuxarıdakı boş saatlardan birini seçin.
               </div>
             )}

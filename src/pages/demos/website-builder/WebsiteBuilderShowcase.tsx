@@ -95,27 +95,27 @@ export default function WebsiteBuilderShowcase() {
       title="Uğurlu Layihələrimiz"
       description="Biz müştərilərimiz üçün no-code alətlərindən istifadə etmirik. Biznesiniz üçün xüsusi kodlanmış, yüksək sürətli, SEO dostu və unikal dizayna malik peşəkar veb saytlar hazırlayırıq. Aşağıda indiyədək qurduğumuz real müştəri layihələri ilə tanış ola bilərsiniz."
       ctaText="Öz Saytınızı Sifariş Edin"
-      ctaHash="#contact"
+      ctaHash="#elaqe"
     >
       <div className="space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {clientProjects.map((project, idx) => (
             <div 
               key={idx}
-              className="bg-qara/40 border border-border-rengi/30 rounded-3xl overflow-hidden flex flex-col justify-between hover:border-mor/40 hover:shadow-xl hover:shadow-mor/5 transition-all duration-300 group"
+              className="bg-white/40 border border-[#E4E4E0]/30 rounded-3xl overflow-hidden flex flex-col justify-between hover:border-mor/40 hover:shadow-xl hover:shadow-mor/5 transition-all duration-300 group"
             >
               <div>
                 {/* Image Banner */}
-                <div className="w-full aspect-[16/9] border-b border-border-rengi/25 bg-[#090f1e]/80 relative overflow-hidden select-none">
+                <div className="w-full aspect-[16/9] border-b border-[#E4E4E0]/25 bg-[#FFFFFF]/80 relative overflow-hidden select-none">
                   <img 
                     src={project.image} 
                     alt={project.name}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500" 
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#030712]/90 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF]/90 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-6">
-                    <h3 className="text-white text-2xl font-black font-heading group-hover:text-mor transition-colors">
+                    <h3 className="text-slate-900 text-2xl font-black font-heading group-hover:text-mor transition-colors">
                       {project.name}
                     </h3>
                   </div>
@@ -123,16 +123,16 @@ export default function WebsiteBuilderShowcase() {
 
                 {/* Project Details */}
                 <div className="p-6">
-                  <p className="text-slate-400 text-sm font-light leading-relaxed mb-6">
+                  <p className="text-slate-500 text-sm font-light leading-relaxed mb-6">
                     {project.desc}
                   </p>
 
                   {/* Performance Indicators Grid */}
-                  <div className="grid grid-cols-3 gap-3 border-t border-border-rengi/20 pt-5">
+                  <div className="grid grid-cols-3 gap-3 border-t border-[#E4E4E0]/20 pt-5">
                     {project.metrics.map((m, i) => (
-                      <div key={i} className="text-center p-2 rounded-xl bg-white/2 border border-white/5">
+                      <div key={i} className="text-center p-2 rounded-xl bg-black/[0.03] border border-black/5">
                         <span className="text-mor font-bold text-sm block sm:text-base">{m.value}</span>
-                        <span className="text-slate-500 text-[10px] sm:text-xs block mt-0.5 font-light">{m.label}</span>
+                        <span className="text-slate-600 text-[10px] sm:text-xs block mt-0.5 font-light">{m.label}</span>
                       </div>
                     ))}
                   </div>
@@ -147,10 +147,10 @@ export default function WebsiteBuilderShowcase() {
                   target="_blank"
                   rel="noreferrer"
                   variant="glass"
-                  className="w-full justify-center gap-2 border border-white/5 hover:border-mor/30"
+                  className="w-full justify-center gap-2 border border-black/5 hover:border-mor/30"
                 >
                   Layihəyə Canlı Bax
-                  <svg className="w-4 h-4 text-white fill-current" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-slate-900 fill-current" viewBox="0 0 24 24">
                     <path d="M5 19L19 5M19 5H9M19 5V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
                   </svg>
                 </Button>

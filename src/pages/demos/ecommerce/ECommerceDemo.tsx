@@ -59,31 +59,31 @@ export default function ECommerceDemo() {
       title="E-Ticarət Həlləri"
       description="Elektron Ticarət (eCommerce) sistemi mağazanızın satışlarını internet üzərinə daşıyır, 24/7 satış dövriyyəsi yaradır. Ağıllı məhsul siyahısı, dinamik səbət və sürətli ödəmə keçidləri ilə təchiz olunub. Aşağıda yerləşdirilmiş mobil interfeys maketi vasitəsilə kataloqdan məhsullar seçib səbətə əlavə edərək sifarişi tamamlayın."
       ctaText="E-Ticarət Saytını Qur"
-      ctaHash="#contact"
+      ctaHash="#elaqe"
     >
       <div className="flex justify-center items-center py-6 relative">
         
         {/* Mobile Phone Shell Mockup */}
-        <div className="w-full max-w-[320px] aspect-[9/18] rounded-[45px] border-8 border-slate-800 bg-[#030712] p-4 shadow-2xl relative flex flex-col justify-between overflow-hidden">
+        <div className="w-full max-w-[320px] aspect-[9/18] rounded-[45px] border-8 border-slate-200 bg-[#FFFFFF] p-4 shadow-2xl relative flex flex-col justify-between overflow-hidden">
           
           {/* Phone Top Notch */}
-          <div className="absolute top-2 left-1/2 -translate-x-1/2 w-28 h-5 rounded-full bg-slate-800 z-30 flex items-center justify-around px-4">
+          <div className="absolute top-2 left-1/2 -translate-x-1/2 w-28 h-5 rounded-full bg-slate-100 z-30 flex items-center justify-around px-4">
             <span className="w-1.5 h-1.5 bg-black rounded-full" />
             <span className="w-12 h-1 bg-black rounded-full" />
           </div>
 
           {/* Screen Content Wrapper */}
-          <div className="flex-grow bg-[#090f1e]/80 rounded-[32px] border border-white/5 p-4 pt-8 flex flex-col gap-4 overflow-y-auto custom-scrollbar relative">
+          <div className="flex-grow bg-[#FFFFFF]/80 rounded-[32px] border border-black/5 p-4 pt-8 flex flex-col gap-4 overflow-y-auto custom-scrollbar relative">
             
             {/* Success checkout Modal */}
             {isCheckoutSuccess && (
-              <div className="absolute inset-0 bg-[#030712]/95 z-40 rounded-[32px] p-6 flex flex-col items-center justify-center text-center gap-4 animate-scale-up">
-                <span className="text-4xl text-emerald-400">🎉</span>
-                <h4 className="text-white font-extrabold text-sm font-heading leading-tight">Sifarişiniz Qəbul Olundu!</h4>
-                <p className="text-slate-400 text-[10px] leading-relaxed max-w-[180px] font-light">Ödəniş uğurla tamamlandı. Təşəkkür məktubu e-poçt ünvanınıza göndərildi.</p>
+              <div className="absolute inset-0 bg-[#FFFFFF]/95 z-40 rounded-[32px] p-6 flex flex-col items-center justify-center text-center gap-4 animate-scale-up">
+                <span className="text-4xl text-emerald-600">🎉</span>
+                <h4 className="text-slate-900 font-extrabold text-sm font-heading leading-tight">Sifarişiniz Qəbul Olundu!</h4>
+                <p className="text-slate-500 text-[10px] leading-relaxed max-w-[180px] font-light">Ödəniş uğurla tamamlandı. Təşəkkür məktubu e-poçt ünvanınıza göndərildi.</p>
                 <button 
                   onClick={() => setIsCheckoutSuccess(false)}
-                  className="px-4 py-2 rounded-lg bg-mor text-white text-[9px] font-bold shadow-md shadow-mor/20 cursor-pointer border border-white/10"
+                  className="px-4 py-2 rounded-lg bg-mor text-white text-[9px] font-bold shadow-md shadow-mor/20 cursor-pointer border border-black/10"
                 >
                   Kataloqa Qayıt
                 </button>
@@ -91,16 +91,16 @@ export default function ECommerceDemo() {
             )}
 
             {/* Catalog Top Header Bar */}
-            <div className="flex items-center justify-between border-b border-white/5 pb-2 mb-1">
+            <div className="flex items-center justify-between border-b border-black/5 pb-2 mb-1">
               <div>
-                <span className="text-slate-500 text-[8px] font-bold uppercase tracking-wider block">VOT Store</span>
-                <h3 className="text-white text-xs font-black font-heading leading-none">Smart Aksesuarlar</h3>
+                <span className="text-slate-600 text-[8px] font-bold uppercase tracking-wider block">VOT Store</span>
+                <h3 className="text-slate-900 text-xs font-black font-heading leading-none">Smart Aksesuarlar</h3>
               </div>
               
               {/* Cart Toggle Icon */}
               <button 
                 onClick={() => setIsCartOpen(!isCartOpen)}
-                className="relative p-2 rounded-xl bg-white/2 border border-white/5 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                className="relative p-2 rounded-xl bg-black/[0.03] border border-black/5 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
                 aria-label="Səbət"
               >
                 🛒
@@ -116,28 +116,28 @@ export default function ECommerceDemo() {
               /* Cart List Interface Screen */
               <div className="flex-grow flex flex-col justify-between h-full animate-fade-in">
                 <div>
-                  <h4 className="text-white font-extrabold text-xs mb-3 flex items-center gap-1.5">
-                    <span onClick={() => setIsCartOpen(false)} className="cursor-pointer text-slate-500 hover:text-white mr-1">←</span>
+                  <h4 className="text-slate-900 font-extrabold text-xs mb-3 flex items-center gap-1.5">
+                    <span onClick={() => setIsCartOpen(false)} className="cursor-pointer text-slate-600 hover:text-slate-900 mr-1">←</span>
                     Alış-veriş Səbəti
                   </h4>
 
                   {cart.length === 0 ? (
-                    <div className="text-slate-500 text-[10px] text-center py-10 font-medium">Səbət boşdur.</div>
+                    <div className="text-slate-600 text-[10px] text-center py-10 font-medium">Səbət boşdur.</div>
                   ) : (
                     <div className="space-y-2.5 max-h-[220px] overflow-y-auto pr-1">
                       {cart.map((item) => (
-                        <div key={item.product.id} className="p-2 rounded-xl bg-[#030712] border border-white/5 flex items-center justify-between gap-2">
+                        <div key={item.product.id} className="p-2 rounded-xl bg-[#FFFFFF] border border-black/5 flex items-center justify-between gap-2">
                           <span className="text-xl">{item.product.image}</span>
                           <div className="flex-grow min-w-0">
-                            <h5 className="text-white text-[10px] font-bold truncate leading-tight">{item.product.name}</h5>
+                            <h5 className="text-slate-900 text-[10px] font-bold truncate leading-tight">{item.product.name}</h5>
                             <span className="text-mor text-[10px] font-bold block mt-0.5">{item.product.price} AZN</span>
                           </div>
                           
                           {/* Qty Adjustment stack */}
-                          <div className="flex items-center gap-1.5 shrink-0 bg-white/2 border border-white/5 rounded-lg p-0.5">
-                            <button onClick={() => adjustQty(item.product.id, -1)} className="w-4 h-4 text-xs font-bold text-slate-400 hover:text-white">-</button>
-                            <span className="text-white text-[10px] font-bold w-3 text-center">{item.quantity}</span>
-                            <button onClick={() => adjustQty(item.product.id, 1)} className="w-4 h-4 text-xs font-bold text-slate-400 hover:text-white">+</button>
+                          <div className="flex items-center gap-1.5 shrink-0 bg-black/[0.03] border border-black/5 rounded-lg p-0.5">
+                            <button onClick={() => adjustQty(item.product.id, -1)} className="w-4 h-4 text-xs font-bold text-slate-500 hover:text-slate-900">-</button>
+                            <span className="text-slate-900 text-[10px] font-bold w-3 text-center">{item.quantity}</span>
+                            <button onClick={() => adjustQty(item.product.id, 1)} className="w-4 h-4 text-xs font-bold text-slate-500 hover:text-slate-900">+</button>
                           </div>
                         </div>
                       ))}
@@ -146,15 +146,15 @@ export default function ECommerceDemo() {
                 </div>
 
                 {cart.length > 0 && (
-                  <div className="border-t border-white/5 pt-3 mt-auto space-y-3">
-                    <div className="flex justify-between text-xs font-bold text-slate-400">
+                  <div className="border-t border-black/5 pt-3 mt-auto space-y-3">
+                    <div className="flex justify-between text-xs font-bold text-slate-500">
                       <span>Cəmi Məbləğ:</span>
-                      <span className="text-white font-extrabold">{cartTotal} AZN</span>
+                      <span className="text-slate-900 font-extrabold">{cartTotal} AZN</span>
                     </div>
                     
                     <button 
                       onClick={handleCheckout}
-                      className="w-full py-2.5 rounded-lg bg-mor text-white text-[10px] font-bold shadow-md shadow-mor/20 border border-white/10 cursor-pointer text-center uppercase tracking-wide"
+                      className="w-full py-2.5 rounded-lg bg-mor text-white text-[10px] font-bold shadow-md shadow-mor/20 border border-black/10 cursor-pointer text-center uppercase tracking-wide"
                     >
                       Sifarişi Tamamla
                     </button>
@@ -165,14 +165,14 @@ export default function ECommerceDemo() {
               /* Product Grid Catalog Screen */
               <div className="grid grid-cols-2 gap-2.5 overflow-y-auto max-h-[340px] pr-1">
                 {mockProducts.map((p) => (
-                  <div key={p.id} className="p-2.5 rounded-2xl bg-[#030712] border border-white/5 flex flex-col justify-between gap-2.5">
+                  <div key={p.id} className="p-2.5 rounded-2xl bg-[#FFFFFF] border border-black/5 flex flex-col justify-between gap-2.5">
                     <div>
                       {/* Product Mini Visual frame */}
-                      <div className="w-full aspect-square rounded-xl bg-white/2 border border-white/5 flex items-center justify-center text-3xl select-none">
+                      <div className="w-full aspect-square rounded-xl bg-black/[0.03] border border-black/5 flex items-center justify-center text-3xl select-none">
                         {p.image}
                       </div>
-                      <h4 className="text-white font-bold text-[10px] leading-snug mt-2 truncate w-full">{p.name}</h4>
-                      <span className="text-slate-500 text-[8px] font-medium block mt-0.5">{p.category}</span>
+                      <h4 className="text-slate-900 font-bold text-[10px] leading-snug mt-2 truncate w-full">{p.name}</h4>
+                      <span className="text-slate-600 text-[8px] font-medium block mt-0.5">{p.category}</span>
                     </div>
 
                     <div className="flex items-center justify-between mt-1">
@@ -192,7 +192,7 @@ export default function ECommerceDemo() {
           </div>
 
           {/* Bottom Screen navigation dot */}
-          <div className="w-10 h-1 bg-slate-800 rounded-full mx-auto mt-2" />
+          <div className="w-10 h-1 bg-slate-100 rounded-full mx-auto mt-2" />
         </div>
 
       </div>

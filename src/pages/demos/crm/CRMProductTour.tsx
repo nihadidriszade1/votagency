@@ -140,8 +140,8 @@ function SpotlightOverlay({ rect, visible }: { rect: SpotlightRect | null; visib
           <rect x={r.left} y={r.top} width={r.width} height={r.height} rx="12" ry="12" fill="black" />
         </mask>
       </defs>
-      <rect width="100%" height="100%" fill="rgba(10,10,15,0.82)" mask="url(#tour-spotlight-mask)" />
-      <rect x={r.left} y={r.top} width={r.width} height={r.height} rx="12" ry="12" fill="none" stroke="#6E56F8" strokeWidth="2" opacity="0.8" className="tour-pulse-ring" />
+      <rect width="100%" height="100%" fill="rgba(20,18,24,0.45)" mask="url(#tour-spotlight-mask)" />
+      <rect x={r.left} y={r.top} width={r.width} height={r.height} rx="12" ry="12" fill="none" stroke="#5B2EE5" strokeWidth="2" opacity="0.8" className="tour-pulse-ring" />
     </svg>
   );
 }
@@ -188,36 +188,36 @@ function TooltipCard({
     <div
       role="dialog" aria-modal="true" aria-labelledby="tour-step-title"
       style={{ ...style, zIndex: 50001, opacity: transitioning ? 0 : 1, transition: 'opacity 0.28s ease' }}
-      className={`relative bg-[#16161D] rounded-2xl shadow-2xl ${step.isFinal ? 'p-8' : 'p-6 border border-[#6E56F8]/35'}`}
+      className={`relative bg-[#FFFFFF] rounded-2xl shadow-2xl ${step.isFinal ? 'p-8' : 'p-6 border border-[#5B2EE5]/35'}`}
     >
       {/* Son addım: gradient kənar */}
       {step.isFinal && (
         <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none" style={{ zIndex: -1 }}>
-          <div style={{ position: 'absolute', inset: 0, padding: '1.5px', background: 'linear-gradient(135deg,#6E56F8,#3DD9C4)', borderRadius: '1rem' }}>
-            <div style={{ background: '#16161D', width: '100%', height: '100%', borderRadius: 'calc(1rem - 1.5px)' }} />
+          <div style={{ position: 'absolute', inset: 0, padding: '1.5px', background: 'linear-gradient(135deg,#5B2EE5,#0E9384)', borderRadius: '1rem' }}>
+            <div style={{ background: '#FFFFFF', width: '100%', height: '100%', borderRadius: 'calc(1rem - 1.5px)' }} />
           </div>
         </div>
       )}
 
       {/* Bağla düyməsi */}
-      <button onClick={onSkip} className="absolute top-4 right-4 text-slate-600 hover:text-slate-300 transition-colors cursor-pointer" aria-label="Turu keç">
+      <button onClick={onSkip} className="absolute top-4 right-4 text-slate-500 hover:text-slate-600 transition-colors cursor-pointer" aria-label="Turu keç">
         <X size={15} />
       </button>
 
       {/* İrəliləmə çubuğu */}
-      <div className="w-full h-0.5 bg-white/5 rounded-full mb-5 overflow-hidden">
-        <div className="h-full rounded-full transition-all duration-500 ease-out" style={{ width: `${progressPct}%`, background: 'linear-gradient(90deg,#6E56F8,#3DD9C4)' }} />
+      <div className="w-full h-0.5 bg-black/[0.05] rounded-full mb-5 overflow-hidden">
+        <div className="h-full rounded-full transition-all duration-500 ease-out" style={{ width: `${progressPct}%`, background: 'linear-gradient(90deg,#5B2EE5,#0E9384)' }} />
       </div>
 
       {/* Sayğac + nöqtələr */}
       <div className="flex items-center justify-between mb-4">
-        <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">{stepIndex + 1} / {totalSteps}</span>
+        <span className="text-[10px] text-slate-600 font-bold uppercase tracking-widest">{stepIndex + 1} / {totalSteps}</span>
         {!step.isModal && (
           <span className="flex items-center gap-1">
             {TOUR_STEPS.map((_, i) => (
               <span key={i} className="transition-all duration-300 rounded-full" style={{
                 width: i === stepIndex ? '16px' : '6px', height: '6px',
-                background: i === stepIndex ? '#6E56F8' : i < stepIndex ? 'rgba(110,86,248,0.4)' : 'rgba(255,255,255,0.08)',
+                background: i === stepIndex ? '#5B2EE5' : i < stepIndex ? 'rgba(91,46,229,0.4)' : 'rgba(0,0,0,0.06)',
               }} />
             ))}
           </span>
@@ -226,18 +226,18 @@ function TooltipCard({
 
       {/* Son addım ikonu */}
       {step.isFinal && (
-        <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 shadow-lg" style={{ background: 'linear-gradient(135deg,#6E56F8,#3DD9C4)', boxShadow: '0 8px 24px rgba(110,86,248,0.35)' }}>
-          <Lightbulb size={24} className="text-white" />
+        <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 shadow-lg" style={{ background: 'linear-gradient(135deg,#5B2EE5,#0E9384)', boxShadow: '0 8px 24px rgba(91,46,229,0.35)' }}>
+          <Lightbulb size={24} className="text-slate-900" />
         </div>
       )}
 
       {/* Başlıq */}
-      <h3 id="tour-step-title" className={`font-black text-white leading-tight mb-3 font-heading ${step.isFinal ? 'text-2xl' : 'text-[17px]'}`}>
+      <h3 id="tour-step-title" className={`font-black text-slate-900 leading-tight mb-3 font-heading ${step.isFinal ? 'text-2xl' : 'text-[17px]'}`}>
         {step.title}
       </h3>
 
       {/* Mətn */}
-      <p className={`text-slate-400 leading-relaxed ${step.isFinal ? 'text-sm mb-7' : 'text-[13px] mb-5'}`}>
+      <p className={`text-slate-500 leading-relaxed ${step.isFinal ? 'text-sm mb-7' : 'text-[13px] mb-5'}`}>
         {step.body}
       </p>
 
@@ -245,31 +245,31 @@ function TooltipCard({
       {step.isFinal ? (
         <div className="space-y-3">
           <a
-            href="/#contact"
+            href="/#elaqe"
             onClick={(e) => {
               e.preventDefault();
               onSkip();
-              setTimeout(() => { window.location.href = '/#contact'; }, 100);
+              setTimeout(() => { window.location.href = '/#elaqe'; }, 100);
             }}
-            className="flex items-center justify-center gap-2.5 w-full py-4 px-6 text-white text-sm font-black rounded-xl transition-all duration-200 cursor-pointer"
-            style={{ background: 'linear-gradient(135deg,#6E56F8,#5B45E0)', boxShadow: '0 0 28px rgba(110,86,248,0.45), 0 4px 20px rgba(110,86,248,0.2)' }}
+            className="flex items-center justify-center gap-2.5 w-full py-4 px-6 text-slate-900 text-sm font-black rounded-xl transition-all duration-200 cursor-pointer"
+            style={{ background: 'linear-gradient(135deg,#5B2EE5,#4320C4)', boxShadow: '0 0 28px rgba(91,46,229,0.45), 0 4px 20px rgba(91,46,229,0.2)' }}
           >
             Bizimlə Əlaqə Saxlayın — CRM Quraq
             <ArrowRight size={16} />
           </a>
-          <button onClick={onSkip} className="w-full py-2.5 text-slate-500 hover:text-slate-300 text-xs font-semibold transition-colors cursor-pointer">
+          <button onClick={onSkip} className="w-full py-2.5 text-slate-600 hover:text-slate-600 text-xs font-semibold transition-colors cursor-pointer">
             Bağla və demonu araşdırmağa davam et
           </button>
         </div>
       ) : (
         <div className="flex items-center justify-between">
-          <button onClick={onSkip} className="text-slate-500 hover:text-slate-300 text-xs font-semibold transition-colors cursor-pointer">
+          <button onClick={onSkip} className="text-slate-600 hover:text-slate-600 text-xs font-semibold transition-colors cursor-pointer">
             Turu keç
           </button>
           <button
             onClick={onNext} disabled={transitioning}
-            className="flex items-center gap-1.5 px-5 py-2.5 text-white text-xs font-black rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-50"
-            style={{ background: '#6E56F8', boxShadow: '0 4px 16px rgba(110,86,248,0.3)' }}
+            className="flex items-center gap-1.5 px-5 py-2.5 text-slate-900 text-xs font-black rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-50"
+            style={{ background: '#5B2EE5', boxShadow: '0 4px 16px rgba(91,46,229,0.3)' }}
           >
             {step.cta || 'Davam Et'}
             <ChevronRight size={13} />
@@ -348,11 +348,11 @@ export default function CRMProductTour({ currentView, setCurrentView, onComplete
         onClick={startTour}
         title="Rehbərli turu başlat"
         aria-label="Rehbərli məhsul turunu başlat"
-        className="fixed bottom-6 right-6 z-[49998] w-14 h-14 rounded-full text-white flex items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer group"
-        style={{ background: '#6E56F8', boxShadow: '0 0 20px rgba(110,86,248,0.5), 0 4px 20px rgba(110,86,248,0.3)' }}
+        className="fixed bottom-6 right-6 z-[49998] w-14 h-14 rounded-full text-slate-900 flex items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer group"
+        style={{ background: '#5B2EE5', boxShadow: '0 0 20px rgba(91,46,229,0.5), 0 4px 20px rgba(91,46,229,0.3)' }}
       >
         <Lightbulb size={22} />
-        <span className="absolute right-16 bg-[#16161D] border border-[#25252E] text-white text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none shadow-xl">
+        <span className="absolute right-16 bg-[#FFFFFF] border border-[#E4E4E0] text-slate-900 text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none shadow-xl">
           ? Turu Başlat
         </span>
       </button>
@@ -375,7 +375,7 @@ export default function CRMProductTour({ currentView, setCurrentView, onComplete
 
       {/* Modal addımlar üçün arxa plan */}
       {currentStep.isModal && (
-        <div className="fixed inset-0" style={{ zIndex: 50000, background: 'rgba(10,10,15,0.88)', backdropFilter: 'blur(4px)' }} aria-hidden="true" />
+        <div className="fixed inset-0" style={{ zIndex: 50000, background: 'rgba(20,18,24,0.45)', backdropFilter: 'blur(4px)' }} aria-hidden="true" />
       )}
 
       {/* Tooltip / Modal kartı */}
@@ -395,7 +395,7 @@ export default function CRMProductTour({ currentView, setCurrentView, onComplete
           onClick={endTour}
           title="Turdan çıx"
           aria-label="Məhsul turundan çıx"
-          className="fixed bottom-6 right-6 z-[50002] w-12 h-12 rounded-full bg-[#16161D] border border-[#25252E] hover:border-slate-600 text-slate-400 hover:text-white flex items-center justify-center shadow-lg transition-all duration-200 cursor-pointer"
+          className="fixed bottom-6 right-6 z-[50002] w-12 h-12 rounded-full bg-[#FFFFFF] border border-[#E4E4E0] hover:border-slate-300 text-slate-500 hover:text-slate-900 flex items-center justify-center shadow-lg transition-all duration-200 cursor-pointer"
         >
           <X size={17} />
         </button>

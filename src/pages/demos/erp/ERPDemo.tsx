@@ -49,25 +49,25 @@ export default function ERPDemo() {
       title="ERP İnteqrasiya Sistemi"
       description="ERP (Müəssisə Resurslarının Planlaşdırılması) şirkətin satış, anbar, HR, satınalma və maliyyə kimi bütün sahələrini vahid rəqəmsal ekosistemdə birləşdirir. Bu sayədə məlumatlar anlıq ötürülür və səhvlər sıfıra enir. Aşağıdakı interaktiv mərkəz paneli vasitəsilə fərqli modulları seçərək sistemlərin bir-biri ilə necə anlıq inteqrasiyada işlədiyini izləyin."
       ctaText="Vahid ERP Sifariş Et"
-      ctaHash="#contact"
+      ctaHash="#elaqe"
     >
       <div className="space-y-8">
         
         {/* System Health / Status Bar */}
-        <div className="p-4 rounded-2xl bg-qara/20 border border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="p-4 rounded-2xl bg-white/20 border border-black/5 flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-3">
             <span className={`w-3 h-3 rounded-full shadow-[0_0_10px_rgba(34,197,94,0.6)] ${systemOnline ? 'bg-emerald-500 animate-pulse' : 'bg-red-500'}`} />
-            <span className="text-white text-xs font-bold uppercase tracking-wider">Mərkəzi ERP Serveri: {systemOnline ? 'ONLINE' : 'OFFLINE'}</span>
+            <span className="text-slate-900 text-xs font-bold uppercase tracking-wider">Mərkəzi ERP Serveri: {systemOnline ? 'ONLINE' : 'OFFLINE'}</span>
           </div>
           
           <div className="flex items-center gap-4">
-            <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">İnteqrasiya edilmiş modullar: 4/4</span>
+            <span className="text-[10px] text-slate-600 font-bold uppercase tracking-wider">İnteqrasiya edilmiş modullar: 4/4</span>
             <button 
               onClick={() => setSystemOnline(!systemOnline)}
               className={`px-3 py-1 rounded-lg text-[9px] font-bold uppercase tracking-wider transition-colors cursor-pointer border ${
                 systemOnline 
-                  ? 'bg-red-500/10 text-red-400 border-red-500/20 hover:bg-red-500/20' 
-                  : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20'
+                  ? 'bg-red-500/10 text-red-600 border-red-500/20 hover:bg-red-500/20' 
+                  : 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20 hover:bg-emerald-500/20'
               }`}
             >
               {systemOnline ? 'Serveri Söndür' : 'Serveri Başlat'}
@@ -82,7 +82,7 @@ export default function ERPDemo() {
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {modules.map((m) => {
                 const isActive = selectedModule === m.key;
-                const borderClass = isActive ? 'border-mor shadow-lg shadow-mor/5 bg-mor/5' : 'border-white/5 bg-qara/25';
+                const borderClass = isActive ? 'border-mor shadow-lg shadow-mor/5 bg-mor/5' : 'border-black/5 bg-white/25';
                 
                 return (
                   <button
@@ -92,13 +92,13 @@ export default function ERPDemo() {
                     className={`p-6 rounded-2xl border text-left cursor-pointer transition-all hover:-translate-y-1 group ${borderClass}`}
                   >
                     <div className="text-3xl mb-4 group-hover:scale-110 transition-transform duration-300 inline-block">{m.icon}</div>
-                    <h3 className="text-white font-extrabold text-sm sm:text-base font-heading mb-1">{m.label}</h3>
-                    <p className="text-slate-500 text-[10px] font-semibold tracking-wide uppercase mb-3">{m.count}</p>
+                    <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading mb-1">{m.label}</h3>
+                    <p className="text-slate-600 text-[10px] font-semibold tracking-wide uppercase mb-3">{m.count}</p>
                     
                     <span className={`inline-block text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded ${
                       m.warn 
-                        ? 'bg-red-500/10 text-red-400 border border-red-500/10' 
-                        : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/10'
+                        ? 'bg-red-500/10 text-red-600 border border-red-500/10' 
+                        : 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/10'
                     }`}>
                       {m.status}
                     </span>
@@ -108,29 +108,29 @@ export default function ERPDemo() {
             </div>
 
             {/* Live System Log Activity stream (Right column) */}
-            <div className="lg:col-span-6 p-6 rounded-2xl bg-qara/30 border border-white/5 flex flex-col justify-between min-h-[350px]">
+            <div className="lg:col-span-6 p-6 rounded-2xl bg-white/30 border border-black/5 flex flex-col justify-between min-h-[350px]">
               <div>
-                <div className="flex items-center justify-between border-b border-white/5 pb-3 mb-4">
-                  <h3 className="text-white font-extrabold text-sm font-heading">
+                <div className="flex items-center justify-between border-b border-black/5 pb-3 mb-4">
+                  <h3 className="text-slate-900 font-extrabold text-sm font-heading">
                     {modules.find(m => m.key === selectedModule)?.label} Real-Time Aktivlik Jurnalı
                   </h3>
-                  <span className="animate-pulse text-[9px] font-mono text-slate-500 uppercase tracking-widest">Live Logger</span>
+                  <span className="animate-pulse text-[9px] font-mono text-slate-600 uppercase tracking-widest">Live Logger</span>
                 </div>
 
                 <div className="space-y-4">
                   {activeLogs.map((log, idx) => {
-                    let typeBadge = 'bg-white/5 text-slate-400';
-                    if (log.type === 'success') typeBadge = 'bg-emerald-500/10 text-emerald-400';
-                    if (log.type === 'warning') typeBadge = 'bg-red-500/10 text-red-400 animate-pulse';
+                    let typeBadge = 'bg-black/[0.05] text-slate-500';
+                    if (log.type === 'success') typeBadge = 'bg-emerald-500/10 text-emerald-600';
+                    if (log.type === 'warning') typeBadge = 'bg-red-500/10 text-red-600 animate-pulse';
 
                     return (
-                      <div key={idx} className="flex gap-3 text-xs leading-relaxed items-start p-3.5 rounded-xl bg-white/2 border border-white/5 hover:border-white/10 transition-all">
-                        <span className="font-mono text-slate-500 font-bold shrink-0 mt-0.5">{log.time}</span>
+                      <div key={idx} className="flex gap-3 text-xs leading-relaxed items-start p-3.5 rounded-xl bg-black/[0.03] border border-black/5 hover:border-black/10 transition-all">
+                        <span className="font-mono text-slate-600 font-bold shrink-0 mt-0.5">{log.time}</span>
                         <div className="space-y-1">
                           <span className={`text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded ${typeBadge}`}>
                             {log.module}
                           </span>
-                          <p className="text-slate-300 font-light mt-1.5">{log.action}</p>
+                          <p className="text-slate-600 font-light mt-1.5">{log.action}</p>
                         </div>
                       </div>
                     );
@@ -138,16 +138,16 @@ export default function ERPDemo() {
                 </div>
               </div>
 
-              <div className="text-[10px] text-slate-500 font-medium text-center border-t border-white/5 pt-4 mt-6">
+              <div className="text-[10px] text-slate-600 font-medium text-center border-t border-black/5 pt-4 mt-6">
                 Fərqli departament modullarına klikləyərək digər aktivlik hesabatlarını izləyin.
               </div>
             </div>
             
           </div>
         ) : (
-          <div className="py-20 text-center rounded-3xl bg-qara/10 border border-dashed border-red-500/20 text-slate-500 flex flex-col items-center justify-center gap-3">
+          <div className="py-20 text-center rounded-3xl bg-white/10 border border-dashed border-red-500/20 text-slate-600 flex flex-col items-center justify-center gap-3">
             <span className="text-4xl">🔌</span>
-            <h4 className="text-white font-extrabold text-base font-heading">ERP Serveri Söndürülüb</h4>
+            <h4 className="text-slate-900 font-extrabold text-base font-heading">ERP Serveri Söndürülüb</h4>
             <p className="text-xs font-light max-w-sm">Məlumat axınını və modullararası inteqrasiya jurnalını yenidən aktiv etmək üçün yuxarıdakı "Serveri Başlat" düyməsinə klikləyin.</p>
           </div>
         )}

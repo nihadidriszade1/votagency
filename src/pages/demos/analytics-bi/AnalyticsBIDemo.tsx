@@ -41,8 +41,8 @@ export default function AnalyticsBIDemo() {
 
   const getMetricColor = (metric: string) => {
     if (metric === 'revenue') return 'text-mor bg-mor';
-    if (metric === 'traffic') return 'text-[#00f0ff] bg-[#00f0ff]';
-    return 'text-[#3b82f6] bg-[#3b82f6]';
+    if (metric === 'traffic') return 'text-[#0891B2] bg-[#0891B2]';
+    return 'text-[#2563EB] bg-[#2563EB]';
   };
 
   const getMetricLabel = (metric: string) => {
@@ -76,7 +76,7 @@ export default function AnalyticsBIDemo() {
       title="Analitika və BI Dashboard"
       description="BI (Biznes Analitikası) hesabat panelləri müxtəlif departamentlərdən gələn datanı vizuallaşdırır, gəlir, vebsayt trafiki və satış konversiyası kimi KPI göstəricilərini dinamik qrafiklərlə təhlil etməyə kömək edir. Aşağıda fərqli metrikaları və zaman aralıqlarını seçərək dinamik SVG qrafikinin necə anlıq yeniləndiyini izləyin."
       ctaText="BI Sistemini Sifariş Et"
-      ctaHash="#contact"
+      ctaHash="#elaqe"
     >
       <div className="space-y-8">
         
@@ -89,14 +89,14 @@ export default function AnalyticsBIDemo() {
             className={`p-6 rounded-2xl border text-left cursor-pointer transition-all duration-300 ${
               selectedMetric === 'revenue' 
                 ? 'border-mor bg-mor/5 shadow-md shadow-mor/5' 
-                : 'border-white/5 bg-qara/25 hover:border-slate-800'
+                : 'border-black/5 bg-white/25 hover:border-slate-200'
             }`}
           >
-            <span className="text-slate-500 text-xs font-bold uppercase tracking-wider block">Satış Gəlirləri</span>
+            <span className="text-slate-600 text-xs font-bold uppercase tracking-wider block">Satış Gəlirləri</span>
             <span className="text-mor text-2xl font-black font-heading block mt-2">
               {timeframe === 'days7' ? '13,850 AZN' : '56,000 AZN'}
             </span>
-            <span className="text-[10px] text-emerald-400 font-bold block mt-1.5">📈 +12.4% (Ötən aya nisbətən)</span>
+            <span className="text-[10px] text-emerald-600 font-bold block mt-1.5">📈 +12.4% (Ötən aya nisbətən)</span>
           </button>
 
           {/* Traffic KPI button */}
@@ -105,15 +105,15 @@ export default function AnalyticsBIDemo() {
             onClick={() => setSelectedMetric('traffic')}
             className={`p-6 rounded-2xl border text-left cursor-pointer transition-all duration-300 ${
               selectedMetric === 'traffic' 
-                ? 'border-[#00f0ff] bg-[#00f0ff]/5 shadow-md shadow-[#00f0ff]/5' 
-                : 'border-white/5 bg-qara/25 hover:border-slate-800'
+                ? 'border-[#0891B2] bg-[#0891B2]/5 shadow-md shadow-[#0891B2]/5' 
+                : 'border-black/5 bg-white/25 hover:border-slate-200'
             }`}
           >
-            <span className="text-slate-500 text-xs font-bold uppercase tracking-wider block">Vebsayt Trafiki</span>
-            <span className="text-[#00f0ff] text-2xl font-black font-heading block mt-2">
+            <span className="text-slate-600 text-xs font-bold uppercase tracking-wider block">Vebsayt Trafiki</span>
+            <span className="text-[#0891B2] text-2xl font-black font-heading block mt-2">
               {timeframe === 'days7' ? '5,020 nəfər' : '18,700 nəfər'}
             </span>
-            <span className="text-[10px] text-emerald-400 font-bold block mt-1.5">📈 +8.2% (Ötən aya nisbətən)</span>
+            <span className="text-[10px] text-emerald-600 font-bold block mt-1.5">📈 +8.2% (Ötən aya nisbətən)</span>
           </button>
 
           {/* Conversion KPI button */}
@@ -122,33 +122,33 @@ export default function AnalyticsBIDemo() {
             onClick={() => setSelectedMetric('conversion')}
             className={`p-6 rounded-2xl border text-left cursor-pointer transition-all duration-300 ${
               selectedMetric === 'conversion' 
-                ? 'border-[#3b82f6] bg-[#3b82f6]/5 shadow-md shadow-[#3b82f6]/5' 
-                : 'border-white/5 bg-qara/25 hover:border-slate-800'
+                ? 'border-[#2563EB] bg-[#2563EB]/5 shadow-md shadow-[#2563EB]/5' 
+                : 'border-black/5 bg-white/25 hover:border-slate-200'
             }`}
           >
-            <span className="text-slate-500 text-xs font-bold uppercase tracking-wider block">Konversiya Faizi</span>
-            <span className="text-[#3b82f6] text-2xl font-black font-heading block mt-2">
+            <span className="text-slate-600 text-xs font-bold uppercase tracking-wider block">Konversiya Faizi</span>
+            <span className="text-[#2563EB] text-2xl font-black font-heading block mt-2">
               {timeframe === 'days7' ? '2.93%' : '2.95%'}
             </span>
-            <span className="text-[10px] text-slate-500 font-bold block mt-1.5">⚖ Stabil (CR Limit)</span>
+            <span className="text-[10px] text-slate-600 font-bold block mt-1.5">⚖ Stabil (CR Limit)</span>
           </button>
         </div>
 
         {/* Dashboard Main Board (Visual Charts & Controls) */}
-        <div className="p-6 rounded-2xl bg-qara/20 border border-white/5 space-y-6">
+        <div className="p-6 rounded-2xl bg-white/20 border border-black/5 space-y-6">
           {/* Controls bar */}
-          <div className="flex justify-between items-center border-b border-white/5 pb-4 gap-4">
-            <h4 className="text-white font-extrabold text-sm font-heading flex items-center gap-2">
+          <div className="flex justify-between items-center border-b border-black/5 pb-4 gap-4">
+            <h4 className="text-slate-900 font-extrabold text-sm font-heading flex items-center gap-2">
               <span className={`w-2 h-2 rounded-full ${getMetricColor(selectedMetric).split(' ')[1]}`} />
               {getMetricLabel(selectedMetric)} Qrafiki ({timeframe === 'days7' ? 'Həftəlik' : 'Aylıq'})
             </h4>
             
-            <div className="flex items-center gap-1.5 bg-white/2 border border-white/5 rounded-xl p-1">
+            <div className="flex items-center gap-1.5 bg-black/[0.03] border border-black/5 rounded-xl p-1">
               <button
                 type="button"
                 onClick={() => setTimeframe('days7')}
                 className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                  timeframe === 'days7' ? 'bg-mor text-white' : 'text-slate-500 hover:text-white'
+                  timeframe === 'days7' ? 'bg-mor text-white' : 'text-slate-600 hover:text-white'
                 }`}
               >
                 7 Gün
@@ -157,7 +157,7 @@ export default function AnalyticsBIDemo() {
                 type="button"
                 onClick={() => setTimeframe('days30')}
                 className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                  timeframe === 'days30' ? 'bg-mor text-white' : 'text-slate-500 hover:text-white'
+                  timeframe === 'days30' ? 'bg-mor text-white' : 'text-slate-600 hover:text-white'
                 }`}
               >
                 30 Gün
@@ -166,24 +166,24 @@ export default function AnalyticsBIDemo() {
           </div>
 
           {/* Premium Vector Chart Frame (SVG drawing) */}
-          <div className="w-full bg-[#030712]/45 rounded-2xl border border-white/5 p-4 relative select-none">
+          <div className="w-full bg-[#FFFFFF]/45 rounded-2xl border border-black/5 p-4 relative select-none">
             <svg 
               className="w-full h-[220px]" 
               viewBox={`0 0 ${timeframe === 'days7' ? '650' : '650'} 220`}
               preserveAspectRatio="none"
             >
               {/* Grid Lines */}
-              <line x1="40" y1="10" x2="630" y2="10" stroke="#1e293b" strokeWidth="1" strokeDasharray="4" />
-              <line x1="40" y1="70" x2="630" y2="70" stroke="#1e293b" strokeWidth="1" strokeDasharray="4" />
-              <line x1="40" y1="130" x2="630" y2="130" stroke="#1e293b" strokeWidth="1" strokeDasharray="4" />
-              <line x1="40" y1="190" x2="630" y2="190" stroke="#334155" strokeWidth="1" />
+              <line x1="40" y1="10" x2="630" y2="10" stroke="#E4E4E0" strokeWidth="1" strokeDasharray="4" />
+              <line x1="40" y1="70" x2="630" y2="70" stroke="#E4E4E0" strokeWidth="1" strokeDasharray="4" />
+              <line x1="40" y1="130" x2="630" y2="130" stroke="#E4E4E0" strokeWidth="1" strokeDasharray="4" />
+              <line x1="40" y1="190" x2="630" y2="190" stroke="#D4D4CF" strokeWidth="1" />
 
               {/* Draw Line Path */}
               {activeData.length > 0 && (
                 <path 
                   d={linePath} 
                   fill="none" 
-                  stroke={selectedMetric === 'revenue' ? '#8b5cf6' : selectedMetric === 'traffic' ? '#00f0ff' : '#3b82f6'} 
+                  stroke={selectedMetric === 'revenue' ? '#6D48F0' : selectedMetric === 'traffic' ? '#0891B2' : '#2563EB'} 
                   strokeWidth="3.5" 
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -198,8 +198,8 @@ export default function AnalyticsBIDemo() {
                     cx={p.x} 
                     cy={p.y} 
                     r="5.5" 
-                    fill="#030712"
-                    stroke={selectedMetric === 'revenue' ? '#8b5cf6' : selectedMetric === 'traffic' ? '#00f0ff' : '#3b82f6'} 
+                    fill="#FFFFFF"
+                    stroke={selectedMetric === 'revenue' ? '#6D48F0' : selectedMetric === 'traffic' ? '#0891B2' : '#2563EB'} 
                     strokeWidth="3.5"
                     className="cursor-pointer hover:scale-125 transition-transform"
                   />
@@ -208,7 +208,7 @@ export default function AnalyticsBIDemo() {
                     x={p.x} 
                     y={p.y - 12} 
                     textAnchor="middle" 
-                    fill="#94a3b8" 
+                    fill="#64646C" 
                     fontSize="9" 
                     fontWeight="bold"
                     className="opacity-80 font-mono"
@@ -221,7 +221,7 @@ export default function AnalyticsBIDemo() {
                     x={p.x} 
                     y="210" 
                     textAnchor="middle" 
-                    fill="#64748b" 
+                    fill="#6B6B73" 
                     fontSize="10"
                     fontWeight="bold"
                   >
@@ -233,7 +233,7 @@ export default function AnalyticsBIDemo() {
           </div>
 
           {/* BI Metric Summary info */}
-          <div className="flex flex-col sm:flex-row justify-between text-slate-500 text-[10px] sm:text-xs font-semibold gap-2 border-t border-white/5 pt-4">
+          <div className="flex flex-col sm:flex-row justify-between text-slate-600 text-[10px] sm:text-xs font-semibold gap-2 border-t border-black/5 pt-4">
             <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 bg-mor rounded-full" /> Metrika: {getMetricLabel(selectedMetric)}</span>
             <span className="flex items-center gap-1.5">⚡ Məlumat İnteqrasiya Tezliyi: 5 saniyə (Real-Time)</span>
             <span className="flex items-center gap-1.5">📈 Trend: Yüksələn xətt üzrə</span>

@@ -64,34 +64,34 @@ export default function AccountingDemo() {
       title="Mühasibatlıq və Maliyyə"
       description="Rəqəmsal Mühasibat paneli maliyyə gedişatına, gəlir-xərc nisbətinə və nağd pul axınına (Cashflow) anlıq nəzarət etməyə kömək edir. Aşağıdakı interaktiv dəftər vasitəsilə şirkətiniz üçün gəlir və ya xərc əməliyyatları əlavə edib, balansın avtomatik hesablanmasını və maliyyə nisbəti göstəricilərini sınaqdan keçirin."
       ctaText="Maliyyə Sistemini Qur"
-      ctaHash="#contact"
+      ctaHash="#elaqe"
     >
       <div className="space-y-8">
         
         {/* KPI Cards Panel */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {/* Income Card */}
-          <div className="glass-card p-6 rounded-2xl border border-white/5 bg-gradient-to-br from-emerald-950/20 via-emerald-950/5 to-[#030712] relative overflow-hidden">
-            <span className="text-slate-500 text-xs font-bold uppercase tracking-wider block">Ümumi Gəlir</span>
-            <span className="text-emerald-400 text-3xl font-black font-heading block mt-2">{incomeTotal.toLocaleString()} AZN</span>
+          <div className="glass-card p-6 rounded-2xl border border-black/5 bg-gradient-to-br from-emerald-50 via-emerald-50 to-[#FFFFFF] relative overflow-hidden">
+            <span className="text-slate-600 text-xs font-bold uppercase tracking-wider block">Ümumi Gəlir</span>
+            <span className="text-emerald-600 text-3xl font-black font-heading block mt-2">{incomeTotal.toLocaleString()} AZN</span>
             <div className="w-1.5 h-full bg-emerald-500 absolute left-0 top-0" />
           </div>
 
           {/* Expense Card */}
-          <div className="glass-card p-6 rounded-2xl border border-white/5 bg-gradient-to-br from-red-950/20 via-red-950/5 to-[#030712] relative overflow-hidden">
-            <span className="text-slate-500 text-xs font-bold uppercase tracking-wider block">Ümumi Xərc</span>
-            <span className="text-red-400 text-3xl font-black font-heading block mt-2">{expenseTotal.toLocaleString()} AZN</span>
+          <div className="glass-card p-6 rounded-2xl border border-black/5 bg-gradient-to-br from-red-50 via-red-50 to-[#FFFFFF] relative overflow-hidden">
+            <span className="text-slate-600 text-xs font-bold uppercase tracking-wider block">Ümumi Xərc</span>
+            <span className="text-red-600 text-3xl font-black font-heading block mt-2">{expenseTotal.toLocaleString()} AZN</span>
             <div className="w-1.5 h-full bg-red-500 absolute left-0 top-0" />
           </div>
 
           {/* Balance Card */}
-          <div className={`glass-card p-6 rounded-2xl border border-white/5 bg-gradient-to-br relative overflow-hidden ${
+          <div className={`glass-card p-6 rounded-2xl border border-black/5 bg-gradient-to-br relative overflow-hidden ${
             balanceTotal >= 0 
-              ? 'from-blue-950/20 via-blue-950/5 to-[#030712]' 
-              : 'from-amber-950/20 via-amber-950/5 to-[#030712]'
+              ? 'from-blue-50 via-blue-50 to-[#FFFFFF]' 
+              : 'from-amber-50 via-amber-50 to-[#FFFFFF]'
           }`}>
-            <span className="text-slate-500 text-xs font-bold uppercase tracking-wider block">Xalis Balans</span>
-            <span className={`text-3xl font-black font-heading block mt-2 ${balanceTotal >= 0 ? 'text-blue-400' : 'text-amber-500'}`}>
+            <span className="text-slate-600 text-xs font-bold uppercase tracking-wider block">Xalis Balans</span>
+            <span className={`text-3xl font-black font-heading block mt-2 ${balanceTotal >= 0 ? 'text-blue-600' : 'text-amber-500'}`}>
               {balanceTotal.toLocaleString()} AZN
             </span>
             <div className={`w-1.5 h-full absolute left-0 top-0 ${balanceTotal >= 0 ? 'bg-blue-500' : 'bg-amber-500'}`} />
@@ -99,15 +99,15 @@ export default function AccountingDemo() {
         </div>
 
         {/* Visual Balance Breakdown Gauge */}
-        <div className="p-6 rounded-2xl bg-qara/20 border border-white/5 space-y-3">
+        <div className="p-6 rounded-2xl bg-white/20 border border-black/5 space-y-3">
           <div className="flex justify-between items-center text-xs font-bold uppercase tracking-wider">
-            <span className="text-slate-400">Maliyyə Bölüşdürülməsi</span>
-            <span className="text-slate-500">
-              Gəlirin <span className="text-red-400 font-black">{expensePercentage}%</span>-i xərclənib
+            <span className="text-slate-500">Maliyyə Bölüşdürülməsi</span>
+            <span className="text-slate-600">
+              Gəlirin <span className="text-red-600 font-black">{expensePercentage}%</span>-i xərclənib
             </span>
           </div>
           {/* Progress bar stack */}
-          <div className="w-full h-4 rounded-full bg-slate-900 overflow-hidden flex">
+          <div className="w-full h-4 rounded-full bg-slate-100 overflow-hidden flex">
             {incomeTotal > 0 ? (
               <>
                 <div 
@@ -122,10 +122,10 @@ export default function AccountingDemo() {
                 />
               </>
             ) : (
-              <div className="w-full h-full bg-slate-800" />
+              <div className="w-full h-full bg-slate-100" />
             )}
           </div>
-          <div className="flex justify-between text-[10px] text-slate-500 font-semibold">
+          <div className="flex justify-between text-[10px] text-slate-600 font-semibold">
             <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 bg-blue-500 rounded-sm" /> Balans ({balancePercentage}%)</span>
             <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 bg-red-500 rounded-sm" /> Xərclər ({expensePercentage}%)</span>
           </div>
@@ -134,26 +134,26 @@ export default function AccountingDemo() {
         {/* Main Grid: Form and Ledger List */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Transaction Entry Form */}
-          <form onSubmit={addTransaction} className="lg:col-span-4 p-6 rounded-2xl bg-qara/30 border border-white/5 space-y-4">
-            <h3 className="text-white font-extrabold text-sm font-heading border-b border-white/5 pb-3">Yeni Əməliyyat Əlavə Et</h3>
+          <form onSubmit={addTransaction} className="lg:col-span-4 p-6 rounded-2xl bg-white/30 border border-black/5 space-y-4">
+            <h3 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3">Yeni Əməliyyat Əlavə Et</h3>
             
             <div>
-              <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Təsvir</label>
+              <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Təsvir</label>
               <input 
                 type="text" 
                 placeholder="Məs. Ofis materialları alışı"
                 value={desc}
                 onChange={(e) => setDesc(e.target.value)}
-                className="w-full bg-[#030712] border border-border-rengi/80 hover:border-slate-700 focus:border-mor p-3.5 rounded-xl text-white text-xs font-semibold outline-none transition-all"
+                className="w-full bg-[#FFFFFF] border border-[#E4E4E0]/80 hover:border-slate-200 focus:border-mor p-3.5 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Köməkçi Kateqoriya</label>
+              <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Köməkçi Kateqoriya</label>
               <select 
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-[#030712] border border-border-rengi/80 hover:border-slate-700 focus:border-mor p-3.5 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer"
+                className="w-full bg-[#FFFFFF] border border-[#E4E4E0]/80 hover:border-slate-200 focus:border-mor p-3.5 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer"
               >
                 <option value="Məhsul Satışı">Məhsul Satışı</option>
                 <option value="Konsultasiya">Konsultasiya</option>
@@ -164,15 +164,15 @@ export default function AccountingDemo() {
             </div>
 
             <div>
-              <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Əməliyyat Tipi</label>
+              <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Əməliyyat Tipi</label>
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => setType('income')}
                   className={`py-3.5 rounded-xl border text-xs font-bold tracking-wider transition-all cursor-pointer uppercase ${
                     type === 'income' 
-                      ? 'bg-emerald-500/10 border-emerald-500 text-emerald-400 shadow-md shadow-emerald-500/5' 
-                      : 'bg-qara border-border-rengi hover:border-slate-700 text-slate-400'
+                      ? 'bg-emerald-500/10 border-emerald-500 text-emerald-600 shadow-md shadow-emerald-500/5' 
+                      : 'bg-white border-[#E4E4E0] hover:border-slate-200 text-slate-500'
                   }`}
                 >
                   Gəlir
@@ -182,8 +182,8 @@ export default function AccountingDemo() {
                   onClick={() => setType('expense')}
                   className={`py-3.5 rounded-xl border text-xs font-bold tracking-wider transition-all cursor-pointer uppercase ${
                     type === 'expense' 
-                      ? 'bg-red-500/10 border-red-500 text-red-400 shadow-md shadow-red-500/5' 
-                      : 'bg-qara border-border-rengi hover:border-slate-700 text-slate-400'
+                      ? 'bg-red-500/10 border-red-500 text-red-600 shadow-md shadow-red-500/5' 
+                      : 'bg-white border-[#E4E4E0] hover:border-slate-200 text-slate-500'
                   }`}
                 >
                   Xərc
@@ -192,13 +192,13 @@ export default function AccountingDemo() {
             </div>
 
             <div>
-              <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Məbləğ (AZN)</label>
+              <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Məbləğ (AZN)</label>
               <input 
                 type="number" 
                 placeholder="Məs. 850"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full bg-[#030712] border border-border-rengi/80 hover:border-slate-700 focus:border-mor p-3.5 rounded-xl text-white text-xs font-semibold outline-none transition-all"
+                className="w-full bg-[#FFFFFF] border border-[#E4E4E0]/80 hover:border-slate-200 focus:border-mor p-3.5 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all"
               />
             </div>
 
@@ -208,13 +208,13 @@ export default function AccountingDemo() {
           </form>
 
           {/* Ledger Transaction List */}
-          <div className="lg:col-span-8 p-6 rounded-2xl bg-qara/20 border border-white/5">
-            <h3 className="text-white font-extrabold text-sm font-heading border-b border-white/5 pb-3 mb-4">Maliyyə Dəftəri (Ledger)</h3>
+          <div className="lg:col-span-8 p-6 rounded-2xl bg-white/20 border border-black/5">
+            <h3 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3 mb-4">Maliyyə Dəftəri (Ledger)</h3>
             
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-white/5 text-slate-500 text-xs font-bold uppercase tracking-wider">
+                  <tr className="border-b border-black/5 text-slate-600 text-xs font-bold uppercase tracking-wider">
                     <th className="pb-3 font-semibold">Təsvir & Kateqoriya</th>
                     <th className="pb-3 font-semibold">Tarix</th>
                     <th className="pb-3 font-semibold text-right">Məbləğ</th>
@@ -223,19 +223,19 @@ export default function AccountingDemo() {
                 </thead>
                 <tbody>
                   {transactions.map((t) => (
-                    <tr key={t.id} className="border-b border-white/5 hover:bg-white/2 transition-colors text-xs">
+                    <tr key={t.id} className="border-b border-black/5 hover:bg-black/[0.03] transition-colors text-xs">
                       <td className="py-4">
-                        <div className="font-bold text-white text-sm">{t.description}</div>
-                        <span className="text-slate-500 font-light mt-0.5 inline-block">{t.category}</span>
+                        <div className="font-bold text-slate-900 text-sm">{t.description}</div>
+                        <span className="text-slate-600 font-light mt-0.5 inline-block">{t.category}</span>
                       </td>
-                      <td className="py-4 text-slate-400 font-medium">{t.date}</td>
-                      <td className={`py-4 text-right font-extrabold text-sm ${t.type === 'income' ? 'text-emerald-400' : 'text-red-400'}`}>
+                      <td className="py-4 text-slate-500 font-medium">{t.date}</td>
+                      <td className={`py-4 text-right font-extrabold text-sm ${t.type === 'income' ? 'text-emerald-600' : 'text-red-600'}`}>
                         {t.type === 'income' ? '+' : '-'}{t.amount.toLocaleString()} AZN
                       </td>
                       <td className="py-4 text-right">
                         <button 
                           onClick={() => deleteTransaction(t.id)}
-                          className="text-slate-600 hover:text-red-400 transition-colors font-bold text-sm cursor-pointer px-2 py-1"
+                          className="text-slate-500 hover:text-red-600 transition-colors font-bold text-sm cursor-pointer px-2 py-1"
                           aria-label="Əməliyyatı sil"
                         >
                           🗑

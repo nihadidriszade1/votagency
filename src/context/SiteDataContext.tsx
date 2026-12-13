@@ -57,13 +57,13 @@ const STORAGE_KEY = 'vot_agency_cms_v2'
 
 const DEFAULT_SETTINGS: SiteSettings = {
   brandName: 'VOT Agency',
-  phoneDisplay: '+994 51 233 78 47',
-  phoneRaw: '+994512337847',
-  whatsappDigits: '994512337847',
+  phoneDisplay: '070 544 80 01',
+  phoneRaw: '+994705448001',
+  whatsappDigits: '994705448001',
   email: 'info@votagency.az',
   address: 'Baku White City, Bakı, Azərbaycan',
   workingHours: 'B.e – Şənbə, 09:00 – 19:00',
-  instagramUrl: 'https://www.instagram.com/votmediagroup',
+  instagramUrl: 'https://www.instagram.com/votagency_',
   navbarBadge: 'yeni layihələr qəbul olunur',
   showNavbarBadge: true,
   heroEyebrow: 'Bakıda rəqəmsal marketinq, SEO və texnologiya agentliyi',
@@ -205,7 +205,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
 
   const whatsappUrl = useCallback(
     (text?: string) => {
-      const digits = data.settings.whatsappDigits.replace(/\D/g, '') || '994512337847'
+      const digits = data.settings.whatsappDigits.replace(/\D/g, '') || '994705448001'
       return text ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}` : `https://wa.me/${digits}`
     },
     [data.settings.whatsappDigits],

@@ -56,7 +56,7 @@ function RouteFallback() {
 
 function AppShell({ demos }: { demos: DemoComponentMap }) {
   const location = useLocation()
-  const isCrmDemo = location.pathname.startsWith('/demo/crm')
+  const isCrmDemo = location.pathname.startsWith('/demo') || location.pathname === '/'
   const isAdminRoute = location.pathname.startsWith('/admin')
   const hidePublicChrome = isCrmDemo || isAdminRoute
 

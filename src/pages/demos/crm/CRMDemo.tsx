@@ -13,6 +13,7 @@ import {
 } from 'recharts';
 import Button from '../../../components/ui/Button';
 import CRMProductTour from './CRMProductTour';
+import '../../../yeni.css';
 
 // === TYPES ===
 interface Rep {
@@ -140,9 +141,9 @@ interface WhatsAppMessage {
 // === SEED DATA ===
 const seedReps: Rep[] = [
   { id: 'rep1', name: 'Fərid Əliyev', initials: 'FƏ', colorClass: 'text-mor bg-mor/10 border-mor/20', email: 'farid@vot.az', role: 'Satış Rəhbəri' },
-  { id: 'rep2', name: 'Leyla Məmmədova', initials: 'LM', colorClass: 'text-[#3DD9C4] bg-[#3DD9C4]/10 border-[#3DD9C4]/20', email: 'leyla@vot.az', role: 'Böyük Satış Meneceri' },
-  { id: 'rep3', name: 'Orxan Hüseynov', initials: 'OH', colorClass: 'text-[#F5A623] bg-[#F5A623]/10 border-[#F5A623]/20', email: 'orxan@vot.az', role: 'Satış Meneceri' },
-  { id: 'rep4', name: 'Günel Rüstəmova', initials: 'GR', colorClass: 'text-[#3b82f6] bg-[#3b82f6]/10 border-[#3b82f6]/20', email: 'gunel@vot.az', role: 'Satış Meneceri' }
+  { id: 'rep2', name: 'Leyla Məmmədova', initials: 'LM', colorClass: 'text-[#0E9384] bg-[#0E9384]/10 border-[#0E9384]/20', email: 'leyla@vot.az', role: 'Böyük Satış Meneceri' },
+  { id: 'rep3', name: 'Orxan Hüseynov', initials: 'OH', colorClass: 'text-[#D97706] bg-[#D97706]/10 border-[#D97706]/20', email: 'orxan@vot.az', role: 'Satış Meneceri' },
+  { id: 'rep4', name: 'Günel Rüstəmova', initials: 'GR', colorClass: 'text-[#2563EB] bg-[#2563EB]/10 border-[#2563EB]/20', email: 'gunel@vot.az', role: 'Satış Meneceri' }
 ];
 
 const seedFiles: FileItem[] = [
@@ -443,10 +444,10 @@ export default function CRMDemo() {
   // Funnel chart data (opportunities by stage)
   const pipelineFunnelData = useMemo(() => {
     const stages: { stage: Deal['stage']; label: string; color: string }[] = [
-      { stage: 'new', label: 'Yeni', color: '#6E56F8' },
-      { stage: 'qualified', label: 'Kvalifikasiya', color: '#8b5cf6' },
-      { stage: 'proposal', label: 'Təklif', color: '#a78bfa' },
-      { stage: 'negotiation', label: 'Danışıqlar', color: '#818cf8' }
+      { stage: 'new', label: 'Yeni', color: '#5B2EE5' },
+      { stage: 'qualified', label: 'Kvalifikasiya', color: '#6D48F0' },
+      { stage: 'proposal', label: 'Təklif', color: '#5B2EE5' },
+      { stage: 'negotiation', label: 'Danışıqlar', color: '#4F46E5' }
     ];
     return stages.map(s => {
       const value = visibleDeals
@@ -489,7 +490,7 @@ export default function CRMDemo() {
   // Lead source pie data
   const leadSourceData = useMemo(() => {
     const sources = ['Vebsayt', 'Referal', 'Sosial Media', 'Soyuq Zəng', 'Tədbir'];
-    const colors = ['#6E56F8', '#3DD9C4', '#F5A623', '#EF4444', '#a78bfa'];
+    const colors = ['#5B2EE5', '#0E9384', '#D97706', '#EF4444', '#5B2EE5'];
     return sources.map((src, i) => {
       const count = visibleContacts.filter(c => c.source === src).length;
       return { name: src, value: count, color: colors[i] };
@@ -1020,9 +1021,9 @@ export default function CRMDemo() {
     if (!inviteName || !inviteEmail) return;
     const colors = [
       'text-mor bg-mor/10 border-mor/20',
-      'text-[#3DD9C4] bg-[#3DD9C4]/10 border-[#3DD9C4]/20',
-      'text-[#F5A623] bg-[#F5A623]/10 border-[#F5A623]/20',
-      'text-[#3b82f6] bg-[#3b82f6]/10 border-[#3b82f6]/20'
+      'text-[#0E9384] bg-[#0E9384]/10 border-[#0E9384]/20',
+      'text-[#D97706] bg-[#D97706]/10 border-[#D97706]/20',
+      'text-[#2563EB] bg-[#2563EB]/10 border-[#2563EB]/20'
     ];
     const initials = inviteName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
     const newRep: Rep = {
@@ -1115,7 +1116,7 @@ export default function CRMDemo() {
       time: 'Avtomatik',
       text: l.text,
       icon: '🤖',
-      iconColor: 'text-[#3DD9C4]'
+      iconColor: 'text-[#0E9384]'
     }));
     return [...systemLogs, ...list];
   }, [automationLogs]);
@@ -1152,24 +1153,24 @@ export default function CRMDemo() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] text-[#F2F2F5] font-sans antialiased flex relative">
+    <div className="demo-acik min-h-screen bg-[#F4F1EA] text-[#121214] font-sans antialiased flex relative">
       
       {/* Dynamic Toast popup notifier */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-[9999] px-6 py-4 rounded-2xl bg-[#16161D] border border-mor text-white text-xs font-bold shadow-xl shadow-mor/10 flex items-center gap-3 animate-slide-in">
-          <span className="w-2.5 h-2.5 rounded-full bg-mor shadow-[0_0_10px_#6E56F8] animate-pulse" />
+        <div className="fixed bottom-6 right-6 z-[9999] px-6 py-4 rounded-2xl bg-[#FFFFFF] border border-mor text-slate-900 text-xs font-bold shadow-xl shadow-mor/10 flex items-center gap-3 animate-slide-in">
+          <span className="w-2.5 h-2.5 rounded-full bg-mor shadow-[0_0_10px_#5B2EE5] animate-pulse" />
           <span>{toastMessage}</span>
         </div>
       )}
 
       {/* 1. LEFT SIDEBAR */}
-      <aside id="crm-sidebar" className={`bg-[#0D0D12] border-r border-[#25252E] flex flex-col justify-between transition-all duration-300 relative shrink-0 z-40 ${
+      <aside id="crm-sidebar" className={`bg-[#FAFAF8] border-r border-[#E4E4E0] flex flex-col justify-between transition-all duration-300 relative shrink-0 z-40 ${
         sidebarCollapsed ? 'w-20' : 'w-64'
       }`}>
         {/* Sidebar Header & Toggle */}
-        <div className="flex items-center justify-between p-6 border-b border-[#25252E]">
+        <div className="flex items-center justify-between p-6 border-b border-[#E4E4E0]">
           {!sidebarCollapsed ? (
-            <Link to="/" className="flex items-center gap-2 text-white font-black group">
+            <Link to="/" className="flex items-center gap-2 text-slate-900 font-black group">
               <svg className="w-6 h-6 text-mor transform group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
@@ -1185,7 +1186,7 @@ export default function CRMDemo() {
           
           <button 
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            className="absolute top-7 -right-3.5 w-7 h-7 rounded-full bg-[#16161D] border border-[#25252E] flex items-center justify-center text-slate-500 hover:text-white cursor-pointer shadow-md hover:border-mor/40 transition-colors"
+            className="absolute top-7 -right-3.5 w-7 h-7 rounded-full bg-[#FFFFFF] border border-[#E4E4E0] flex items-center justify-center text-slate-600 hover:text-slate-900 cursor-pointer shadow-md hover:border-mor/40 transition-colors"
           >
             {sidebarCollapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
           </button>
@@ -1210,7 +1211,7 @@ export default function CRMDemo() {
               .filter(item => item.roles.includes(currentRole))
               .map((item) => {
                 const isActive = currentView === item.id;
-                const btnBg = isActive ? 'bg-gradient-to-r from-mor/20 to-mor/5 text-white border-l-4 border-mor' : 'text-[#9A9AA5] hover:bg-white/2 hover:text-white border-l-4 border-transparent';
+                const btnBg = isActive ? 'bg-[#5B2EE5] text-white border-l-4 border-[#4FD8E0]' : 'text-[#B9B3CB] hover:bg-white/[0.06] hover:text-white border-l-4 border-transparent';
                 
                 return (
                   <button
@@ -1227,9 +1228,9 @@ export default function CRMDemo() {
         </nav>
 
         {/* Back to Web Agency main button */}
-        <div className="p-4 border-t border-[#25252E] shrink-0">
+        <div className="p-4 border-t border-[#E4E4E0] shrink-0">
           <Link to="/" className="block w-full">
-            <button className={`w-full py-3 rounded-xl border border-white/5 bg-white/2 hover:bg-mor/10 hover:border-mor/30 text-slate-400 hover:text-white text-xs font-bold tracking-wide transition-all cursor-pointer flex items-center justify-center gap-2 ${
+            <button className={`w-full py-3 rounded-xl border border-black/5 bg-black/[0.03] hover:bg-mor/10 hover:border-mor/30 text-slate-500 hover:text-slate-900 text-xs font-bold tracking-wide transition-all cursor-pointer flex items-center justify-center gap-2 ${
               sidebarCollapsed ? 'px-0' : 'px-4'
             }`}>
               🚪 {!sidebarCollapsed && <span>Agentlik Saytına Dön</span>}
@@ -1242,17 +1243,17 @@ export default function CRMDemo() {
       <div className="flex-grow flex flex-col min-h-screen overflow-x-hidden">
         
         {/* 2. TOP BAR */}
-        <header className="h-20 bg-[#0D0D12] border-b border-[#25252E] px-6 sm:px-10 flex items-center justify-between shrink-0 z-30">
+        <header className="h-20 bg-[#FAFAF8] border-b border-[#E4E4E0] px-6 sm:px-10 flex items-center justify-between shrink-0 z-30">
           <div className="flex items-center gap-6 flex-grow">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-mor/20 bg-mor/5 text-mor text-[10px] sm:text-xs font-black uppercase tracking-wider select-none animate-pulse shrink-0">
-              <span className="w-1.5 h-1.5 bg-mor rounded-full shadow-[0_0_10px_#6E56F8]" />
+              <span className="w-1.5 h-1.5 bg-mor rounded-full shadow-[0_0_10px_#5B2EE5]" />
               Live Demo Mode
             </div>
-            <span className="text-slate-600 text-xs hidden sm:inline font-medium shrink-0">İn-Memory sessiya</span>
+            <span className="text-slate-500 text-xs hidden sm:inline font-medium shrink-0">İn-Memory sessiya</span>
             
             {/* Global Search input */}
             <div className="relative max-w-xs sm:max-w-md w-full hidden md:block z-[9999]">
-              <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
               <input 
                 type="text" 
                 placeholder="CRM-də axtarın (ad, şirkət, sövdə)..."
@@ -1260,29 +1261,29 @@ export default function CRMDemo() {
                 onChange={(e) => setGlobalSearchQuery(e.target.value)}
                 onFocus={() => setIsGlobalSearchFocused(true)}
                 onBlur={() => setTimeout(() => setIsGlobalSearchFocused(false), 200)}
-                className="w-full bg-[#16161D] border border-[#25252E] hover:border-slate-700 focus:border-mor pl-9 pr-4 py-2 rounded-xl text-xs text-white placeholder-slate-500 outline-none transition-all focus:w-80"
+                className="w-full bg-[#FFFFFF] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor pl-9 pr-4 py-2 rounded-xl text-xs text-slate-900 placeholder-slate-500 outline-none transition-all focus:w-80"
               />
               
               {/* Grouped results dropdown */}
               {isGlobalSearchFocused && globalSearchQuery && (
-                <div className="absolute top-full left-0 w-80 mt-2 bg-[#16161D] border border-[#25252E] rounded-2xl shadow-2xl p-4 overflow-y-auto max-h-80 animate-slide-in text-xs z-[9999]">
+                <div className="absolute top-full left-0 w-80 mt-2 bg-[#FFFFFF] border border-[#E4E4E0] rounded-2xl shadow-2xl p-4 overflow-y-auto max-h-80 animate-slide-in text-xs z-[9999]">
                   {globalSearchResults.contacts.length === 0 && globalSearchResults.deals.length === 0 ? (
-                    <div className="text-slate-500 p-2 text-center">Nəticə tapılmadı</div>
+                    <div className="text-slate-600 p-2 text-center">Nəticə tapılmadı</div>
                   ) : (
                     <div className="space-y-4">
                       {globalSearchResults.contacts.length > 0 && (
                         <div>
-                          <h6 className="text-[#9A9AA5] font-black uppercase tracking-wider text-[10px] mb-2 px-2 border-b border-[#25252E] pb-1">Müştərilər ({globalSearchResults.contacts.length})</h6>
+                          <h6 className="text-[#64646C] font-black uppercase tracking-wider text-[10px] mb-2 px-2 border-b border-[#E4E4E0] pb-1">Müştərilər ({globalSearchResults.contacts.length})</h6>
                           <div className="space-y-1.5">
                             {globalSearchResults.contacts.map(c => (
                               <button 
                                 key={c.id} 
                                 type="button"
                                 onMouseDown={() => handleSearchSelect(c.id, 'contact')}
-                                className="w-full text-left p-2 rounded-lg hover:bg-white/2 flex items-center justify-between text-slate-200 cursor-pointer"
+                                className="w-full text-left p-2 rounded-lg hover:bg-black/[0.03] flex items-center justify-between text-slate-700 cursor-pointer"
                               >
                                 <span className="font-bold">{c.name}</span>
-                                <span className="text-slate-500">{c.company}</span>
+                                <span className="text-slate-600">{c.company}</span>
                               </button>
                             ))}
                           </div>
@@ -1291,14 +1292,14 @@ export default function CRMDemo() {
                       
                       {globalSearchResults.deals.length > 0 && (
                         <div>
-                          <h6 className="text-[#9A9AA5] font-black uppercase tracking-wider text-[10px] mb-2 px-2 border-b border-[#25252E] pb-1">Satış İmkanları ({globalSearchResults.deals.length})</h6>
+                          <h6 className="text-[#64646C] font-black uppercase tracking-wider text-[10px] mb-2 px-2 border-b border-[#E4E4E0] pb-1">Satış İmkanları ({globalSearchResults.deals.length})</h6>
                           <div className="space-y-1.5">
                             {globalSearchResults.deals.map(d => (
                               <button 
                                 key={d.id} 
                                 type="button"
                                 onMouseDown={() => handleSearchSelect(d.id, 'deal')}
-                                className="w-full text-left p-2 rounded-lg hover:bg-white/2 flex items-center justify-between text-slate-200 cursor-pointer"
+                                className="w-full text-left p-2 rounded-lg hover:bg-black/[0.03] flex items-center justify-between text-slate-700 cursor-pointer"
                               >
                                 <span className="font-bold">{d.title}</span>
                                 <span className="text-mor font-bold">{d.value.toLocaleString()} AZN</span>
@@ -1316,8 +1317,8 @@ export default function CRMDemo() {
 
           <div className="flex items-center gap-4 shrink-0">
             {/* Dynamic Role Switcher Dropdown */}
-            <div className="flex items-center gap-2 bg-[#16161D] border border-[#25252E] px-3 py-2 rounded-xl text-xs">
-              <span className="text-slate-500 font-bold uppercase tracking-wider text-[9px] hidden md:inline">Görünüş Rolu:</span>
+            <div className="flex items-center gap-2 bg-[#FFFFFF] border border-[#E4E4E0] px-3 py-2 rounded-xl text-xs">
+              <span className="text-slate-600 font-bold uppercase tracking-wider text-[9px] hidden md:inline">Görünüş Rolu:</span>
               <select 
                 value={currentRole}
                 onChange={(e) => {
@@ -1325,7 +1326,7 @@ export default function CRMDemo() {
                   setCurrentRole(newRole);
                   triggerToast(`Rol "${newRole.toUpperCase()}" olaraq dəyişdirildi.`);
                 }}
-                className="bg-transparent text-slate-300 font-semibold outline-none cursor-pointer text-xs"
+                className="bg-transparent text-slate-600 font-semibold outline-none cursor-pointer text-xs"
               >
                 <option value="ceo">CEO (Bütün Hüquqlar)</option>
                 <option value="manager">Satış Meneceri (Manager)</option>
@@ -1339,13 +1340,13 @@ export default function CRMDemo() {
             {/* Active Rep Indicator */}
             <div className="flex items-center gap-3">
               <div className="text-right hidden sm:block">
-                <h5 className="text-white font-extrabold text-xs leading-none">
+                <h5 className="text-slate-900 font-extrabold text-xs leading-none">
                   {currentRole === 'rep' ? 'Sarah Chen' :
                    currentRole === 'accountant' ? 'Leyla M. (Mühasib)' :
                    currentRole === 'support' ? 'Əli H. (Dəstək)' :
                    currentRole === 'designer' ? 'Elmin R. (Dizayn)' : 'Fərid Əliyev'}
                 </h5>
-                <span className="text-[10px] text-slate-500 font-bold uppercase mt-1 block">
+                <span className="text-[10px] text-slate-600 font-bold uppercase mt-1 block">
                   {currentRole === 'ceo' ? 'Baş Direktor (CEO)' :
                    currentRole === 'manager' ? 'Satış Rəhbəri (Manager)' :
                    currentRole === 'rep' ? 'Satış Nümayəndəsi (Rep)' :
@@ -1353,7 +1354,7 @@ export default function CRMDemo() {
                    currentRole === 'support' ? 'Texniki Dəstək' : 'Qrafik Dizayner'}
                 </span>
               </div>
-              <div className="w-10 h-10 rounded-full border-2 border-mor flex items-center justify-center text-white text-sm font-black font-heading shadow-md shadow-mor/5 bg-mor/10 select-none">
+              <div className="w-10 h-10 rounded-full border-2 border-mor flex items-center justify-center text-slate-900 text-sm font-black font-heading shadow-md shadow-mor/5 bg-mor/10 select-none">
                 {currentRole === 'rep' ? 'SC' :
                  currentRole === 'accountant' ? 'LM' :
                  currentRole === 'support' ? 'ƏH' :
@@ -1365,7 +1366,7 @@ export default function CRMDemo() {
 
         {/* Dynamic restricted access notification banner */}
         {currentRole !== 'ceo' && (
-          <div className="bg-amber-500/10 border-b border-amber-500/20 px-6 sm:px-10 py-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs font-sans text-amber-200">
+          <div className="bg-amber-500/10 border-b border-amber-500/20 px-6 sm:px-10 py-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs font-sans text-amber-700">
             <div className="flex items-center gap-2">
               <Lock size={14} className="text-amber-500 shrink-0" />
               <span>
@@ -1378,7 +1379,7 @@ export default function CRMDemo() {
                 setCurrentRole('ceo');
                 triggerToast('CEO görünüşünə geri dönüldü.');
               }}
-              className="text-amber-400 hover:text-amber-300 font-extrabold uppercase text-[10px] tracking-wider border-b border-amber-400 border-dashed hover:border-solid shrink-0 transition-colors cursor-pointer"
+              className="text-amber-600 hover:text-amber-600 font-extrabold uppercase text-[10px] tracking-wider border-b border-amber-400 border-dashed hover:border-solid shrink-0 transition-colors cursor-pointer"
             >
               Tam CEO Səlahiyyətinə Keç
             </button>
@@ -1386,7 +1387,7 @@ export default function CRMDemo() {
         )}
 
         {/* 3. SCROLLABLE SCREEN BODY */}
-        <main className="flex-grow p-6 sm:p-10 bg-[#0A0A0F] overflow-y-auto">
+        <main className="flex-grow p-6 sm:p-10 bg-[#F4F1EA] overflow-y-auto">
           
           {/* A. DASHBOARD VIEW */}
           {currentView === 'dashboard' && (
@@ -1394,8 +1395,8 @@ export default function CRMDemo() {
               {/* Dashboard Headline */}
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-heading">İdarəetmə Paneli (CRM Dashboard)</h2>
-                  <p className="text-[#9A9AA5] text-xs sm:text-sm font-light mt-1">Real-vaxt satış hunisi, müştəri müraciətləri və komanda fəallığı jurnalı.</p>
+                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">İdarəetmə Paneli (CRM Dashboard)</h2>
+                  <p className="text-[#64646C] text-xs sm:text-sm font-light mt-1">Real-vaxt satış hunisi, müştəri müraciətləri və komanda fəallığı jurnalı.</p>
                 </div>
                 <div className="flex gap-3">
                   <Button onClick={() => setIsAddDealOpen(true)} variant="primary" size="sm" className="gap-1.5">
@@ -1407,47 +1408,47 @@ export default function CRMDemo() {
               {/* Top Metric Cards */}
               <div id="crm-metric-cards" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {/* Metric 1: Pipeline Value */}
-                <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[120px] shadow-sm">
+                <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[120px] shadow-sm">
                   <div className="flex justify-between items-start">
-                    <span className="text-[#9A9AA5] text-[10px] sm:text-xs font-bold uppercase tracking-wider">Aktiv Satış Dəyəri</span>
+                    <span className="text-[#64646C] text-[10px] sm:text-xs font-bold uppercase tracking-wider">Aktiv Satış Dəyəri</span>
                     <span className="text-mor text-base p-1.5 rounded-lg bg-mor/5 border border-mor/10"><TrendingUp size={16} /></span>
                   </div>
-                  <span className="text-white text-2xl sm:text-3xl font-black font-heading mt-3">{pipelineMetrics.totalPipeline.toLocaleString()} AZN</span>
-                  <span className="text-[9px] text-[#3DD9C4] font-bold mt-1.5 block">⚡ 9 aktiv təklif üzrə</span>
+                  <span className="text-slate-900 text-2xl sm:text-3xl font-black font-heading mt-3">{pipelineMetrics.totalPipeline.toLocaleString()} AZN</span>
+                  <span className="text-[9px] text-[#0E9384] font-bold mt-1.5 block">⚡ 9 aktiv təklif üzrə</span>
                   <div className="w-1.5 h-full bg-mor absolute left-0 top-0" />
                 </div>
 
                 {/* Metric 2: Open Deals */}
-                <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[120px] shadow-sm">
+                <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[120px] shadow-sm">
                   <div className="flex justify-between items-start">
-                    <span className="text-[#9A9AA5] text-[10px] sm:text-xs font-bold uppercase tracking-wider">Açıq Müqavilələr</span>
-                    <span className="text-[#00f0ff] text-base p-1.5 rounded-lg bg-[#00f0ff]/5 border border-[#00f0ff]/10"><Kanban size={16} /></span>
+                    <span className="text-[#64646C] text-[10px] sm:text-xs font-bold uppercase tracking-wider">Açıq Müqavilələr</span>
+                    <span className="text-[#0891B2] text-base p-1.5 rounded-lg bg-[#0891B2]/5 border border-[#0891B2]/10"><Kanban size={16} /></span>
                   </div>
-                  <span className="text-white text-2xl sm:text-3xl font-black font-heading mt-3">{pipelineMetrics.openDealsCount} Satış İmkanı</span>
-                  <span className="text-[9px] text-slate-500 font-bold mt-1.5 block">Görüşlər və danışıqlar davam edir</span>
-                  <div className="w-1.5 h-full bg-[#00f0ff] absolute left-0 top-0" />
+                  <span className="text-slate-900 text-2xl sm:text-3xl font-black font-heading mt-3">{pipelineMetrics.openDealsCount} Satış İmkanı</span>
+                  <span className="text-[9px] text-slate-600 font-bold mt-1.5 block">Görüşlər və danışıqlar davam edir</span>
+                  <div className="w-1.5 h-full bg-[#0891B2] absolute left-0 top-0" />
                 </div>
 
                 {/* Metric 3: Win Rate */}
-                <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[120px] shadow-sm">
+                <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[120px] shadow-sm">
                   <div className="flex justify-between items-start">
-                    <span className="text-[#9A9AA5] text-[10px] sm:text-xs font-bold uppercase tracking-wider">Uğurlu Satış Faizi</span>
-                    <span className="text-[#3DD9C4] text-base p-1.5 rounded-lg bg-[#3DD9C4]/5 border border-[#3DD9C4]/10"><Award size={16} /></span>
+                    <span className="text-[#64646C] text-[10px] sm:text-xs font-bold uppercase tracking-wider">Uğurlu Satış Faizi</span>
+                    <span className="text-[#0E9384] text-base p-1.5 rounded-lg bg-[#0E9384]/5 border border-[#0E9384]/10"><Award size={16} /></span>
                   </div>
-                  <span className="text-[#3DD9C4] text-2xl sm:text-3xl font-black font-heading mt-3">{pipelineMetrics.winRate}% Win-Rate</span>
-                  <span className="text-[9px] text-[#3DD9C4] font-bold mt-1.5 block">▲ +3% (Ötən rübdən)</span>
-                  <div className="w-1.5 h-full bg-[#3DD9C4] absolute left-0 top-0" />
+                  <span className="text-[#0E9384] text-2xl sm:text-3xl font-black font-heading mt-3">{pipelineMetrics.winRate}% Win-Rate</span>
+                  <span className="text-[9px] text-[#0E9384] font-bold mt-1.5 block">▲ +3% (Ötən rübdən)</span>
+                  <div className="w-1.5 h-full bg-[#0E9384] absolute left-0 top-0" />
                 </div>
 
                 {/* Metric 4: Tasks Due */}
-                <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[120px] shadow-sm">
+                <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[120px] shadow-sm">
                   <div className="flex justify-between items-start">
-                    <span className="text-[#9A9AA5] text-[10px] sm:text-xs font-bold uppercase tracking-wider">Bugünki Tapşırıqlar</span>
-                    <span className="text-[#F5A623] text-base p-1.5 rounded-lg bg-[#F5A623]/5 border border-[#F5A623]/10"><Clock size={16} /></span>
+                    <span className="text-[#64646C] text-[10px] sm:text-xs font-bold uppercase tracking-wider">Bugünki Tapşırıqlar</span>
+                    <span className="text-[#D97706] text-base p-1.5 rounded-lg bg-[#D97706]/5 border border-[#D97706]/10"><Clock size={16} /></span>
                   </div>
-                  <span className="text-[#F5A623] text-2xl sm:text-3xl font-black font-heading mt-3">{pipelineMetrics.dueTodayCount} Aktiv Tapşırıq</span>
+                  <span className="text-[#D97706] text-2xl sm:text-3xl font-black font-heading mt-3">{pipelineMetrics.dueTodayCount} Aktiv Tapşırıq</span>
                   <span className="text-[9px] text-[#EF4444] font-bold mt-1.5 block">Tamamlanmalı olan əməliyyatlar</span>
-                  <div className="w-1.5 h-full bg-[#F5A623] absolute left-0 top-0" />
+                  <div className="w-1.5 h-full bg-[#D97706] absolute left-0 top-0" />
                 </div>
               </div>
 
@@ -1455,39 +1456,39 @@ export default function CRMDemo() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 
                 {/* 1. Monthly Revenue Trend Chart (Recharts) */}
-                <div className="lg:col-span-8 bg-[#16161D] border border-[#25252E] p-6 rounded-2xl">
-                  <h3 className="text-white font-extrabold text-sm sm:text-base font-heading border-b border-[#25252E] pb-3 mb-6">Maliyyə Artım Trendi (Son 6 Ay)</h3>
+                <div className="lg:col-span-8 bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl">
+                  <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading border-b border-[#E4E4E0] pb-3 mb-6">Maliyyə Artım Trendi (Son 6 Ay)</h3>
                   <div className="w-full h-[280px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <AreaChart data={revenueTrendData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                         <defs>
                           <linearGradient id="colorGəlir" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="#6E56F8" stopOpacity={0.4}/>
-                            <stop offset="95%" stopColor="#6E56F8" stopOpacity={0}/>
+                            <stop offset="5%" stopColor="#5B2EE5" stopOpacity={0.4}/>
+                            <stop offset="95%" stopColor="#5B2EE5" stopOpacity={0}/>
                           </linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#25252E" />
-                        <XAxis dataKey="ay" stroke="#9A9AA5" fontSize={11} fontWeight="bold" />
-                        <YAxis stroke="#9A9AA5" fontSize={11} fontWeight="bold" />
-                        <Tooltip contentStyle={{ backgroundColor: '#16161D', borderColor: '#25252E', borderRadius: '12px', color: '#fff' }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#E4E4E0" />
+                        <XAxis dataKey="ay" stroke="#64646C" fontSize={11} fontWeight="bold" />
+                        <YAxis stroke="#64646C" fontSize={11} fontWeight="bold" />
+                        <Tooltip contentStyle={{ backgroundColor: '#FFFFFF', borderColor: '#E4E4E0', borderRadius: '12px', color: '#121214' }} />
                         <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }} />
-                        <Area type="monotone" dataKey="Gəlir" stroke="#6E56F8" strokeWidth={3} fillOpacity={1} fill="url(#colorGəlir)" name="Faktiki Gəlir (AZN)" />
-                        <Area type="monotone" dataKey="Hədəf" stroke="#9A9AA5" strokeWidth={1.5} strokeDasharray="5 5" fill="none" name="Planlaşdırılan Hədəf" />
+                        <Area type="monotone" dataKey="Gəlir" stroke="#5B2EE5" strokeWidth={3} fillOpacity={1} fill="url(#colorGəlir)" name="Faktiki Gəlir (AZN)" />
+                        <Area type="monotone" dataKey="Hədəf" stroke="#64646C" strokeWidth={1.5} strokeDasharray="5 5" fill="none" name="Planlaşdırılan Hədəf" />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>
                 </div>
 
                 {/* 2. Pipeline Stage Value Funnel Chart (Recharts) */}
-                <div className="lg:col-span-4 bg-[#16161D] border border-[#25252E] p-6 rounded-2xl">
-                  <h3 className="text-white font-extrabold text-sm sm:text-base font-heading border-b border-[#25252E] pb-3 mb-6">Kanallara görə Dəyər</h3>
+                <div className="lg:col-span-4 bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl">
+                  <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading border-b border-[#E4E4E0] pb-3 mb-6">Kanallara görə Dəyər</h3>
                   <div className="w-full h-[280px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={pipelineFunnelData} layout="vertical" margin={{ top: 5, right: 5, left: -25, bottom: 5 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#25252E" />
-                        <XAxis type="number" stroke="#9A9AA5" fontSize={9} />
-                        <YAxis dataKey="name" type="category" stroke="#9A9AA5" fontSize={10} fontWeight="bold" width={80} />
-                        <Tooltip formatter={(value) => value ? `${Number(value).toLocaleString()} AZN` : ''} contentStyle={{ backgroundColor: '#16161D', borderColor: '#25252E', borderRadius: '12px' }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#E4E4E0" />
+                        <XAxis type="number" stroke="#64646C" fontSize={9} />
+                        <YAxis dataKey="name" type="category" stroke="#64646C" fontSize={10} fontWeight="bold" width={80} />
+                        <Tooltip formatter={(value) => value ? `${Number(value).toLocaleString()} AZN` : ''} contentStyle={{ backgroundColor: '#FFFFFF', borderColor: '#E4E4E0', borderRadius: '12px' }} />
                         <Bar dataKey="Məbləğ" radius={[0, 8, 8, 0]}>
                           {pipelineFunnelData.map((entry, index) => (
                             <Cell key={`cell-${index}`} fill={entry.fill} />
@@ -1504,20 +1505,20 @@ export default function CRMDemo() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 
                 {/* 1. Upcoming Tasks Widget */}
-                <div className="lg:col-span-6 bg-[#16161D] border border-[#25252E] p-6 rounded-2xl flex flex-col justify-between min-h-[380px]">
+                <div className="lg:col-span-6 bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl flex flex-col justify-between min-h-[380px]">
                   <div>
-                    <div className="flex items-center justify-between border-b border-[#25252E] pb-3 mb-4">
-                      <h3 className="text-white font-extrabold text-sm sm:text-base font-heading">Növbəti Tapşırıqlar & Görüşlər</h3>
+                    <div className="flex items-center justify-between border-b border-[#E4E4E0] pb-3 mb-4">
+                      <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading">Növbəti Tapşırıqlar & Görüşlər</h3>
                       <button onClick={() => setCurrentView('activities')} className="text-mor hover:underline text-xs font-bold">Hamısına bax</button>
                     </div>
 
                     <div className="space-y-3.5 max-h-[260px] overflow-y-auto pr-1">
                       {activities.filter(a => a.status !== 'Completed').slice(0, 4).map((act) => {
                         const isOverdue = act.status === 'Overdue';
-                        const badgeColor = isOverdue ? 'bg-red-500/10 text-red-400 border border-red-500/10 animate-pulse' : 'bg-mor/10 text-mor border border-mor/10';
+                        const badgeColor = isOverdue ? 'bg-red-500/10 text-red-600 border border-red-500/10 animate-pulse' : 'bg-mor/10 text-mor border border-mor/10';
                         
                         return (
-                          <div key={act.id} className="p-3 rounded-xl bg-qara/25 border border-[#25252E] flex items-center justify-between gap-3">
+                          <div key={act.id} className="p-3 rounded-xl bg-white/25 border border-[#E4E4E0] flex items-center justify-between gap-3">
                             <div className="flex items-center gap-3">
                               <span className="text-lg">
                                 {act.type === 'call' && '📞'}
@@ -1526,8 +1527,8 @@ export default function CRMDemo() {
                                 {act.type === 'task' && '✏'}
                               </span>
                               <div>
-                                <h4 className="text-white font-bold text-xs sm:text-sm">{act.title}</h4>
-                                <span className="text-slate-500 text-[10px] sm:text-xs block mt-0.5">{act.contactName} // {act.time}</span>
+                                <h4 className="text-slate-900 font-bold text-xs sm:text-sm">{act.title}</h4>
+                                <span className="text-slate-600 text-[10px] sm:text-xs block mt-0.5">{act.contactName} // {act.time}</span>
                               </div>
                             </div>
 
@@ -1537,7 +1538,7 @@ export default function CRMDemo() {
                               </span>
                               <button 
                                 onClick={() => toggleActivityStatus(act.id)}
-                                className="w-7 h-7 rounded-lg bg-white/2 border border-white/5 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all cursor-pointer"
+                                className="w-7 h-7 rounded-lg bg-black/[0.03] border border-black/5 flex items-center justify-center text-slate-500 hover:text-emerald-600 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all cursor-pointer"
                                 aria-label="Tamamla"
                               >
                                 ✓
@@ -1549,7 +1550,7 @@ export default function CRMDemo() {
                     </div>
                   </div>
 
-                  <div className="border-t border-[#25252E] pt-4 mt-6">
+                  <div className="border-t border-[#E4E4E0] pt-4 mt-6">
                     <Button onClick={() => setIsAddActivityOpen(true)} variant="glass" className="w-full text-center py-2.5 justify-center text-xs">
                       + Yeni Tapşırıq Yaradın
                     </Button>
@@ -1557,17 +1558,17 @@ export default function CRMDemo() {
                 </div>
 
                 {/* 2. Recent Sales Rep Action Feed */}
-                <div className="lg:col-span-6 bg-[#16161D] border border-[#25252E] p-6 rounded-2xl">
-                  <h3 className="text-white font-extrabold text-sm sm:text-base font-heading border-b border-[#25252E] pb-3 mb-4">Son Əməliyyatların Axını</h3>
+                <div className="lg:col-span-6 bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl">
+                  <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading border-b border-[#E4E4E0] pb-3 mb-4">Son Əməliyyatların Axını</h3>
                   <div className="space-y-4">
                     {recentLogs.map((log, idx) => (
-                      <div key={idx} className="flex gap-4 text-xs sm:text-sm leading-relaxed items-start pb-4 border-b border-[#25252E]/50 last:border-b-0 last:pb-0">
-                        <span className="text-lg shrink-0 w-8 h-8 rounded-full bg-white/2 border border-white/5 flex items-center justify-center select-none">
+                      <div key={idx} className="flex gap-4 text-xs sm:text-sm leading-relaxed items-start pb-4 border-b border-[#E4E4E0]/50 last:border-b-0 last:pb-0">
+                        <span className="text-lg shrink-0 w-8 h-8 rounded-full bg-black/[0.03] border border-black/5 flex items-center justify-center select-none">
                           {log.icon}
                         </span>
                         <div>
-                          <p className="text-slate-300 font-light">{log.text}</p>
-                          <span className="text-slate-500 text-[10px] font-bold block mt-1">{log.time}</span>
+                          <p className="text-slate-600 font-light">{log.text}</p>
+                          <span className="text-slate-600 text-[10px] font-bold block mt-1">{log.time}</span>
                         </div>
                       </div>
                     ))}
@@ -1583,85 +1584,85 @@ export default function CRMDemo() {
             <div id="crm-inbox-content" className="space-y-8 animate-fade-in font-sans">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-heading">Lead Mənbələri (Gələnlər)</h2>
-                  <p className="text-[#9A9AA5] text-xs sm:text-sm font-light mt-1">Multi-kanal müraciətlərinin vahid gələnlər qutusu və avtomatik menecer təyinatı.</p>
+                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">Lead Mənbələri (Gələnlər)</h2>
+                  <p className="text-[#64646C] text-xs sm:text-sm font-light mt-1">Multi-kanal müraciətlərinin vahid gələnlər qutusu və avtomatik menecer təyinatı.</p>
                 </div>
               </div>
 
               {/* Metrics bar and channel distribution visualizer */}
               <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-                <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl flex flex-col justify-center">
-                  <span className="text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider block">Gözləyən Leadlər</span>
-                  <span className="text-white text-3xl font-black font-heading mt-2">
+                <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl flex flex-col justify-center">
+                  <span className="text-[#64646C] text-[10px] font-bold uppercase tracking-wider block">Gözləyən Leadlər</span>
+                  <span className="text-slate-900 text-3xl font-black font-heading mt-2">
                     {inboxLeads.filter(l => l.status === 'pending').length} / {inboxLeads.length}
                   </span>
                 </div>
-                <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl flex flex-col justify-center">
-                  <span className="text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider block">Ortalama Cavab Müddəti</span>
-                  <span className="text-[#3DD9C4] text-3xl font-black font-heading mt-2">1.8 Dəq</span>
+                <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl flex flex-col justify-center">
+                  <span className="text-[#64646C] text-[10px] font-bold uppercase tracking-wider block">Ortalama Cavab Müddəti</span>
+                  <span className="text-[#0E9384] text-3xl font-black font-heading mt-2">1.8 Dəq</span>
                 </div>
-                <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl flex flex-col justify-center">
-                  <span className="text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider block">Avto-Yönləndirmə Faizi</span>
-                  <span className="text-white text-3xl font-black font-heading mt-2">98.4%</span>
+                <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl flex flex-col justify-center">
+                  <span className="text-[#64646C] text-[10px] font-bold uppercase tracking-wider block">Avto-Yönləndirmə Faizi</span>
+                  <span className="text-slate-900 text-3xl font-black font-heading mt-2">98.4%</span>
                 </div>
-                <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl flex flex-col justify-center">
-                  <span className="text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider block">Birləşdirilmiş Kanallar</span>
-                  <span className="text-[#6E56F8] text-3xl font-black font-heading mt-2">4 Aktiv</span>
+                <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl flex flex-col justify-center">
+                  <span className="text-[#64646C] text-[10px] font-bold uppercase tracking-wider block">Birləşdirilmiş Kanallar</span>
+                  <span className="text-[#5B2EE5] text-3xl font-black font-heading mt-2">4 Aktiv</span>
                 </div>
               </div>
 
               {/* Segmented Channel Attribution Bar */}
-              <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl space-y-4">
-                <div className="flex justify-between items-center text-xs font-bold uppercase tracking-wider text-[#9A9AA5]">
+              <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl space-y-4">
+                <div className="flex justify-between items-center text-xs font-bold uppercase tracking-wider text-[#64646C]">
                   <span>Kanalların Bölüşdürülməsi</span>
-                  <span className="text-slate-500">Son 30 Gün</span>
+                  <span className="text-slate-600">Son 30 Gün</span>
                 </div>
-                <div className="h-3.5 w-full rounded-full bg-white/5 overflow-hidden flex">
+                <div className="h-3.5 w-full rounded-full bg-black/[0.05] overflow-hidden flex">
                   <div className="h-full bg-blue-500" style={{ width: '40%' }} title="Instagram (40%)" />
                   <div className="h-full bg-emerald-500" style={{ width: '30%' }} title="WhatsApp (30%)" />
-                  <div className="h-full bg-[#6E56F8]" style={{ width: '15%' }} title="Website Form (15%)" />
+                  <div className="h-full bg-[#5B2EE5]" style={{ width: '15%' }} title="Website Form (15%)" />
                   <div className="h-full bg-sky-500" style={{ width: '15%' }} title="Facebook Ads (15%)" />
                 </div>
                 <div className="flex flex-wrap items-center gap-6 text-[10px] sm:text-xs font-semibold mt-2">
-                  <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-blue-500" /> <span className="text-slate-300">Instagram (40%)</span></div>
-                  <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> <span className="text-slate-300">WhatsApp (30%)</span></div>
-                  <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#6E56F8]" /> <span className="text-slate-300">Sayt Formu (15%)</span></div>
-                  <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-sky-500" /> <span className="text-slate-300">Facebook Reklamları (15%)</span></div>
+                  <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-blue-500" /> <span className="text-slate-600">Instagram (40%)</span></div>
+                  <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> <span className="text-slate-600">WhatsApp (30%)</span></div>
+                  <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#5B2EE5]" /> <span className="text-slate-600">Sayt Formu (15%)</span></div>
+                  <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-sky-500" /> <span className="text-slate-600">Facebook Reklamları (15%)</span></div>
                 </div>
               </div>
 
               {/* Inbox Lead list card sheet */}
-              <div className="bg-[#16161D] border border-[#25252E] rounded-2xl overflow-hidden">
-                <div className="p-4 bg-[#0D0D12] border-b border-[#25252E] flex justify-between items-center">
-                  <h3 className="text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider">Müraciət Axını</h3>
+              <div className="bg-[#FFFFFF] border border-[#E4E4E0] rounded-2xl overflow-hidden">
+                <div className="p-4 bg-[#FAFAF8] border-b border-[#E4E4E0] flex justify-between items-center">
+                  <h3 className="text-slate-900 font-extrabold text-xs sm:text-sm uppercase tracking-wider">Müraciət Axını</h3>
                   <span className="bg-mor/10 text-mor border border-mor/20 px-2 py-0.5 rounded text-[10px] font-black uppercase">Canlı Yenilənir</span>
                 </div>
 
-                <div className="divide-y divide-[#25252E]">
+                <div className="divide-y divide-[#E4E4E0]">
                   {inboxLeads.map((lead) => {
                     const rep = reps.find(r => r.id === lead.assignedToRepId) || reps[0];
                     return (
-                      <div key={lead.id} className="p-6 hover:bg-white/1 transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs sm:text-sm">
+                      <div key={lead.id} className="p-6 hover:bg-black/[0.03] transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs sm:text-sm">
                         <div className="space-y-2 flex-grow">
                           <div className="flex items-center gap-3">
-                            <span className="text-white font-extrabold text-base">{lead.name}</span>
-                            <span className="text-slate-600 font-light">•</span>
-                            <span className="text-slate-400 font-bold">{lead.company}</span>
+                            <span className="text-slate-900 font-extrabold text-base">{lead.name}</span>
+                            <span className="text-slate-500 font-light">•</span>
+                            <span className="text-slate-500 font-bold">{lead.company}</span>
                             <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider ${
-                              lead.channel === 'WhatsApp' ? 'bg-emerald-500/10 text-emerald-400' :
-                              lead.channel === 'Instagram' ? 'bg-blue-500/10 text-blue-400' :
-                              lead.channel === 'Facebook Ads' ? 'bg-sky-500/10 text-sky-400' :
-                              'bg-purple-500/10 text-purple-400'
+                              lead.channel === 'WhatsApp' ? 'bg-emerald-500/10 text-emerald-600' :
+                              lead.channel === 'Instagram' ? 'bg-blue-500/10 text-blue-600' :
+                              lead.channel === 'Facebook Ads' ? 'bg-sky-500/10 text-sky-600' :
+                              'bg-purple-500/10 text-purple-600'
                             }`}>
                               {lead.channel}
                             </span>
                           </div>
                           
-                          <p className="text-slate-300 text-xs sm:text-sm font-semibold max-w-2xl bg-qara/20 p-2.5 rounded-xl border border-white/5 font-sans">
+                          <p className="text-slate-600 text-xs sm:text-sm font-semibold max-w-2xl bg-white/20 p-2.5 rounded-xl border border-black/5 font-sans">
                             &quot;{lead.message}&quot;
                           </p>
 
-                          <div className="flex items-center gap-6 text-[10px] text-slate-500 font-bold mt-2">
+                          <div className="flex items-center gap-6 text-[10px] text-slate-600 font-bold mt-2">
                             <span>📧 {lead.email}</span>
                             <span>📞 {lead.phone}</span>
                             <span>💰 {lead.budgetRange}</span>
@@ -1669,13 +1670,13 @@ export default function CRMDemo() {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end border-t border-white/5 md:border-t-0 pt-3 md:pt-0 shrink-0">
-                          <div className="flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded-lg border border-white/5">
-                            <span className="text-[9px] text-slate-500 font-extrabold uppercase tracking-wider block">Avto-yönləndirmə:</span>
+                        <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end border-t border-black/5 md:border-t-0 pt-3 md:pt-0 shrink-0">
+                          <div className="flex items-center gap-1.5 bg-black/[0.05] px-2.5 py-1 rounded-lg border border-black/5">
+                            <span className="text-[9px] text-slate-600 font-extrabold uppercase tracking-wider block">Avto-yönləndirmə:</span>
                             <span className={`w-5 h-5 rounded-full border flex items-center justify-center text-[8px] font-black ${rep.colorClass}`}>
                               {rep.initials}
                             </span>
-                            <span className="text-slate-300 text-[10px] font-bold">{rep.name}</span>
+                            <span className="text-slate-600 text-[10px] font-bold">{rep.name}</span>
                           </div>
 
                           {lead.status === 'pending' ? (
@@ -1739,12 +1740,12 @@ export default function CRMDemo() {
                                 setTimelineEvents(prev => [newEvent, ...prev]);
                                 triggerToast(`"${lead.name}" uğurla CRM bazasına kontakt və sövdələşmə kimi əlavə olundu.`);
                               }}
-                              className="px-4 py-2 bg-gradient-to-r from-mor to-[#8b5cf6] hover:from-[#5b43da] hover:to-[#7c3aed] text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-md shadow-mor/20"
+                              className="px-4 py-2 bg-gradient-to-r from-mor to-[#6D48F0] hover:from-[#4320C4] hover:to-[#7c3aed] text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-md shadow-mor/20"
                             >
                               CRM-ə Əlavə Et
                             </button>
                           ) : (
-                            <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider">
+                            <span className="bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider">
                               ✓ Əlavə Olundu
                             </span>
                           )}
@@ -1762,8 +1763,8 @@ export default function CRMDemo() {
             <div className="space-y-8 animate-fade-in">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-heading">Kontaktlar və Potensial Müştərilər</h2>
-                  <p className="text-[#9A9AA5] text-xs sm:text-sm font-light mt-1">Hədəf auditoriyası, lead bazası və onların müraciət detalları.</p>
+                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">Kontaktlar və Potensial Müştərilər</h2>
+                  <p className="text-[#64646C] text-xs sm:text-sm font-light mt-1">Hədəf auditoriyası, lead bazası və onların müraciət detalları.</p>
                 </div>
                 <Button onClick={() => setIsAddContactOpen(true)} variant="primary" size="sm" className="gap-1.5">
                   <Plus size={16} /> Yeni Kontakt
@@ -1772,12 +1773,12 @@ export default function CRMDemo() {
 
               {/* Support active tab selector (only visible for Support or CEO roles) */}
               {(currentRole === 'support' || currentRole === 'ceo') && (
-                <div className="flex border-b border-[#25252E] gap-6 text-xs font-bold font-heading mb-6">
+                <div className="flex border-b border-[#E4E4E0] gap-6 text-xs font-bold font-heading mb-6">
                   <button
                     type="button"
                     onClick={() => setSupportActiveTab('contacts')}
                     className={`pb-3 border-b-2 cursor-pointer transition-all ${
-                      supportActiveTab === 'contacts' ? 'border-mor text-white' : 'border-transparent text-slate-500 hover:text-slate-300'
+                      supportActiveTab === 'contacts' ? 'border-mor text-slate-900' : 'border-transparent text-slate-600 hover:text-slate-600'
                     }`}
                   >
                     Kontaktlar (Contacts)
@@ -1786,7 +1787,7 @@ export default function CRMDemo() {
                     type="button"
                     onClick={() => setSupportActiveTab('tickets')}
                     className={`pb-3 border-b-2 cursor-pointer transition-all ${
-                      supportActiveTab === 'tickets' ? 'border-mor text-white' : 'border-transparent text-slate-500 hover:text-slate-300'
+                      supportActiveTab === 'tickets' ? 'border-mor text-slate-900' : 'border-transparent text-slate-600 hover:text-slate-600'
                     }`}
                   >
                     Dəstək Biletləri (Support Tickets)
@@ -1796,9 +1797,9 @@ export default function CRMDemo() {
 
               {supportActiveTab === 'tickets' && (currentRole === 'support' || currentRole === 'ceo') ? (
                 /* SUPPORT TICKETS TABLE SUB-TAB */
-                <div className="bg-[#16161D] border border-[#25252E] rounded-2xl overflow-hidden shadow-sm font-sans animate-fade-in">
-                  <div className="p-4 bg-[#0D0D12] border-b border-[#25252E] flex justify-between items-center">
-                    <h3 className="text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider">Aktiv Dəstək Biletləri</h3>
+                <div className="bg-[#FFFFFF] border border-[#E4E4E0] rounded-2xl overflow-hidden shadow-sm font-sans animate-fade-in">
+                  <div className="p-4 bg-[#FAFAF8] border-b border-[#E4E4E0] flex justify-between items-center">
+                    <h3 className="text-slate-900 font-extrabold text-xs sm:text-sm uppercase tracking-wider">Aktiv Dəstək Biletləri</h3>
                     <span className="bg-mor/10 text-mor border border-mor/20 px-2 py-0.5 rounded text-[10px] font-black uppercase">
                       {supportTickets.length} Müraciət
                     </span>
@@ -1807,7 +1808,7 @@ export default function CRMDemo() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="border-b border-[#25252E] text-[#9A9AA5] text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-qara/10">
+                        <tr className="border-b border-[#E4E4E0] text-[#64646C] text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-white/10">
                           <th className="p-4 pl-6">ID</th>
                           <th className="p-4">Müştəri</th>
                           <th className="p-4">Mövzu (Xəta/Sual)</th>
@@ -1819,29 +1820,29 @@ export default function CRMDemo() {
                       </thead>
                       <tbody>
                         {supportTickets.map((tkt) => {
-                          let statusColor = 'bg-slate-500/10 text-slate-400 border border-slate-500/10';
-                          if (tkt.status === 'Açıq') statusColor = 'bg-red-500/10 text-red-400 border border-red-500/20';
-                          if (tkt.status === 'Həll Olunub') statusColor = 'bg-[#3DD9C4]/10 text-[#3DD9C4] border border-[#3DD9C4]/20';
+                          let statusColor = 'bg-slate-400/10 text-slate-500 border border-slate-300/10';
+                          if (tkt.status === 'Açıq') statusColor = 'bg-red-500/10 text-red-600 border border-red-500/20';
+                          if (tkt.status === 'Həll Olunub') statusColor = 'bg-[#0E9384]/10 text-[#0E9384] border border-[#0E9384]/20';
                           if (tkt.status === 'Gözləmədə') statusColor = 'bg-amber-500/10 text-amber-500 border border-amber-500/20';
 
                           return (
-                            <tr key={tkt.id} className="border-b border-[#25252E] hover:bg-white/1 transition-colors text-xs">
-                              <td className="p-4 pl-6 font-bold text-white">{tkt.id}</td>
+                            <tr key={tkt.id} className="border-b border-[#E4E4E0] hover:bg-black/[0.03] transition-colors text-xs">
+                              <td className="p-4 pl-6 font-bold text-slate-900">{tkt.id}</td>
                               <td className="p-4">
-                                <div className="font-bold text-slate-200">{tkt.contactName}</div>
-                                <span className="text-[#9A9AA5] text-[10px] font-light mt-0.5 inline-block">{tkt.company}</span>
+                                <div className="font-bold text-slate-700">{tkt.contactName}</div>
+                                <span className="text-[#64646C] text-[10px] font-light mt-0.5 inline-block">{tkt.company}</span>
                               </td>
-                              <td className="p-4 text-slate-300 font-semibold">{tkt.subject}</td>
+                              <td className="p-4 text-slate-600 font-semibold">{tkt.subject}</td>
                               <td className="p-4 font-bold">
                                 <span className={`px-2 py-0.5 rounded text-[9px] font-black uppercase ${
-                                  tkt.priority === 'High' ? 'bg-red-500/10 text-red-400' :
+                                  tkt.priority === 'High' ? 'bg-red-500/10 text-red-600' :
                                   tkt.priority === 'Medium' ? 'bg-amber-500/10 text-amber-500' :
-                                  'bg-slate-500/10 text-slate-400'
+                                  'bg-slate-400/10 text-slate-500'
                                 }`}>
                                   {tkt.priority}
                                 </span>
                               </td>
-                              <td className="p-4 text-slate-400 font-medium">{tkt.date}</td>
+                              <td className="p-4 text-slate-500 font-medium">{tkt.date}</td>
                               <td className="p-4">
                                 <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider ${statusColor}`}>
                                   {tkt.status}
@@ -1855,12 +1856,12 @@ export default function CRMDemo() {
                                       setSupportTickets(prev => prev.map(item => item.id === tkt.id ? { ...item, status: 'Həll Olunub' } : item));
                                       triggerToast(`"${tkt.id}" nömrəli bilet həll edilmiş kimi qeyd edildi.`);
                                     }}
-                                    className="px-2 py-1 rounded bg-[#3DD9C4]/15 hover:bg-[#3DD9C4]/25 text-[#3DD9C4] text-[10px] font-black uppercase transition-all cursor-pointer border border-[#3DD9C4]/10"
+                                    className="px-2 py-1 rounded bg-[#0E9384]/15 hover:bg-[#0E9384]/25 text-[#0E9384] text-[10px] font-black uppercase transition-all cursor-pointer border border-[#0E9384]/10"
                                   >
                                     Həll Et
                                   </button>
                                 ) : (
-                                  <span className="text-slate-500 text-[10px] font-bold">Tamamlandı</span>
+                                  <span className="text-slate-600 text-[10px] font-bold">Tamamlandı</span>
                                 )}
                               </td>
                             </tr>
@@ -1873,28 +1874,28 @@ export default function CRMDemo() {
               ) : (
                 <>
                   {/* Table search & dropdown filters bar */}
-                  <div className="p-4 rounded-2xl bg-[#16161D] border border-[#25252E] flex flex-col md:flex-row justify-between items-stretch gap-4">
+                  <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E4E4E0] flex flex-col md:flex-row justify-between items-stretch gap-4">
                 {/* Search bar input */}
                 <div className="flex-grow relative">
-                  <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-slate-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input 
                     type="text" 
                     placeholder="Müştəri adı, şirkət və ya e-poçt ilə axtar..."
                     value={contactSearch}
                     onChange={(e) => setContactSearch(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor pl-10 pr-4 py-3 rounded-xl text-white text-xs sm:text-sm font-semibold outline-none transition-all"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor pl-10 pr-4 py-3 rounded-xl text-slate-900 text-xs sm:text-sm font-semibold outline-none transition-all"
                   />
                 </div>
 
                 {/* Filters stack */}
                 <div className="flex flex-wrap items-center gap-3">
                   {/* Filter 1: Status */}
-                  <div className="flex items-center gap-2 bg-[#0A0A0F] border border-[#25252E] px-3 py-2 rounded-xl text-xs">
-                    <Filter size={12} className="text-slate-500" />
+                  <div className="flex items-center gap-2 bg-[#F4F1EA] border border-[#E4E4E0] px-3 py-2 rounded-xl text-xs">
+                    <Filter size={12} className="text-slate-600" />
                     <select 
                       value={contactStatusFilter}
                       onChange={(e) => setContactStatusFilter(e.target.value)}
-                      className="bg-transparent text-slate-300 font-semibold outline-none cursor-pointer"
+                      className="bg-transparent text-slate-600 font-semibold outline-none cursor-pointer"
                     >
                       <option value="All">Bütün Statuslar</option>
                       <option value="Yeni">Yeni Lead</option>
@@ -1905,12 +1906,12 @@ export default function CRMDemo() {
                   </div>
 
                   {/* Filter 2: Source */}
-                  <div className="flex items-center gap-2 bg-[#0A0A0F] border border-[#25252E] px-3 py-2 rounded-xl text-xs">
-                    <ListFilter size={12} className="text-slate-500" />
+                  <div className="flex items-center gap-2 bg-[#F4F1EA] border border-[#E4E4E0] px-3 py-2 rounded-xl text-xs">
+                    <ListFilter size={12} className="text-slate-600" />
                     <select 
                       value={contactSourceFilter}
                       onChange={(e) => setContactSourceFilter(e.target.value)}
-                      className="bg-transparent text-slate-300 font-semibold outline-none cursor-pointer"
+                      className="bg-transparent text-slate-600 font-semibold outline-none cursor-pointer"
                     >
                       <option value="All">Bütün Mənbələr</option>
                       <option value="Vebsayt">Vebsayt</option>
@@ -1922,12 +1923,12 @@ export default function CRMDemo() {
                   </div>
 
                   {/* Filter 3: Sort by Lead Score */}
-                  <div className="flex items-center gap-2 bg-[#0A0A0F] border border-[#25252E] px-3 py-2 rounded-xl text-xs">
-                    <TrendingUp size={12} className="text-slate-500" />
+                  <div className="flex items-center gap-2 bg-[#F4F1EA] border border-[#E4E4E0] px-3 py-2 rounded-xl text-xs">
+                    <TrendingUp size={12} className="text-slate-600" />
                     <select 
                       value={contactSort}
                       onChange={(e) => setContactSort(e.target.value as any)}
-                      className="bg-transparent text-slate-300 font-semibold outline-none cursor-pointer"
+                      className="bg-transparent text-slate-600 font-semibold outline-none cursor-pointer"
                     >
                       <option value="none">Sıralama yoxdur</option>
                       <option value="score-desc">Lead Skoru (Yüksəkdən)</option>
@@ -1938,11 +1939,11 @@ export default function CRMDemo() {
               </div>
 
               {/* Contacts Table Card */}
-              <div id="crm-contacts-table" className="bg-[#16161D] border border-[#25252E] rounded-2xl overflow-hidden shadow-sm">
+              <div id="crm-contacts-table" className="bg-[#FFFFFF] border border-[#E4E4E0] rounded-2xl overflow-hidden shadow-sm">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[#25252E] text-[#9A9AA5] text-xs font-bold uppercase tracking-wider bg-[#0D0D12]">
+                      <tr className="border-b border-[#E4E4E0] text-[#64646C] text-xs font-bold uppercase tracking-wider bg-[#FAFAF8]">
                         <th className="p-4 pl-6 font-semibold">Müştəri & Şirkət</th>
                         <th className="p-4 font-semibold">Əlaqə Məlumatı</th>
                         <th className="p-4 font-semibold">Mənbə</th>
@@ -1955,53 +1956,53 @@ export default function CRMDemo() {
                     <tbody>
                       {filteredContactsList.length === 0 ? (
                         <tr>
-                          <td colSpan={6} className="p-10 text-center text-slate-500 text-sm font-medium">Baza üzrə heç bir kontakt tapılmadı.</td>
+                          <td colSpan={6} className="p-10 text-center text-slate-600 text-sm font-medium">Baza üzrə heç bir kontakt tapılmadı.</td>
                         </tr>
                       ) : (
                         filteredContactsList.map((contact) => {
                           const rep = reps.find(r => r.id === contact.repId) || reps[0];
                           
                           // Badge color config
-                          let badgeStyle = 'bg-slate-500/10 text-slate-400 border border-slate-500/10';
-                          if (contact.status === 'Yeni') badgeStyle = 'bg-blue-500/10 text-blue-400 border border-blue-500/10';
+                          let badgeStyle = 'bg-slate-400/10 text-slate-500 border border-slate-300/10';
+                          if (contact.status === 'Yeni') badgeStyle = 'bg-blue-500/10 text-blue-600 border border-blue-500/10';
                           if (contact.status === 'Əlaqə Saxlanıldı') badgeStyle = 'bg-amber-500/10 text-amber-500 border border-amber-500/10';
-                          if (contact.status === 'Kvalifikasiya') badgeStyle = 'bg-purple-500/10 text-purple-400 border border-purple-500/10';
-                          if (contact.status === 'Müştəri') badgeStyle = 'bg-[#3DD9C4]/10 text-[#3DD9C4] border border-[#3DD9C4]/10';
+                          if (contact.status === 'Kvalifikasiya') badgeStyle = 'bg-purple-500/10 text-purple-600 border border-purple-500/10';
+                          if (contact.status === 'Müştəri') badgeStyle = 'bg-[#0E9384]/10 text-[#0E9384] border border-[#0E9384]/10';
 
                           return (
                             <tr 
                               key={contact.id} 
                               onClick={() => openContactDetails(contact)}
-                              className="border-b border-[#25252E] hover:bg-white/1 cursor-pointer transition-colors text-xs sm:text-sm"
+                              className="border-b border-[#E4E4E0] hover:bg-black/[0.03] cursor-pointer transition-colors text-xs sm:text-sm"
                             >
                               <td className="p-4 pl-6">
-                                <div className="font-bold text-white text-base">{contact.name}</div>
+                                <div className="font-bold text-slate-900 text-base">{contact.name}</div>
                                 <div className="flex items-center gap-2 mt-1.5">
-                                  <span className="text-[#9A9AA5] text-xs font-light">{contact.company}</span>
-                                  <span className="text-slate-600 text-[10px]">•</span>
-                                  <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded-md" title="Bağlı Kanallar">
+                                  <span className="text-[#64646C] text-xs font-light">{contact.company}</span>
+                                  <span className="text-slate-500 text-[10px]">•</span>
+                                  <div className="flex items-center gap-1.5 bg-black/[0.05] border border-black/10 px-1.5 py-0.5 rounded-md" title="Bağlı Kanallar">
                                     {(contact.channels || ["email"]).map((chan) => (
                                       <span key={chan} title={chan === "whatsapp" ? "WhatsApp" : chan === "email" ? "E-poçt" : "Instagram"}>
-                                        {chan === "whatsapp" && <MessageCircle size={10} className="text-emerald-400" />}
-                                        {chan === "email" && <Mail size={10} className="text-[#6E56F8]" />}
-                                        {chan === "instagram" && <span className="text-[8px] text-blue-400 font-extrabold uppercase">IG</span>}
+                                        {chan === "whatsapp" && <MessageCircle size={10} className="text-emerald-600" />}
+                                        {chan === "email" && <Mail size={10} className="text-[#5B2EE5]" />}
+                                        {chan === "instagram" && <span className="text-[8px] text-blue-600 font-extrabold uppercase">IG</span>}
                                       </span>
                                     ))}
                                   </div>
                                 </div>
                               </td>
-                              <td className="p-4 font-medium text-slate-300">
-                                <div className="flex items-center gap-1.5"><Mail size={12} className="text-slate-500" /> {contact.email}</div>
-                                <div className="flex items-center gap-1.5 mt-1.5"><Phone size={12} className="text-slate-500" /> {contact.phone}</div>
+                              <td className="p-4 font-medium text-slate-600">
+                                <div className="flex items-center gap-1.5"><Mail size={12} className="text-slate-600" /> {contact.email}</div>
+                                <div className="flex items-center gap-1.5 mt-1.5"><Phone size={12} className="text-slate-600" /> {contact.phone}</div>
                               </td>
-                              <td className="p-4 text-slate-400 font-semibold">{contact.source}</td>
+                              <td className="p-4 text-slate-500 font-semibold">{contact.source}</td>
                               <td id="crm-lead-score-badge" className="p-4">
                                 <div className="flex items-center gap-1.5 font-bold">
                                   <span className={`w-2 h-2 rounded-full ${
-                                    contact.leadScore >= 70 ? 'bg-[#3DD9C4] shadow-[0_0_8px_#3DD9C4]' :
-                                    contact.leadScore >= 40 ? 'bg-[#F5A623] shadow-[0_0_8px_#F5A623]' : 'bg-red-500 shadow-[0_0_8px_#EF4444]'
+                                    contact.leadScore >= 70 ? 'bg-[#0E9384] shadow-[0_0_8px_#0E9384]' :
+                                    contact.leadScore >= 40 ? 'bg-[#D97706] shadow-[0_0_8px_#D97706]' : 'bg-red-500 shadow-[0_0_8px_#EF4444]'
                                   }`} />
-                                  <span className="text-white">{contact.leadScore}</span>
+                                  <span className="text-slate-900">{contact.leadScore}</span>
                                 </div>
                               </td>
                               <td className="p-4">
@@ -2014,7 +2015,7 @@ export default function CRMDemo() {
                                   <span className={`w-6 h-6 rounded-full border flex items-center justify-center text-[9px] font-black ${rep.colorClass}`}>
                                     {rep.initials}
                                   </span>
-                                  <span className="text-slate-300 text-xs font-bold">{rep.name}</span>
+                                  <span className="text-slate-600 text-xs font-bold">{rep.name}</span>
                                 </div>
                               </td>
                               <td className="p-4 text-right pr-6" onClick={(e) => e.stopPropagation()}>
@@ -2023,7 +2024,7 @@ export default function CRMDemo() {
                                     setContacts(contacts.filter(c => c.id !== contact.id));
                                     triggerToast('Kontakt silindi.');
                                   }}
-                                  className="w-7 h-7 rounded-lg bg-white/2 border border-white/5 flex items-center justify-center text-slate-500 hover:text-red-400 hover:border-red-500/20 hover:bg-red-500/5 transition-all cursor-pointer"
+                                  className="w-7 h-7 rounded-lg bg-black/[0.03] border border-black/5 flex items-center justify-center text-slate-600 hover:text-red-600 hover:border-red-500/20 hover:bg-red-500/5 transition-all cursor-pointer"
                                   aria-label="Sil"
                                 >
                                   <Trash2 size={13} />
@@ -2047,8 +2048,8 @@ export default function CRMDemo() {
             <div className="space-y-8 animate-fade-in">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-heading">Satış Kanalları & Mərhələləri</h2>
-                  <p className="text-[#9A9AA5] text-xs sm:text-sm font-light mt-1">Müqavilə layihələri, sövdələşmələr və anlıq satış hunisi (Kanban).</p>
+                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">Satış Kanalları & Mərhələləri</h2>
+                  <p className="text-[#64646C] text-xs sm:text-sm font-light mt-1">Müqavilə layihələri, sövdələşmələr və anlıq satış hunisi (Kanban).</p>
                 </div>
                 <div className="flex gap-3">
                   <Button onClick={() => setIsAddDealOpen(true)} variant="primary" size="sm" className="gap-1.5">
@@ -2065,36 +2066,36 @@ export default function CRMDemo() {
 
                   const colorMap: Record<string, { border: string; bg: string }> = {
                     new: { border: 'border-t-mor', bg: 'bg-mor/10 text-mor border-mor/20' },
-                    qualified: { border: 'border-t-indigo-500', bg: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20' },
-                    proposal: { border: 'border-t-purple-500', bg: 'bg-purple-500/10 text-purple-400 border-purple-500/20' },
-                    negotiation: { border: 'border-t-blue-500', bg: 'bg-blue-500/10 text-blue-400 border-blue-500/20' },
-                    won: { border: 'border-t-[#3DD9C4]', bg: 'bg-[#3DD9C4]/10 text-[#3DD9C4] border-[#3DD9C4]/20' },
-                    lost: { border: 'border-t-red-500', bg: 'bg-red-500/10 text-red-400 border-red-500/20' }
+                    qualified: { border: 'border-t-indigo-500', bg: 'bg-indigo-500/10 text-indigo-600 border-indigo-500/20' },
+                    proposal: { border: 'border-t-purple-500', bg: 'bg-purple-500/10 text-purple-600 border-purple-500/20' },
+                    negotiation: { border: 'border-t-blue-500', bg: 'bg-blue-500/10 text-blue-600 border-blue-500/20' },
+                    won: { border: 'border-t-[#0E9384]', bg: 'bg-[#0E9384]/10 text-[#0E9384] border-[#0E9384]/20' },
+                    lost: { border: 'border-t-red-500', bg: 'bg-red-500/10 text-red-600 border-red-500/20' }
                   };
-                  const colStyle = colorMap[col.key] || { border: 'border-t-slate-500', bg: 'bg-slate-500/10 text-slate-400 border-slate-500/20' };
+                  const colStyle = colorMap[col.key] || { border: 'border-t-slate-500', bg: 'bg-slate-400/10 text-slate-500 border-slate-300/20' };
 
                   return (
                     <div 
                       key={col.key} 
                       onDragOver={handleDragOver}
                       onDrop={(e) => handleDrop(e, col.key as any)}
-                      className={`flex flex-col rounded-2xl bg-[#16161D] border-x border-b border-white/5 border-t-4 min-w-[220px] min-h-[460px] flex-grow ${colStyle.border}`}
+                      className={`flex flex-col rounded-2xl bg-[#FFFFFF] border-x border-b border-black/5 border-t-4 min-w-[220px] min-h-[460px] flex-grow ${colStyle.border}`}
                     >
                       {/* Column Title */}
-                      <div className="p-4 border-b border-white/5 flex flex-col gap-2">
+                      <div className="p-4 border-b border-black/5 flex flex-col gap-2">
                         <div className="flex items-center justify-between">
-                          <h3 className="text-white font-extrabold text-xs sm:text-sm font-heading">{col.label}</h3>
+                          <h3 className="text-slate-900 font-extrabold text-xs sm:text-sm font-heading">{col.label}</h3>
                           <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${colStyle.bg}`}>
                             {colDeals.length}
                           </span>
                         </div>
-                        <span className="text-slate-500 text-[10px] font-bold block">{stageSum.toLocaleString()} AZN</span>
+                        <span className="text-slate-600 text-[10px] font-bold block">{stageSum.toLocaleString()} AZN</span>
                       </div>
 
                       {/* Drop Area Content */}
                       <div className="p-3 space-y-3.5 overflow-y-auto flex-grow max-h-[500px] custom-scrollbar">
                         {colDeals.length === 0 ? (
-                          <div className="text-slate-600 text-[10px] text-center py-12 font-medium">Bura boşdur</div>
+                          <div className="text-slate-500 text-[10px] text-center py-12 font-medium">Bura boşdur</div>
                         ) : (
                           colDeals.map((deal) => {
                             const rep = reps.find(r => r.id === deal.repId) || reps[0];
@@ -2104,16 +2105,16 @@ export default function CRMDemo() {
                                 draggable
                                 onDragStart={(e) => handleDragStart(e, deal.id)}
                                 onClick={() => setSelectedDeal(deal)}
-                                className="bg-[#0D0D12] border border-white/5 p-4 rounded-xl flex flex-col gap-3 shadow-md hover:border-mor/30 cursor-grab active:cursor-grabbing transition-all hover:-translate-y-0.5 group"
+                                className="bg-[#FAFAF8] border border-black/5 p-4 rounded-xl flex flex-col gap-3 shadow-md hover:border-mor/30 cursor-grab active:cursor-grabbing transition-all hover:-translate-y-0.5 group"
                               >
                                 <div>
-                                  <h4 className="text-white font-extrabold text-xs leading-snug group-hover:text-mor transition-colors">{deal.title}</h4>
-                                  <span className="text-slate-500 text-[9px] block mt-0.5 font-bold uppercase">{deal.company}</span>
+                                  <h4 className="text-slate-900 font-extrabold text-xs leading-snug group-hover:text-mor transition-colors">{deal.title}</h4>
+                                  <span className="text-slate-600 text-[9px] block mt-0.5 font-bold uppercase">{deal.company}</span>
                                 </div>
 
                                 {/* Business Process Warnings on Kanban cards */}
                                 {(businessRules.find(r => r.id === 'rule_contract')?.active && !deal.contractSigned && (deal.stage === 'proposal' || deal.stage === 'negotiation')) && (
-                                  <div className="bg-red-500/10 text-red-400 border border-red-500/20 px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider w-fit">
+                                  <div className="bg-red-500/10 text-red-600 border border-red-500/20 px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider w-fit">
                                     ⚠️ Müqavilə yoxdur
                                   </div>
                                 )}
@@ -2123,16 +2124,16 @@ export default function CRMDemo() {
                                   </div>
                                 )}
                                 {(businessRules.find(r => r.id === 'rule_invoice_won')?.active && !deal.invoiceAttached && deal.stage === 'won') && (
-                                  <div className="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider w-fit">
+                                  <div className="bg-purple-500/10 text-purple-600 border border-purple-500/20 px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider w-fit">
                                     📄 Faktura yoxdur
                                   </div>
                                 )}
 
-                                <div className="flex justify-between items-center border-t border-white/5 pt-3 mt-1">
-                                  <span className="text-white text-xs font-black">{deal.value.toLocaleString()} AZN</span>
+                                <div className="flex justify-between items-center border-t border-black/5 pt-3 mt-1">
+                                  <span className="text-slate-900 text-xs font-black">{deal.value.toLocaleString()} AZN</span>
                                   
                                   <div className="flex items-center gap-1.5">
-                                    <span className="text-[8px] text-slate-500 font-bold">{deal.daysInStage} gün</span>
+                                    <span className="text-[8px] text-slate-600 font-bold">{deal.daysInStage} gün</span>
                                     <span className={`w-5 h-5 rounded-full border flex items-center justify-center text-[8px] font-black ${rep.colorClass}`}>
                                       {rep.initials}
                                     </span>
@@ -2155,8 +2156,8 @@ export default function CRMDemo() {
             <div id="crm-activities-content" className="space-y-8 animate-fade-in">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-heading">Fəaliyyətlər, Görüşlər və Tapşırıqlar</h2>
-                  <p className="text-[#9A9AA5] text-xs sm:text-sm font-light mt-1">Günlük zənglər, e-poçt yazışmaları və planlaşdırılan görüş təqvimi.</p>
+                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">Fəaliyyətlər, Görüşlər və Tapşırıqlar</h2>
+                  <p className="text-[#64646C] text-xs sm:text-sm font-light mt-1">Günlük zənglər, e-poçt yazışmaları və planlaşdırılan görüş təqvimi.</p>
                 </div>
                 <Button onClick={() => setIsAddActivityOpen(true)} variant="primary" size="sm" className="gap-1.5">
                   <Plus size={16} /> Yeni Tapşırıq
@@ -2164,16 +2165,16 @@ export default function CRMDemo() {
               </div>
 
               {/* Filter controls */}
-              <div className="p-4 rounded-2xl bg-[#16161D] border border-[#25252E] flex flex-col sm:flex-row justify-between items-center gap-4">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E4E4E0] flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div className="flex items-center gap-2 self-start sm:self-auto">
-                  <span className="text-slate-400 text-xs font-bold uppercase tracking-wider">Tapşırıq Süzgəci:</span>
-                  <div className="flex rounded-xl bg-[#0A0A0F] border border-[#25252E] p-0.5">
+                  <span className="text-slate-500 text-xs font-bold uppercase tracking-wider">Tapşırıq Süzgəci:</span>
+                  <div className="flex rounded-xl bg-[#F4F1EA] border border-[#E4E4E0] p-0.5">
                     <button
                       onClick={() => setActivityRepFilter('all')}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         activityRepFilter === 'all'
                           ? 'bg-mor text-white shadow-md shadow-mor/20'
-                          : 'text-slate-400 hover:text-white'
+                          : 'text-slate-500 hover:text-white'
                       }`}
                     >
                       Bütün Komanda
@@ -2183,7 +2184,7 @@ export default function CRMDemo() {
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         activityRepFilter === 'my'
                           ? 'bg-mor text-white shadow-md shadow-mor/20'
-                          : 'text-slate-400 hover:text-white'
+                          : 'text-slate-500 hover:text-white'
                       }`}
                     >
                       Mənim İşlərim
@@ -2191,12 +2192,12 @@ export default function CRMDemo() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 w-full sm:w-auto bg-[#0A0A0F] border border-[#25252E] px-3 py-2 rounded-xl text-xs">
-                  <Filter size={12} className="text-slate-500" />
+                <div className="flex items-center gap-2 w-full sm:w-auto bg-[#F4F1EA] border border-[#E4E4E0] px-3 py-2 rounded-xl text-xs">
+                  <Filter size={12} className="text-slate-600" />
                   <select
                     value={activityPriorityFilter}
                     onChange={(e) => setActivityPriorityFilter(e.target.value)}
-                    className="bg-transparent text-slate-300 font-semibold outline-none cursor-pointer w-full sm:w-auto"
+                    className="bg-transparent text-slate-600 font-semibold outline-none cursor-pointer w-full sm:w-auto"
                   >
                     <option value="all">Bütün Prioritetlər</option>
                     <option value="high">Yüksək Prioritet</option>
@@ -2209,22 +2210,22 @@ export default function CRMDemo() {
               {/* Task list list structure */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Active/Upcoming list column */}
-                <div className="lg:col-span-7 bg-[#16161D] border border-[#25252E] p-6 rounded-2xl space-y-4">
-                  <h3 className="text-white font-extrabold text-sm sm:text-base font-heading border-b border-[#25252E] pb-3 mb-4">Gözləmədə Olan Tapşırıqlar</h3>
+                <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl space-y-4">
+                  <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading border-b border-[#E4E4E0] pb-3 mb-4">Gözləmədə Olan Tapşırıqlar</h3>
                   
                   <div className="space-y-3.5">
                     {filteredActivities.filter(a => a.status !== 'Completed').length === 0 ? (
-                      <div className="text-slate-500 text-xs text-center py-10 font-medium">Bütün tapşırıqlar tamamlanıb!</div>
+                      <div className="text-slate-600 text-xs text-center py-10 font-medium">Bütün tapşırıqlar tamamlanıb!</div>
                     ) : (
                       filteredActivities.filter(a => a.status !== 'Completed').map((act) => {
                         const isOverdue = act.status === 'Overdue';
-                        const badgeColor = isOverdue ? 'bg-red-500/10 text-red-400 border border-red-500/10 animate-pulse' : 'bg-mor/10 text-mor border border-mor/10';
+                        const badgeColor = isOverdue ? 'bg-red-500/10 text-red-600 border border-red-500/10 animate-pulse' : 'bg-mor/10 text-mor border border-mor/10';
                         const assignedRep = repsList.find(r => r.id === act.assignedTo) || repsList[0];
 
                         return (
-                          <div key={act.id} className="p-4 rounded-xl bg-qara/25 border border-white/5 flex items-start justify-between gap-4">
+                          <div key={act.id} className="p-4 rounded-xl bg-white/25 border border-black/5 flex items-start justify-between gap-4">
                             <div className="flex gap-3">
-                              <span className="text-xl mt-0.5 select-none shrink-0 w-8 h-8 rounded-full bg-white/2 border border-white/5 flex items-center justify-center">
+                              <span className="text-xl mt-0.5 select-none shrink-0 w-8 h-8 rounded-full bg-black/[0.03] border border-black/5 flex items-center justify-center">
                                 {act.type === 'call' && '📞'}
                                 {act.type === 'meeting' && '🤝'}
                                 {act.type === 'email' && '✉'}
@@ -2232,19 +2233,19 @@ export default function CRMDemo() {
                               </span>
                               <div>
                                 <div className="flex items-center gap-2">
-                                  <h4 className="text-white font-extrabold text-sm leading-snug">{act.title}</h4>
+                                  <h4 className="text-slate-900 font-extrabold text-sm leading-snug">{act.title}</h4>
                                   {act.priority === 'high' && <span className="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_#EF4444] shrink-0" title="Yüksək prioritet" />}
-                                  {act.priority === 'medium' && <span className="w-2 h-2 rounded-full bg-[#F5A623] shadow-[0_0_8px_#F5A623] shrink-0" title="Orta prioritet" />}
-                                  {act.priority === 'low' && <span className="w-2 h-2 rounded-full bg-mor shadow-[0_0_8px_#6E56F8] shrink-0" title="Aşağı prioritet" />}
+                                  {act.priority === 'medium' && <span className="w-2 h-2 rounded-full bg-[#D97706] shadow-[0_0_8px_#D97706] shrink-0" title="Orta prioritet" />}
+                                  {act.priority === 'low' && <span className="w-2 h-2 rounded-full bg-mor shadow-[0_0_8px_#5B2EE5] shrink-0" title="Aşağı prioritet" />}
                                 </div>
-                                <span className="text-slate-500 text-xs block mt-0.5">Müştəri: <span className="text-slate-300 font-bold">{act.contactName}</span> // Saat: {act.time}</span>
-                                <p className="text-[#9A9AA5] text-xs font-light mt-2 leading-relaxed">{act.description}</p>
+                                <span className="text-slate-600 text-xs block mt-0.5">Müştəri: <span className="text-slate-600 font-bold">{act.contactName}</span> // Saat: {act.time}</span>
+                                <p className="text-[#64646C] text-xs font-light mt-2 leading-relaxed">{act.description}</p>
                                 
                                 <div className="flex items-center gap-1.5 mt-3">
                                   <span className={`w-5 h-5 rounded-full border flex items-center justify-center text-[8px] font-black ${assignedRep?.colorClass}`}>
                                     {assignedRep?.initials}
                                   </span>
-                                  <span className="text-slate-500 text-[10px]">{assignedRep?.name}</span>
+                                  <span className="text-slate-600 text-[10px]">{assignedRep?.name}</span>
                                 </div>
                               </div>
                             </div>
@@ -2255,7 +2256,7 @@ export default function CRMDemo() {
                               </span>
                               <button 
                                 onClick={() => toggleActivityStatus(act.id)}
-                                className="w-8 h-8 rounded-xl bg-white/2 border border-white/5 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all cursor-pointer"
+                                className="w-8 h-8 rounded-xl bg-black/[0.03] border border-black/5 flex items-center justify-center text-slate-500 hover:text-emerald-600 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all cursor-pointer"
                                 aria-label="Tamamla"
                               >
                                 ✓
@@ -2269,17 +2270,17 @@ export default function CRMDemo() {
                 </div>
 
                 {/* Completed items list column */}
-                <div className="lg:col-span-5 bg-[#16161D] border border-[#25252E] p-6 rounded-2xl space-y-4">
-                  <h3 className="text-white font-extrabold text-sm sm:text-base font-heading border-b border-[#25252E] pb-3 mb-4">Tamamlanan İşlər Arxiv Jurnalı</h3>
+                <div className="lg:col-span-5 bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl space-y-4">
+                  <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading border-b border-[#E4E4E0] pb-3 mb-4">Tamamlanan İşlər Arxiv Jurnalı</h3>
                   
                   <div className="space-y-3.5 max-h-[420px] overflow-y-auto pr-1">
                     {filteredActivities.filter(a => a.status === 'Completed').length === 0 ? (
-                      <div className="text-slate-500 text-xs text-center py-10 font-medium font-light">Tamamlanan iş yoxdur.</div>
+                      <div className="text-slate-600 text-xs text-center py-10 font-medium font-light">Tamamlanan iş yoxdur.</div>
                     ) : (
                       filteredActivities.filter(a => a.status === 'Completed').map((act) => {
                         const assignedRep = repsList.find(r => r.id === act.assignedTo) || repsList[0];
                         return (
-                          <div key={act.id} className="p-3 rounded-xl bg-white/1 border border-white/5 flex items-center justify-between gap-3 opacity-60">
+                          <div key={act.id} className="p-3 rounded-xl bg-black/[0.03] border border-black/5 flex items-center justify-between gap-3 opacity-60">
                             <div className="flex items-center gap-3">
                               <span className="text-base select-none">
                                 {act.type === 'call' && '📞'}
@@ -2288,9 +2289,9 @@ export default function CRMDemo() {
                                 {act.type === 'task' && '✏'}
                               </span>
                               <div>
-                                <h4 className="text-white font-bold text-xs sm:text-sm line-through leading-snug">{act.title}</h4>
-                                <span className="text-slate-500 text-[10px] sm:text-xs block mt-0.5">{act.contactName} // {act.date}</span>
-                                <div className="flex items-center gap-1.5 mt-1 text-[8px] text-slate-500">
+                                <h4 className="text-slate-900 font-bold text-xs sm:text-sm line-through leading-snug">{act.title}</h4>
+                                <span className="text-slate-600 text-[10px] sm:text-xs block mt-0.5">{act.contactName} // {act.date}</span>
+                                <div className="flex items-center gap-1.5 mt-1 text-[8px] text-slate-600">
                                   <span className={`w-4 h-4 rounded-full border flex items-center justify-center text-[7px] font-black ${assignedRep?.colorClass}`}>
                                     {assignedRep?.initials}
                                   </span>
@@ -2302,14 +2303,14 @@ export default function CRMDemo() {
                             <div className="flex items-center gap-1.5 shrink-0">
                               <button
                                 onClick={() => toggleActivityStatus(act.id)}
-                                className="w-6 h-6 rounded-lg bg-white/2 border border-white/5 flex items-center justify-center text-slate-500 hover:text-white transition-all cursor-pointer"
+                                className="w-6 h-6 rounded-lg bg-black/[0.03] border border-black/5 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-all cursor-pointer"
                                 aria-label="Yenidən aktiv et"
                               >
                                 ↺
                               </button>
                               <button
                                 onClick={() => deleteActivity(act.id)}
-                                className="w-6 h-6 rounded-lg bg-white/2 border border-white/5 flex items-center justify-center text-slate-500 hover:text-red-400 transition-all cursor-pointer"
+                                className="w-6 h-6 rounded-lg bg-black/[0.03] border border-black/5 flex items-center justify-center text-slate-600 hover:text-red-600 transition-all cursor-pointer"
                                 aria-label="Sil"
                               >
                                 🗑
@@ -2331,29 +2332,29 @@ export default function CRMDemo() {
             <div className="space-y-8 animate-fade-in font-sans">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-heading">Fakturalar və Hesab-fakturalar</h2>
-                  <p className="text-[#9A9AA5] text-xs sm:text-sm font-light mt-1">Layihələrə bağlı ödəniş tələbləri, hesab-faktura siyahıları və status izləmə.</p>
+                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">Fakturalar və Hesab-fakturalar</h2>
+                  <p className="text-[#64646C] text-xs sm:text-sm font-light mt-1">Layihələrə bağlı ödəniş tələbləri, hesab-faktura siyahıları və status izləmə.</p>
                 </div>
               </div>
 
               {/* Filters bar */}
-              <div className="p-4 rounded-2xl bg-[#16161D] border border-[#25252E] flex flex-col md:flex-row justify-between items-stretch gap-4">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E4E4E0] flex flex-col md:flex-row justify-between items-stretch gap-4">
                 <div className="flex-grow relative">
-                  <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-slate-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input 
                     type="text" 
                     placeholder="Müştəri adı və ya Faktura ID ilə axtar..."
                     value={invoiceSearch}
                     onChange={(e) => setInvoiceSearch(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor pl-10 pr-4 py-3 rounded-xl text-white text-xs sm:text-sm font-semibold outline-none transition-all"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor pl-10 pr-4 py-3 rounded-xl text-slate-900 text-xs sm:text-sm font-semibold outline-none transition-all"
                   />
                 </div>
-                <div className="flex items-center gap-2 bg-[#0A0A0F] border border-[#25252E] px-3 py-2 rounded-xl text-xs">
-                  <Filter size={12} className="text-slate-500" />
+                <div className="flex items-center gap-2 bg-[#F4F1EA] border border-[#E4E4E0] px-3 py-2 rounded-xl text-xs">
+                  <Filter size={12} className="text-slate-600" />
                   <select 
                     value={invoiceStatusFilter}
                     onChange={(e) => setInvoiceStatusFilter(e.target.value as any)}
-                    className="bg-transparent text-slate-300 font-semibold outline-none cursor-pointer"
+                    className="bg-transparent text-slate-600 font-semibold outline-none cursor-pointer"
                   >
                     <option value="All">Bütün Statuslar</option>
                     <option value="Paid">Ödənilib (Paid)</option>
@@ -2364,11 +2365,11 @@ export default function CRMDemo() {
               </div>
 
               {/* Invoices list sheet */}
-              <div className="bg-[#16161D] border border-[#25252E] rounded-2xl overflow-hidden">
+              <div className="bg-[#FFFFFF] border border-[#E4E4E0] rounded-2xl overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[#25252E] text-[#9A9AA5] text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-[#0D0D12]">
+                      <tr className="border-b border-[#E4E4E0] text-[#64646C] text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-[#FAFAF8]">
                         <th className="p-4 pl-6">Faktura Nömrəsi</th>
                         <th className="p-4">Layihə / Şirkət</th>
                         <th className="p-4">Müştəri</th>
@@ -2391,29 +2392,29 @@ export default function CRMDemo() {
                         if (filteredInvoices.length === 0) {
                           return (
                             <tr>
-                              <td colSpan={7} className="p-10 text-center text-slate-500 text-sm font-medium">Faktura tapılmadı.</td>
+                              <td colSpan={7} className="p-10 text-center text-slate-600 text-sm font-medium">Faktura tapılmadı.</td>
                             </tr>
                           );
                         }
 
                         return filteredInvoices.map((inv) => {
-                          let statusBadge = 'bg-slate-500/10 text-slate-400 border border-slate-500/20';
-                          if (inv.status === 'Paid') statusBadge = 'bg-[#3DD9C4]/10 text-[#3DD9C4] border border-[#3DD9C4]/20';
+                          let statusBadge = 'bg-slate-400/10 text-slate-500 border border-slate-300/20';
+                          if (inv.status === 'Paid') statusBadge = 'bg-[#0E9384]/10 text-[#0E9384] border border-[#0E9384]/20';
                           if (inv.status === 'Pending') statusBadge = 'bg-amber-500/10 text-amber-500 border border-amber-500/20';
                           if (inv.status === 'Overdue') statusBadge = 'bg-red-500/10 text-red-500 border border-red-500/20';
 
                           return (
-                            <tr key={inv.id} className="border-b border-[#25252E] hover:bg-white/1 transition-all text-xs sm:text-sm">
-                              <td className="p-4 pl-6 font-extrabold text-white">{inv.id}</td>
+                            <tr key={inv.id} className="border-b border-[#E4E4E0] hover:bg-black/[0.03] transition-all text-xs sm:text-sm">
+                              <td className="p-4 pl-6 font-extrabold text-slate-900">{inv.id}</td>
                               <td className="p-4">
-                                <div className="font-bold text-slate-200">{inv.dealTitle}</div>
-                                <span className="text-[#9A9AA5] text-[10px] font-light mt-0.5 inline-block">{inv.company}</span>
+                                <div className="font-bold text-slate-700">{inv.dealTitle}</div>
+                                <span className="text-[#64646C] text-[10px] font-light mt-0.5 inline-block">{inv.company}</span>
                               </td>
-                              <td className="p-4 font-semibold text-slate-300">{inv.contactName}</td>
-                              <td className="p-4 font-black text-white">{inv.amount.toLocaleString()} AZN</td>
-                              <td className="p-4 text-slate-400 font-semibold">
+                              <td className="p-4 font-semibold text-slate-600">{inv.contactName}</td>
+                              <td className="p-4 font-black text-slate-900">{inv.amount.toLocaleString()} AZN</td>
+                              <td className="p-4 text-slate-500 font-semibold">
                                 <div>{inv.issueDate}</div>
-                                <div className="text-[10px] text-slate-500 font-medium">Son: {inv.dueDate}</div>
+                                <div className="text-[10px] text-slate-600 font-medium">Son: {inv.dueDate}</div>
                               </td>
                               <td className="p-4">
                                 <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider ${statusBadge}`}>
@@ -2424,7 +2425,7 @@ export default function CRMDemo() {
                                 <button
                                   type="button"
                                   onClick={() => setSelectedInvoice(inv)}
-                                  className="px-3 py-1 bg-white/5 border border-white/10 hover:bg-white/10 rounded-xl text-xs font-bold text-white transition-all cursor-pointer mr-2"
+                                  className="px-3 py-1 bg-black/[0.05] border border-black/10 hover:bg-black/[0.05] rounded-xl text-xs font-bold text-slate-900 transition-all cursor-pointer mr-2"
                                 >
                                   Faktura Sənədi
                                 </button>
@@ -2446,7 +2447,7 @@ export default function CRMDemo() {
                                       setDeals(prev => prev.map(d => d.id === inv.dealId ? { ...d, paymentReceived: true } : d));
                                       triggerToast('Faktura ödənilmiş kimi işarələndi.');
                                     }}
-                                    className="px-3 py-1 bg-[#3DD9C4]/15 hover:bg-[#3DD9C4]/25 text-[#3DD9C4] rounded-xl text-xs font-black uppercase transition-all cursor-pointer border border-[#3DD9C4]/10"
+                                    className="px-3 py-1 bg-[#0E9384]/15 hover:bg-[#0E9384]/25 text-[#0E9384] rounded-xl text-xs font-black uppercase transition-all cursor-pointer border border-[#0E9384]/10"
                                   >
                                     Ödə
                                   </button>
@@ -2468,13 +2469,13 @@ export default function CRMDemo() {
             <div id="crm-rules-content" className="space-y-8 animate-fade-in font-sans">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-heading">Biznes Qaydaları (Process Gates)</h2>
-                  <p className="text-[#9A9AA5] text-xs sm:text-sm font-light mt-1">Layihələrin satınalma/tamamlama mərhələləri üzrə keçid məhdudiyyətləri və keyfiyyət qapıları.</p>
+                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">Biznes Qaydaları (Process Gates)</h2>
+                  <p className="text-[#64646C] text-xs sm:text-sm font-light mt-1">Layihələrin satınalma/tamamlama mərhələləri üzrə keçid məhdudiyyətləri və keyfiyyət qapıları.</p>
                 </div>
               </div>
 
               {currentRole === 'manager' && (
-                <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-xl flex items-center gap-2.5 text-xs text-red-200">
+                <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-xl flex items-center gap-2.5 text-xs text-red-700">
                   <Lock size={16} className="text-red-500" />
                   <span><strong>Məhdudiyyətli Giriş:</strong> Satış Meneceri olaraq qaydaları yalnız oxuya bilərsiniz. Tənzimləmələrin dəyişdirilməsi üçün CEO rolu tələb olunur.</span>
                 </div>
@@ -2482,17 +2483,17 @@ export default function CRMDemo() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {businessRules.map((rule) => (
-                  <div key={rule.id} className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl flex flex-col justify-between gap-6 relative overflow-hidden group">
+                  <div key={rule.id} className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl flex flex-col justify-between gap-6 relative overflow-hidden group">
                     <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-white font-extrabold text-base">
+                      <div className="flex items-center gap-2 text-slate-900 font-extrabold text-base">
                         <span>{rule.title}</span>
-                        {currentRole === 'manager' && <Lock size={12} className="text-slate-500" />}
+                        {currentRole === 'manager' && <Lock size={12} className="text-slate-600" />}
                       </div>
-                      <p className="text-slate-400 font-light text-xs sm:text-sm leading-relaxed">{rule.desc}</p>
+                      <p className="text-slate-500 font-light text-xs sm:text-sm leading-relaxed">{rule.desc}</p>
                     </div>
 
                     <div className="flex items-center justify-between mt-4">
-                      <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">
+                      <span className="text-[10px] text-slate-600 font-bold uppercase tracking-wider">
                         Status: {rule.active ? 'Aktiv' : 'Qeyri-aktiv'}
                       </span>
 
@@ -2507,7 +2508,7 @@ export default function CRMDemo() {
                           triggerToast(`"${rule.title}" statusu dəyişdirildi.`);
                         }}
                         className={`w-12 h-6.5 rounded-full p-1 transition-all cursor-pointer flex items-center ${
-                          rule.active ? 'bg-mor justify-end' : 'bg-white/5 border border-white/10 justify-start'
+                          rule.active ? 'bg-mor justify-end' : 'bg-black/[0.05] border border-black/10 justify-start'
                         } ${currentRole === 'manager' ? 'opacity-50 cursor-not-allowed' : ''}`}
                       >
                         <span className="w-4.5 h-4.5 rounded-full bg-white shadow-sm block" />
@@ -2529,27 +2530,27 @@ export default function CRMDemo() {
             const quotaPct = Math.round((wonDealsValue / 150000) * 100);
 
             const forecastChartData = [
-              { name: 'Qazanılan (Won)', Məbləğ: wonDealsValue, fill: '#3DD9C4' },
-              { name: 'Çəkili Proqnoz', Məbləğ: weightedForecastValue, fill: '#6E56F8' },
-              { name: 'Ən Yaxşı Hal', Məbləğ: bestCaseValue, fill: '#a78bfa' }
+              { name: 'Qazanılan (Won)', Məbləğ: wonDealsValue, fill: '#0E9384' },
+              { name: 'Çəkili Proqnoz', Məbləğ: weightedForecastValue, fill: '#5B2EE5' },
+              { name: 'Ən Yaxşı Hal', Məbləğ: bestCaseValue, fill: '#5B2EE5' }
             ];
 
             return (
               <div id="crm-reports-content" className="space-y-8 animate-fade-in">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                   <div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-heading">Maliyyə & Performans Hesabatları</h2>
-                    <p className="text-[#9A9AA5] text-xs sm:text-sm font-light mt-1">Closed-won dövriyyəsi, lead yayılması mənbələri və satış reps liderlər sıralaması.</p>
+                    <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">Maliyyə & Performans Hesabatları</h2>
+                    <p className="text-[#64646C] text-xs sm:text-sm font-light mt-1">Closed-won dövriyyəsi, lead yayılması mənbələri və satış reps liderlər sıralaması.</p>
                   </div>
                   
                   {/* Tab Selector */}
-                  <div className="flex bg-[#16161D] border border-[#25252E] p-0.5 rounded-xl self-start sm:self-auto">
+                  <div className="flex bg-[#FFFFFF] border border-[#E4E4E0] p-0.5 rounded-xl self-start sm:self-auto">
                     <button
                       onClick={() => setActiveReportsTab('performance')}
                       className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         activeReportsTab === 'performance'
                           ? 'bg-mor text-white shadow-md shadow-mor/20'
-                          : 'text-[#9A9AA5] hover:text-white'
+                          : 'text-[#64646C] hover:text-white'
                       }`}
                     >
                       Performans Analizi
@@ -2559,7 +2560,7 @@ export default function CRMDemo() {
                       className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         activeReportsTab === 'forecast'
                           ? 'bg-mor text-white shadow-md shadow-mor/20'
-                          : 'text-[#9A9AA5] hover:text-white'
+                          : 'text-[#64646C] hover:text-white'
                       }`}
                     >
                       Satış Proqnozu (Forecast)
@@ -2572,17 +2573,17 @@ export default function CRMDemo() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     
                     {/* 1. Won vs Lost Opportunity bar chart */}
-                    <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl">
-                      <h3 className="text-white font-extrabold text-sm sm:text-base font-heading border-b border-[#25252E] pb-3 mb-6">Sövdələşmələr: Won vs Lost (AZN)</h3>
+                    <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl">
+                      <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading border-b border-[#E4E4E0] pb-3 mb-6">Sövdələşmələr: Won vs Lost (AZN)</h3>
                       <div className="w-full h-[280px]">
                         <ResponsiveContainer width="100%" height="100%">
                           <BarChart data={wonVsLostData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#25252E" />
-                            <XAxis dataKey="ay" stroke="#9A9AA5" fontSize={11} fontWeight="bold" />
-                            <YAxis stroke="#9A9AA5" fontSize={11} fontWeight="bold" />
-                            <Tooltip contentStyle={{ backgroundColor: '#16161D', borderColor: '#25252E', borderRadius: '12px', color: '#fff' }} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="#E4E4E0" />
+                            <XAxis dataKey="ay" stroke="#64646C" fontSize={11} fontWeight="bold" />
+                            <YAxis stroke="#64646C" fontSize={11} fontWeight="bold" />
+                            <Tooltip contentStyle={{ backgroundColor: '#FFFFFF', borderColor: '#E4E4E0', borderRadius: '12px', color: '#121214' }} />
                             <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }} />
-                            <Bar dataKey="Qazanılan" fill="#3DD9C4" radius={[4, 4, 0, 0]} name="Qazanılmış (AZN)" />
+                            <Bar dataKey="Qazanılan" fill="#0E9384" radius={[4, 4, 0, 0]} name="Qazanılmış (AZN)" />
                             <Bar dataKey="İtirilən" fill="#EF4444" radius={[4, 4, 0, 0]} name="İtirilmiş (AZN)" />
                           </BarChart>
                         </ResponsiveContainer>
@@ -2590,31 +2591,31 @@ export default function CRMDemo() {
                     </div>
 
                     {/* 2. Rep closed deals ranking leader list */}
-                    <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl flex flex-col justify-between min-h-[340px]">
+                    <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl flex flex-col justify-between min-h-[340px]">
                       <div>
-                        <h3 className="text-white font-extrabold text-sm sm:text-base font-heading border-b border-[#25252E] pb-3 mb-6">Məsul Satış Repslərinin Reytinqi</h3>
+                        <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading border-b border-[#E4E4E0] pb-3 mb-6">Məsul Satış Repslərinin Reytinqi</h3>
                         <div className="w-full h-[200px]">
                           <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={repLeaderboardData} layout="vertical" margin={{ top: 5, right: 5, left: -10, bottom: 5 }}>
-                              <CartesianGrid strokeDasharray="3 3" stroke="#25252E" />
-                              <XAxis type="number" stroke="#9A9AA5" fontSize={9} />
-                              <YAxis dataKey="rep" type="category" stroke="#9A9AA5" fontSize={11} fontWeight="bold" width={110} />
-                              <Tooltip formatter={(value) => value ? `${Number(value).toLocaleString()} AZN` : ''} contentStyle={{ backgroundColor: '#16161D', borderColor: '#25252E', borderRadius: '12px' }} />
-                              <Bar dataKey="Satış" fill="#6E56F8" radius={[0, 4, 4, 0]} name="Uğurlu Satış (AZN)" />
+                              <CartesianGrid strokeDasharray="3 3" stroke="#E4E4E0" />
+                              <XAxis type="number" stroke="#64646C" fontSize={9} />
+                              <YAxis dataKey="rep" type="category" stroke="#64646C" fontSize={11} fontWeight="bold" width={110} />
+                              <Tooltip formatter={(value) => value ? `${Number(value).toLocaleString()} AZN` : ''} contentStyle={{ backgroundColor: '#FFFFFF', borderColor: '#E4E4E0', borderRadius: '12px' }} />
+                              <Bar dataKey="Satış" fill="#5B2EE5" radius={[0, 4, 4, 0]} name="Uğurlu Satış (AZN)" />
                             </BarChart>
                           </ResponsiveContainer>
                         </div>
                       </div>
                       
-                      <div className="border-t border-[#25252E] pt-3 text-[10px] text-slate-500 font-bold text-center">
+                      <div className="border-t border-[#E4E4E0] pt-3 text-[10px] text-slate-600 font-bold text-center">
                         Göstəricilər closed-won statuslu müqavilə məbləğləri əsasında hesablanır.
                       </div>
                     </div>
 
                     {/* 3. Lead Source Doughnut Chart */}
-                    <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl flex flex-col justify-between min-h-[380px]">
+                    <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl flex flex-col justify-between min-h-[380px]">
                       <div>
-                        <h3 className="text-white font-extrabold text-sm sm:text-base font-heading border-b border-[#25252E] pb-3 mb-6">Müraciət Mənbələrinin Bölgüsü</h3>
+                        <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading border-b border-[#E4E4E0] pb-3 mb-6">Müraciət Mənbələrinin Bölgüsü</h3>
                         <div className="w-full h-[220px] flex items-center justify-center relative">
                           <ResponsiveContainer width="100%" height="100%">
                             <RechartsPieChart>
@@ -2631,21 +2632,21 @@ export default function CRMDemo() {
                                   <Cell key={`cell-${index}`} fill={entry.color} />
                                 ))}
                               </Pie>
-                              <Tooltip contentStyle={{ backgroundColor: '#16161D', borderColor: '#25252E', borderRadius: '12px' }} />
+                              <Tooltip contentStyle={{ backgroundColor: '#FFFFFF', borderColor: '#E4E4E0', borderRadius: '12px' }} />
                             </RechartsPieChart>
                           </ResponsiveContainer>
                           {/* Doughnut center label */}
                           <div className="absolute inset-0 m-auto flex flex-col items-center justify-center h-16 w-16 text-center select-none pointer-events-none">
-                            <span className="text-slate-500 text-[10px] font-bold uppercase tracking-wider block">Cəmi</span>
-                            <span className="text-white text-xl font-black font-heading block">{contacts.length}</span>
+                            <span className="text-slate-600 text-[10px] font-bold uppercase tracking-wider block">Cəmi</span>
+                            <span className="text-slate-900 text-xl font-black font-heading block">{contacts.length}</span>
                           </div>
                         </div>
                       </div>
 
                       {/* Legend list indicators */}
-                      <div className="grid grid-cols-3 gap-2 border-t border-[#25252E] pt-4">
+                      <div className="grid grid-cols-3 gap-2 border-t border-[#E4E4E0] pt-4">
                         {leadSourceData.map((d, i) => (
-                          <div key={i} className="flex items-center gap-1.5 text-[10px] sm:text-xs text-slate-400">
+                          <div key={i} className="flex items-center gap-1.5 text-[10px] sm:text-xs text-slate-500">
                             <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: d.color }} />
                             <span className="truncate">{d.name} ({d.value})</span>
                           </div>
@@ -2654,23 +2655,23 @@ export default function CRMDemo() {
                     </div>
 
                     {/* 4. Client Funnel Summary Panel */}
-                    <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl flex flex-col justify-between min-h-[380px]">
+                    <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl flex flex-col justify-between min-h-[380px]">
                       <div>
-                        <h3 className="text-white font-extrabold text-sm sm:text-base font-heading border-b border-[#25252E] pb-3 mb-6">Müraciət Statusunun Analizi</h3>
+                        <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading border-b border-[#E4E4E0] pb-3 mb-6">Müraciət Statusunun Analizi</h3>
                         
                         <div className="space-y-4">
                           {[
                             { label: 'Yeni Lead müraciətləri', count: contacts.filter(c => c.status === 'Yeni').length, color: 'bg-blue-500', pct: 25 },
                             { label: 'Əlaqə saxlanılan potensial', count: contacts.filter(c => c.status === 'Əlaqə Saxlanıldı').length, color: 'bg-amber-500', pct: 40 },
                             { label: 'Kvalifikasiyalı fürsətlər', count: contacts.filter(c => c.status === 'Kvalifikasiya').length, color: 'bg-purple-500', pct: 60 },
-                            { label: 'Tamamlanmış real müştərilər', count: contacts.filter(c => c.status === 'Müştəri').length, color: 'bg-[#3DD9C4]', pct: 85 }
+                            { label: 'Tamamlanmış real müştərilər', count: contacts.filter(c => c.status === 'Müştəri').length, color: 'bg-[#0E9384]', pct: 85 }
                           ].map((item, idx) => (
                             <div key={idx} className="space-y-1.5">
                               <div className="flex justify-between text-xs font-bold">
-                                <span className="text-slate-400">{item.label}</span>
-                                <span className="text-white">{item.count} kontakt</span>
+                                <span className="text-slate-500">{item.label}</span>
+                                <span className="text-slate-900">{item.count} kontakt</span>
                               </div>
-                              <div className="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
+                              <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
                                 <div className={`h-full ${item.color} rounded-full`} style={{ width: `${item.pct}%` }} />
                               </div>
                             </div>
@@ -2678,7 +2679,7 @@ export default function CRMDemo() {
                         </div>
                       </div>
 
-                      <div className="text-[10px] text-slate-500 font-bold text-center border-t border-[#25252E] pt-4 mt-6">
+                      <div className="text-[10px] text-slate-600 font-bold text-center border-t border-[#E4E4E0] pt-4 mt-6">
                         Aktiv Müştəri statusu qazanılmış müqavilələrin gedişatına birbaşa inteqrasiya edir.
                       </div>
                     </div>
@@ -2691,58 +2692,58 @@ export default function CRMDemo() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       
                       {/* Weighted Pipeline Forecast Card */}
-                      <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[140px] shadow-sm">
+                      <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[140px] shadow-sm">
                         <div className="flex justify-between items-start">
-                          <span className="text-[#9A9AA5] text-xs font-bold uppercase tracking-wider">Çəkili Satış Proqnozu</span>
+                          <span className="text-[#64646C] text-xs font-bold uppercase tracking-wider">Çəkili Satış Proqnozu</span>
                           <span className="text-mor text-base p-1.5 rounded-lg bg-mor/5 border border-mor/10"><TrendingUp size={16} /></span>
                         </div>
-                        <span className="text-white text-2xl sm:text-3xl font-black font-heading mt-3">
+                        <span className="text-slate-900 text-2xl sm:text-3xl font-black font-heading mt-3">
                           {weightedForecastValue.toLocaleString()} AZN
                         </span>
-                        <p className="text-[10px] text-slate-400 mt-2">
+                        <p className="text-[10px] text-slate-500 mt-2">
                           Won + (Açıq Sövdələr × Ehtimal %)
                         </p>
                         <div className="w-1.5 h-full bg-mor absolute left-0 top-0" />
                       </div>
 
                       {/* Quota Progress widget */}
-                      <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[140px] shadow-sm">
+                      <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[140px] shadow-sm">
                         <div className="flex justify-between items-start">
-                          <span className="text-[#9A9AA5] text-xs font-bold uppercase tracking-wider">Aylıq Satış Kvotası</span>
-                          <span className="text-[#3DD9C4] text-base p-1.5 rounded-lg bg-[#3DD9C4]/5 border border-[#3DD9C4]/10"><Award size={16} /></span>
+                          <span className="text-[#64646C] text-xs font-bold uppercase tracking-wider">Aylıq Satış Kvotası</span>
+                          <span className="text-[#0E9384] text-base p-1.5 rounded-lg bg-[#0E9384]/5 border border-[#0E9384]/10"><Award size={16} /></span>
                         </div>
                         <div>
                           <div className="flex justify-between items-baseline mt-3">
-                            <span className="text-white text-2xl font-black font-heading">
+                            <span className="text-slate-900 text-2xl font-black font-heading">
                               {wonDealsValue.toLocaleString()} AZN
                             </span>
-                            <span className="text-slate-400 text-xs font-bold">
+                            <span className="text-slate-500 text-xs font-bold">
                               Hədəf: 150,000 AZN
                             </span>
                           </div>
                           
                           {/* Progress bar */}
-                          <div className="w-full h-2 rounded-full bg-slate-900 overflow-hidden mt-3 relative">
-                            <div className="h-full bg-[#3DD9C4] rounded-full transition-all duration-500" style={{ width: `${Math.min(quotaPct, 100)}%` }} />
+                          <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden mt-3 relative">
+                            <div className="h-full bg-[#0E9384] rounded-full transition-all duration-500" style={{ width: `${Math.min(quotaPct, 100)}%` }} />
                           </div>
-                          <div className="flex justify-between text-[10px] text-[#3DD9C4] font-bold mt-1.5">
+                          <div className="flex justify-between text-[10px] text-[#0E9384] font-bold mt-1.5">
                             <span>Kvota tamamlama faizi</span>
                             <span>{quotaPct}%</span>
                           </div>
                         </div>
-                        <div className="w-1.5 h-full bg-[#3DD9C4] absolute left-0 top-0" />
+                        <div className="w-1.5 h-full bg-[#0E9384] absolute left-0 top-0" />
                       </div>
 
                       {/* Open Deal pipeline total */}
-                      <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[140px] shadow-sm">
+                      <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between min-h-[140px] shadow-sm">
                         <div className="flex justify-between items-start">
-                          <span className="text-[#9A9AA5] text-xs font-bold uppercase tracking-wider">Cəmi Sövdələr Həcmi</span>
-                          <span className="text-purple-400 text-base p-1.5 rounded-lg bg-purple-500/5 border border-purple-500/10"><Briefcase size={16} /></span>
+                          <span className="text-[#64646C] text-xs font-bold uppercase tracking-wider">Cəmi Sövdələr Həcmi</span>
+                          <span className="text-purple-600 text-base p-1.5 rounded-lg bg-purple-500/5 border border-purple-500/10"><Briefcase size={16} /></span>
                         </div>
-                        <span className="text-white text-2xl sm:text-3xl font-black font-heading mt-3">
+                        <span className="text-slate-900 text-2xl sm:text-3xl font-black font-heading mt-3">
                           {bestCaseValue.toLocaleString()} AZN
                         </span>
-                        <p className="text-[10px] text-slate-400 mt-2">
+                        <p className="text-[10px] text-slate-500 mt-2">
                           Bütün Won + Açıq fürsətlər
                         </p>
                         <div className="w-1.5 h-full bg-purple-500 absolute left-0 top-0" />
@@ -2752,15 +2753,15 @@ export default function CRMDemo() {
 
                     {/* Forecast Chart */}
                     <div className="grid grid-cols-1 gap-8">
-                      <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl">
-                        <h3 className="text-white font-extrabold text-sm sm:text-base font-heading border-b border-[#25252E] pb-3 mb-6">Satış Ssenariləri və Proqnoz Müqayisəsi (AZN)</h3>
+                      <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl">
+                        <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading border-b border-[#E4E4E0] pb-3 mb-6">Satış Ssenariləri və Proqnoz Müqayisəsi (AZN)</h3>
                         <div className="w-full h-[320px]">
                           <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={forecastChartData} margin={{ top: 20, right: 20, left: 0, bottom: 5 }}>
-                              <CartesianGrid strokeDasharray="3 3" stroke="#25252E" />
-                              <XAxis dataKey="name" stroke="#9A9AA5" fontSize={11} fontWeight="bold" />
-                              <YAxis stroke="#9A9AA5" fontSize={11} fontWeight="bold" />
-                              <Tooltip formatter={(value) => `${Number(value).toLocaleString()} AZN`} contentStyle={{ backgroundColor: '#16161D', borderColor: '#25252E', borderRadius: '12px', color: '#fff' }} />
+                              <CartesianGrid strokeDasharray="3 3" stroke="#E4E4E0" />
+                              <XAxis dataKey="name" stroke="#64646C" fontSize={11} fontWeight="bold" />
+                              <YAxis stroke="#64646C" fontSize={11} fontWeight="bold" />
+                              <Tooltip formatter={(value) => `${Number(value).toLocaleString()} AZN`} contentStyle={{ backgroundColor: '#FFFFFF', borderColor: '#E4E4E0', borderRadius: '12px', color: '#121214' }} />
                               <Bar dataKey="Məbləğ" radius={[8, 8, 0, 0]} maxBarSize={60}>
                                 {forecastChartData.map((entry, index) => (
                                   <Cell key={`cell-${index}`} fill={entry.fill} />
@@ -2769,7 +2770,7 @@ export default function CRMDemo() {
                             </BarChart>
                           </ResponsiveContainer>
                         </div>
-                        <div className="text-[10px] text-slate-500 font-bold text-center border-t border-[#25252E] pt-4 mt-6">
+                        <div className="text-[10px] text-slate-600 font-bold text-center border-t border-[#E4E4E0] pt-4 mt-6">
                           * <b>Real (Won)</b>: Tam Qazanılmış məbləğ // <b>Çəkili Proqnoz</b>: Mərhələ ehtimalına vurulmuş çəkili pipeline // <b>Ən Yaxşı Hal</b>: Bütün sövdələrin uğurla bağlanacağı halda cəmi məbləğ.
                         </div>
                       </div>
@@ -2785,20 +2786,20 @@ export default function CRMDemo() {
           {currentView === 'automations' && (
             <div id="crm-automations-content" className="space-y-8 animate-fade-in">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-heading">Sistem Avtomatlaşdırması</h2>
-                <p className="text-[#9A9AA5] text-xs sm:text-sm font-light mt-1">Gündəlik təkrarlanan əməliyyatların və robot-təyinat qaydalarının idarə edilməsi.</p>
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">Sistem Avtomatlaşdırması</h2>
+                <p className="text-[#64646C] text-xs sm:text-sm font-light mt-1">Gündəlik təkrarlanan əməliyyatların və robot-təyinat qaydalarının idarə edilməsi.</p>
               </div>
 
               {/* Automation rules switches */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {automationRules.map((rule) => (
-                  <div key={rule.id} className="p-6 rounded-2xl bg-[#16161D] border border-[#25252E] flex justify-between items-start gap-4">
+                  <div key={rule.id} className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E4E4E0] flex justify-between items-start gap-4">
                     <div className="space-y-2">
                       <div className="flex items-center gap-2">
-                        <Zap size={16} className={rule.active ? "text-mor animate-pulse" : "text-slate-500"} />
-                        <h4 className="text-white font-extrabold text-sm sm:text-base">{rule.title}</h4>
+                        <Zap size={16} className={rule.active ? "text-mor animate-pulse" : "text-slate-600"} />
+                        <h4 className="text-slate-900 font-extrabold text-sm sm:text-base">{rule.title}</h4>
                       </div>
-                      <p className="text-slate-400 text-xs font-light leading-relaxed">{rule.description}</p>
+                      <p className="text-slate-500 text-xs font-light leading-relaxed">{rule.description}</p>
                     </div>
 
                     {/* Custom Toggle Switch */}
@@ -2812,20 +2813,20 @@ export default function CRMDemo() {
                         }}
                         className="sr-only peer" 
                       />
-                      <div className="w-11 h-6 bg-slate-900 rounded-full peer peer-focus:ring-2 peer-focus:ring-mor/20 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-slate-400 peer-checked:after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-mor"></div>
+                      <div className="w-11 h-6 bg-slate-100 rounded-full peer peer-focus:ring-2 peer-focus:ring-mor/20 peer-checked:after:translate-x-full peer-checked:after:border-black/10 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-slate-400 peer-checked:after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-mor"></div>
                     </label>
                   </div>
                 ))}
               </div>
 
               {/* Logs section */}
-              <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl space-y-4">
-                <h3 className="text-white font-extrabold text-sm sm:text-base font-heading border-b border-[#25252E] pb-3 mb-4">Robot Əməliyyat Jurnalı (Simulyasiya)</h3>
-                <div className="bg-[#0A0A0F] border border-[#25252E] p-4 rounded-xl font-mono text-[11px] text-slate-400 space-y-2.5 max-h-60 overflow-y-auto custom-scrollbar">
+              <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl space-y-4">
+                <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading border-b border-[#E4E4E0] pb-3 mb-4">Robot Əməliyyat Jurnalı (Simulyasiya)</h3>
+                <div className="bg-[#F4F1EA] border border-[#E4E4E0] p-4 rounded-xl font-mono text-[11px] text-slate-500 space-y-2.5 max-h-60 overflow-y-auto custom-scrollbar">
                   {automationLogs.map((log, idx) => (
-                    <div key={idx} className="flex gap-4 items-start py-1 border-b border-white/5 last:border-0">
-                      <span className="text-slate-600 font-bold shrink-0">{log.time}</span>
-                      <span className="text-slate-300">{log.text}</span>
+                    <div key={idx} className="flex gap-4 items-start py-1 border-b border-black/5 last:border-0">
+                      <span className="text-slate-500 font-bold shrink-0">{log.time}</span>
+                      <span className="text-slate-600">{log.text}</span>
                     </div>
                   ))}
                 </div>
@@ -2837,21 +2838,21 @@ export default function CRMDemo() {
           {currentView === 'settings' && (
             <div className="space-y-8 animate-fade-in">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-heading">CRM Tənzimləmələri</h2>
-                <p className="text-[#9A9AA5] text-xs sm:text-sm font-light mt-1">Pipeline mərhələlərinin strukturu, istifadəçi rolları və bildiriş üstünlükləri.</p>
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">CRM Tənzimləmələri</h2>
+                <p className="text-[#64646C] text-xs sm:text-sm font-light mt-1">Pipeline mərhələlərinin strukturu, istifadəçi rolları və bildiriş üstünlükləri.</p>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* 1. Pipeline Stages Configuration */}
-                <div className="lg:col-span-6 bg-[#16161D] border border-[#25252E] p-6 rounded-2xl space-y-6">
+                <div className="lg:col-span-6 bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl space-y-6">
                   <div>
-                    <h3 className="text-white font-extrabold text-sm sm:text-base font-heading">Pipeline Mərhələ Redaktoru</h3>
-                    <p className="text-[#9A9AA5] text-[10px] sm:text-xs font-light mt-0.5">Kanban lövhəsindəki sütunların adlandırılmasını və ardıcıllığını dəyişin.</p>
+                    <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading">Pipeline Mərhələ Redaktoru</h3>
+                    <p className="text-[#64646C] text-[10px] sm:text-xs font-light mt-0.5">Kanban lövhəsindəki sütunların adlandırılmasını və ardıcıllığını dəyişin.</p>
                   </div>
 
                   <div className="space-y-3">
                     {pipelineStages.map((stage, index) => (
-                      <div key={stage.key} className="flex items-center gap-3 p-3.5 bg-qara/20 border border-white/5 rounded-xl">
+                      <div key={stage.key} className="flex items-center gap-3 p-3.5 bg-white/20 border border-black/5 rounded-xl">
                         {/* Drag / Reorder Buttons */}
                         <div className="flex flex-col gap-1 shrink-0">
                           <button
@@ -2865,7 +2866,7 @@ export default function CRMDemo() {
                               setPipelineStages(updated);
                               triggerToast('Mərhələ ardıcıllığı yeniləndi.');
                             }}
-                            className="p-1 rounded bg-white/2 hover:bg-white/5 text-slate-500 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                            className="p-1 rounded bg-black/[0.03] hover:bg-black/[0.05] text-slate-600 hover:text-slate-900 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                           >
                             <ArrowUp size={10} />
                           </button>
@@ -2880,7 +2881,7 @@ export default function CRMDemo() {
                               setPipelineStages(updated);
                               triggerToast('Mərhələ ardıcıllığı yeniləndi.');
                             }}
-                            className="p-1 rounded bg-white/2 hover:bg-white/5 text-slate-500 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                            className="p-1 rounded bg-black/[0.03] hover:bg-black/[0.05] text-slate-600 hover:text-slate-900 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                           >
                             <ArrowDown size={10} />
                           </button>
@@ -2893,7 +2894,7 @@ export default function CRMDemo() {
                           onChange={(e) => {
                             setPipelineStages(pipelineStages.map(s => s.key === stage.key ? { ...s, label: e.target.value } : s));
                           }}
-                          className="flex-grow bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor px-3 py-2 rounded-lg text-white text-xs font-semibold outline-none transition-all font-sans"
+                          className="flex-grow bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor px-3 py-2 rounded-lg text-slate-900 text-xs font-semibold outline-none transition-all font-sans"
                         />
                       </div>
                     ))}
@@ -2903,11 +2904,11 @@ export default function CRMDemo() {
                 {/* 2. Team management & Notification Settings */}
                 <div className="lg:col-span-6 space-y-8">
                   {/* Sales Reps list & Form */}
-                  <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl space-y-6">
+                  <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl space-y-6">
                     <div className="flex justify-between items-center">
                       <div>
-                        <h3 className="text-white font-extrabold text-sm sm:text-base font-heading">Satış Komandası</h3>
-                        <p className="text-[#9A9AA5] text-[10px] sm:text-xs font-light mt-0.5">Sistemə daxil olan satış menecerlərinin siyahısı.</p>
+                        <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading">Satış Komandası</h3>
+                        <p className="text-[#64646C] text-[10px] sm:text-xs font-light mt-0.5">Sistemə daxil olan satış menecerlərinin siyahısı.</p>
                       </div>
                       <button
                         type="button"
@@ -2920,14 +2921,14 @@ export default function CRMDemo() {
 
                     <div className="space-y-3 max-h-60 overflow-y-auto pr-1">
                       {repsList.map(r => (
-                        <div key={r.id} className="p-3 bg-qara/25 border border-white/5 rounded-xl flex items-center justify-between gap-3">
+                        <div key={r.id} className="p-3 bg-white/25 border border-black/5 rounded-xl flex items-center justify-between gap-3">
                           <div className="flex items-center gap-3">
                             <span className={`w-8 h-8 rounded-full border flex items-center justify-center text-[10px] font-black shrink-0 ${r.colorClass}`}>
                               {r.initials}
                             </span>
                             <div>
-                              <h5 className="text-white text-xs font-bold">{r.name}</h5>
-                              <span className="text-[10px] text-slate-500 font-medium">{r.role} // {r.email}</span>
+                              <h5 className="text-slate-900 text-xs font-bold">{r.name}</h5>
+                              <span className="text-[10px] text-slate-600 font-medium">{r.role} // {r.email}</span>
                             </div>
                           </div>
                           {r.id !== 'rep1' && (
@@ -2937,7 +2938,7 @@ export default function CRMDemo() {
                                 setRepsList(repsList.filter(rep => rep.id !== r.id));
                                 triggerToast(`"${r.name}" meneceri komandadan silindi.`);
                               }}
-                              className="text-slate-500 hover:text-red-400 transition-colors"
+                              className="text-slate-600 hover:text-red-600 transition-colors"
                               title="Sil"
                             >
                               <Trash2 size={13} />
@@ -2949,10 +2950,10 @@ export default function CRMDemo() {
                   </div>
 
                   {/* Notification preferences */}
-                  <div className="bg-[#16161D] border border-[#25252E] p-6 rounded-2xl space-y-6">
+                  <div className="bg-[#FFFFFF] border border-[#E4E4E0] p-6 rounded-2xl space-y-6">
                     <div>
-                      <h3 className="text-white font-extrabold text-sm sm:text-base font-heading">Xəbərdarlıq & Bildirişlər</h3>
-                      <p className="text-[#9A9AA5] text-[10px] sm:text-xs font-light mt-0.5">Sistem bildirişlərinin göndərilmə qaydaları.</p>
+                      <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading">Xəbərdarlıq & Bildirişlər</h3>
+                      <p className="text-[#64646C] text-[10px] sm:text-xs font-light mt-0.5">Sistem bildirişlərinin göndərilmə qaydaları.</p>
                     </div>
 
                     <div className="space-y-4">
@@ -2973,9 +2974,9 @@ export default function CRMDemo() {
                               });
                               triggerToast('Bildiriş parametrləri yeniləndi.');
                             }}
-                            className="w-4 h-4 bg-slate-900 border-[#25252E] rounded focus:ring-mor text-mor focus:ring-offset-slate-900"
+                            className="w-4 h-4 bg-slate-100 border-[#E4E4E0] rounded focus:ring-mor text-mor focus:ring-offset-slate-900"
                           />
-                          <span className="text-slate-300 text-xs font-semibold">{item.label}</span>
+                          <span className="text-slate-600 text-xs font-semibold">{item.label}</span>
                         </label>
                       ))}
                     </div>
@@ -2988,15 +2989,15 @@ export default function CRMDemo() {
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
                   <form
                     onSubmit={handleInviteRep}
-                    className="w-full max-w-sm bg-[#16161D] border border-[#25252E] rounded-3xl p-6 flex flex-col justify-between shadow-2xl relative animate-scale-up"
+                    className="w-full max-w-sm bg-[#FFFFFF] border border-[#E4E4E0] rounded-3xl p-6 flex flex-col justify-between shadow-2xl relative animate-scale-up"
                   >
                     <div>
-                      <div className="flex items-center justify-between border-b border-[#25252E] pb-4 mb-4">
-                        <h3 className="text-white font-extrabold text-base sm:text-lg font-heading">Yeni Menecer Dəvət Et</h3>
+                      <div className="flex items-center justify-between border-b border-[#E4E4E0] pb-4 mb-4">
+                        <h3 className="text-slate-900 font-extrabold text-base sm:text-lg font-heading">Yeni Menecer Dəvət Et</h3>
                         <button
                           type="button"
                           onClick={() => setIsInviteRepOpen(false)}
-                          className="w-7 h-7 rounded-lg bg-white/2 border border-white/5 flex items-center justify-center text-slate-500 hover:text-white cursor-pointer"
+                          className="w-7 h-7 rounded-lg bg-black/[0.03] border border-black/5 flex items-center justify-center text-slate-600 hover:text-slate-900 cursor-pointer"
                           aria-label="Bağla"
                         >
                           <X size={16} />
@@ -3005,35 +3006,35 @@ export default function CRMDemo() {
 
                       <div className="space-y-4">
                         <div>
-                          <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Adı Soyadı</label>
+                          <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Adı Soyadı</label>
                           <input
                             type="text"
                             required
                             placeholder="Məs. Nərmin Əliyeva"
                             value={inviteName}
                             onChange={(e) => setInviteName(e.target.value)}
-                            className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all font-sans"
+                            className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all font-sans"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">E-poçt Ünvanı</label>
+                          <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">E-poçt Ünvanı</label>
                           <input
                             type="email"
                             required
                             placeholder="Məs. narmin@vot.az"
                             value={inviteEmail}
                             onChange={(e) => setInviteEmail(e.target.value)}
-                            className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all font-sans"
+                            className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all font-sans"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Rol / Vəzifə</label>
+                          <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Rol / Vəzifə</label>
                           <select
                             value={inviteRole}
                             onChange={(e) => setInviteRole(e.target.value)}
-                            className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
+                            className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
                           >
                             <option value="Satış Meneceri">Satış Meneceri</option>
                             <option value="Böyük Satış Meneceri">Böyük Satış Meneceri</option>
@@ -3043,7 +3044,7 @@ export default function CRMDemo() {
                       </div>
                     </div>
 
-                    <div className="border-t border-[#25252E] pt-4 mt-6 flex justify-end gap-3 shrink-0">
+                    <div className="border-t border-[#E4E4E0] pt-4 mt-6 flex justify-end gap-3 shrink-0">
                       <Button type="button" onClick={() => setIsInviteRepOpen(false)} variant="glass" size="sm">Ləğv Et</Button>
                       <Button type="submit" variant="primary" size="sm">Dəvət Məktubu Göndər</Button>
                     </div>
@@ -3061,14 +3062,14 @@ export default function CRMDemo() {
       {/* 1. CONTACT DETAIL DRAWER/MODAL */}
       {selectedContact && (
         <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-md h-full bg-[#16161D] border-l border-[#25252E] p-6 flex flex-col justify-between shadow-2xl relative overflow-y-auto animate-slide-in">
+          <div className="w-full max-w-md h-full bg-[#FFFFFF] border-l border-[#E4E4E0] p-6 flex flex-col justify-between shadow-2xl relative overflow-y-auto animate-slide-in">
             <div>
               {/* Drawer Header */}
-              <div className="flex items-center justify-between border-b border-[#25252E] pb-4 mb-6">
-                <h3 className="text-white font-extrabold text-lg sm:text-xl font-heading">Kontakt Kartı</h3>
+              <div className="flex items-center justify-between border-b border-[#E4E4E0] pb-4 mb-6">
+                <h3 className="text-slate-900 font-extrabold text-lg sm:text-xl font-heading">Kontakt Kartı</h3>
                 <button 
                   onClick={() => setSelectedContact(null)} 
-                  className="w-7 h-7 rounded-lg bg-white/2 border border-white/5 flex items-center justify-center text-slate-500 hover:text-white cursor-pointer"
+                  className="w-7 h-7 rounded-lg bg-black/[0.03] border border-black/5 flex items-center justify-center text-slate-600 hover:text-slate-900 cursor-pointer"
                   aria-label="Bağla"
                 >
                   <X size={16} />
@@ -3077,18 +3078,18 @@ export default function CRMDemo() {
 
               {/* Contact Main Profile Info */}
               <div className="space-y-6">
-                <div className="flex items-center gap-4 bg-qara/20 p-4 rounded-2xl border border-white/5">
-                  <div className="w-14 h-14 rounded-full border-2 border-mor bg-mor/5 flex items-center justify-center text-white text-xl font-black font-heading shadow-md shadow-mor/5 animate-pulse">
+                <div className="flex items-center gap-4 bg-white/20 p-4 rounded-2xl border border-black/5">
+                  <div className="w-14 h-14 rounded-full border-2 border-mor bg-mor/5 flex items-center justify-center text-slate-900 text-xl font-black font-heading shadow-md shadow-mor/5 animate-pulse">
                     {selectedContact.name.split(' ').map(n => n[0]).join('')}
                   </div>
                   <div>
-                    <h4 className="text-white font-extrabold text-lg leading-snug">{selectedContact.name}</h4>
-                    <span className="text-[#9A9AA5] text-xs font-light block mt-0.5">{selectedContact.company}</span>
+                    <h4 className="text-slate-900 font-extrabold text-lg leading-snug">{selectedContact.name}</h4>
+                    <span className="text-[#64646C] text-xs font-light block mt-0.5">{selectedContact.company}</span>
                   </div>
                 </div>
 
                 {/* Tab Selector */}
-                <div className="flex border-b border-[#25252E] mb-6">
+                <div className="flex border-b border-[#E4E4E0] mb-6">
                   {[
                     { key: 'overview', label: 'Məlumat' },
                     { key: 'timeline', label: 'Tarixçə' },
@@ -3103,8 +3104,8 @@ export default function CRMDemo() {
                       onClick={() => setActiveContactTab(t.key as any)}
                       className={`flex-1 pb-3 text-xs font-bold text-center border-b-2 transition-all cursor-pointer ${
                         activeContactTab === t.key
-                          ? 'border-mor text-white'
-                          : 'border-transparent text-slate-500 hover:text-slate-300'
+                          ? 'border-mor text-slate-900'
+                          : 'border-transparent text-slate-600 hover:text-slate-600'
                       }`}
                     >
                       {t.label}
@@ -3116,29 +3117,29 @@ export default function CRMDemo() {
                 {activeContactTab === 'overview' && (
                   <div className="space-y-4">
                     {/* Lead Score card */}
-                    <div className="p-4 rounded-xl bg-[#0D0D12] border border-white/5 space-y-3">
+                    <div className="p-4 rounded-xl bg-[#FAFAF8] border border-black/5 space-y-3">
                       <div className="flex justify-between items-center">
-                        <span className="text-slate-400 text-xs font-bold uppercase">Lead Skoru</span>
+                        <span className="text-slate-500 text-xs font-bold uppercase">Lead Skoru</span>
                         <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${
-                          selectedContact.leadScore >= 70 ? 'bg-[#3DD9C4]/15 text-[#3DD9C4]' :
-                          selectedContact.leadScore >= 40 ? 'bg-[#F5A623]/15 text-[#F5A623]' : 'bg-red-500/15 text-red-400'
+                          selectedContact.leadScore >= 70 ? 'bg-[#0E9384]/15 text-[#0E9384]' :
+                          selectedContact.leadScore >= 40 ? 'bg-[#D97706]/15 text-[#D97706]' : 'bg-red-500/15 text-red-600'
                         }`}>{selectedContact.leadScore} / 100</span>
                       </div>
                       
                       {/* Progress bar */}
-                      <div className="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden">
+                      <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
                         <div className={`h-full rounded-full ${
-                          selectedContact.leadScore >= 70 ? 'bg-[#3DD9C4]' :
-                          selectedContact.leadScore >= 40 ? 'bg-[#F5A623]' : 'bg-red-500'
+                          selectedContact.leadScore >= 70 ? 'bg-[#0E9384]' :
+                          selectedContact.leadScore >= 40 ? 'bg-[#D97706]' : 'bg-red-500'
                         }`} style={{ width: `${selectedContact.leadScore}%` }} />
                       </div>
 
                       {/* Factors breakdown */}
-                      <div className="space-y-1.5 pt-2 border-t border-white/5">
-                        <span className="text-[10px] text-slate-500 font-extrabold uppercase block">Skor Səbəbləri:</span>
+                      <div className="space-y-1.5 pt-2 border-t border-black/5">
+                        <span className="text-[10px] text-slate-600 font-extrabold uppercase block">Skor Səbəbləri:</span>
                         {getScoreBreakdown(selectedContact).map((factor, fIdx) => (
                           <div key={fIdx} className={`text-[10px] font-semibold ${
-                            factor.startsWith('+') ? 'text-[#3DD9C4]' : 'text-red-400'
+                            factor.startsWith('+') ? 'text-[#0E9384]' : 'text-red-600'
                           }`}>
                             {factor}
                           </div>
@@ -3149,11 +3150,11 @@ export default function CRMDemo() {
                     {/* Editable Fields: Industry, Company Size, Budget Range */}
                     <div className="space-y-4">
                       <div>
-                        <label className="block text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider mb-2">Sektor (Sənaye)</label>
+                        <label className="block text-[#64646C] text-[10px] font-bold uppercase tracking-wider mb-2">Sektor (Sənaye)</label>
                         <select
                           value={editIndustry}
                           onChange={(e) => setEditIndustry(e.target.value)}
-                          className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
+                          className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
                         >
                           <option value="Texnologiya">Texnologiya</option>
                           <option value="Pərakəndə">Pərakəndə</option>
@@ -3166,11 +3167,11 @@ export default function CRMDemo() {
                       </div>
 
                       <div>
-                        <label className="block text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider mb-2">Şirkət Ölçüsü (Komanda)</label>
+                        <label className="block text-[#64646C] text-[10px] font-bold uppercase tracking-wider mb-2">Şirkət Ölçüsü (Komanda)</label>
                         <select
                           value={editCompanySize}
                           onChange={(e) => setEditCompanySize(e.target.value)}
-                          className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
+                          className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
                         >
                           <option value="1-10">1-10 əməkdaş</option>
                           <option value="11-50">11-50 əməkdaş</option>
@@ -3180,11 +3181,11 @@ export default function CRMDemo() {
                       </div>
 
                       <div>
-                        <label className="block text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider mb-2">Büdcə Aralığı (Təxmini)</label>
+                        <label className="block text-[#64646C] text-[10px] font-bold uppercase tracking-wider mb-2">Büdcə Aralığı (Təxmini)</label>
                         <select
                           value={editBudgetRange}
                           onChange={(e) => setEditBudgetRange(e.target.value)}
-                          className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
+                          className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
                         >
                           <option value="1k-5k AZN">1k-5k AZN</option>
                           <option value="5k-15k AZN">5k-15k AZN</option>
@@ -3195,21 +3196,21 @@ export default function CRMDemo() {
                     </div>
 
                     {/* Details List */}
-                    <div className="space-y-3 pt-4 border-t border-white/5 text-xs text-slate-300">
+                    <div className="space-y-3 pt-4 border-t border-black/5 text-xs text-slate-600">
                       <div className="flex items-center gap-2">
-                        <Mail size={13} className="text-slate-500" />
+                        <Mail size={13} className="text-slate-600" />
                         <span>{selectedContact.email}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Phone size={13} className="text-slate-500" />
+                        <Phone size={13} className="text-slate-600" />
                         <span>{selectedContact.phone}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Briefcase size={13} className="text-slate-500" />
+                        <Briefcase size={13} className="text-slate-600" />
                         <span>Lead Mənbəyi: <b>{selectedContact.source}</b></span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle size={13} className="text-slate-500" />
+                        <CheckCircle size={13} className="text-slate-600" />
                         <span>Statusu: <b>{selectedContact.status}</b></span>
                       </div>
                     </div>
@@ -3226,19 +3227,19 @@ export default function CRMDemo() {
                         setEmailContactId(selectedContact.id);
                         setIsEmailModalOpen(true);
                       }}
-                      className="w-full py-2.5 rounded-xl border border-mor/30 bg-mor/5 hover:bg-mor/10 text-white text-xs font-bold tracking-wide transition-all cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full py-2.5 rounded-xl border border-mor/30 bg-mor/5 hover:bg-mor/10 text-slate-900 text-xs font-bold tracking-wide transition-all cursor-pointer flex items-center justify-center gap-2"
                     >
                       <Mail size={14} /> E-poçt Göndər (Simulyator)
                     </button>
 
-                    <h4 className="text-white font-extrabold text-xs uppercase tracking-wider mb-2 border-b border-[#25252E] pb-2">Əlaqə Tarixçəsi</h4>
+                    <h4 className="text-slate-900 font-extrabold text-xs uppercase tracking-wider mb-2 border-b border-[#E4E4E0] pb-2">Əlaqə Tarixçəsi</h4>
                     <div className="space-y-4 max-h-[300px] overflow-y-auto pr-1">
                       {timelineEvents.filter(e => e.contactId === selectedContact.id).length === 0 ? (
-                        <span className="text-slate-500 text-xs font-medium block text-center py-6">Heç bir tarixçə qeydi tapılmadı.</span>
+                        <span className="text-slate-600 text-xs font-medium block text-center py-6">Heç bir tarixçə qeydi tapılmadı.</span>
                       ) : (
                         timelineEvents.filter(e => e.contactId === selectedContact.id).map(e => (
-                          <div key={e.id} className="flex gap-3 text-xs leading-relaxed items-start border-b border-[#25252E]/30 pb-3 last:border-b-0">
-                            <span className="text-sm shrink-0 w-6 h-6 rounded-full bg-white/2 border border-white/5 flex items-center justify-center select-none">
+                          <div key={e.id} className="flex gap-3 text-xs leading-relaxed items-start border-b border-[#E4E4E0]/30 pb-3 last:border-b-0">
+                            <span className="text-sm shrink-0 w-6 h-6 rounded-full bg-black/[0.03] border border-black/5 flex items-center justify-center select-none">
                               {e.type === 'call' && '📞'}
                               {e.type === 'meeting' && '🤝'}
                               {e.type === 'email' && '✉'}
@@ -3248,9 +3249,9 @@ export default function CRMDemo() {
                               {e.type === 'note' && '📝'}
                             </span>
                             <div className="flex-grow">
-                              <h5 className="text-white font-extrabold">{e.title}</h5>
-                              <p className="text-slate-400 font-light mt-0.5 whitespace-pre-line">{e.description}</p>
-                              <div className="flex gap-2 text-[9px] text-slate-500 mt-1 font-bold">
+                              <h5 className="text-slate-900 font-extrabold">{e.title}</h5>
+                              <p className="text-slate-500 font-light mt-0.5 whitespace-pre-line">{e.description}</p>
+                              <div className="flex gap-2 text-[9px] text-slate-600 mt-1 font-bold">
                                 <span>{e.actor}</span>
                                 <span>•</span>
                                 <span>{e.date} {e.time}</span>
@@ -3262,15 +3263,15 @@ export default function CRMDemo() {
                     </div>
 
                     {/* Collaboration Comment Input */}
-                    <div className="border-t border-[#25252E] pt-3 mt-3">
-                      <label className="block text-white font-extrabold text-[10px] uppercase tracking-wider mb-1.5">Yeni rəy yaz</label>
+                    <div className="border-t border-[#E4E4E0] pt-3 mt-3">
+                      <label className="block text-slate-900 font-extrabold text-[10px] uppercase tracking-wider mb-1.5">Yeni rəy yaz</label>
                       <div className="flex gap-2">
                         <input
                           type="text"
                           placeholder="Komanda üçün qeyd və ya şərh..."
                           value={newCommentText}
                           onChange={(e) => setNewCommentText(e.target.value)}
-                          className="flex-grow bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-2 rounded-xl text-white text-xs font-semibold outline-none transition-all font-sans"
+                          className="flex-grow bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-2 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all font-sans"
                         />
                         <button
                           type="button"
@@ -3286,25 +3287,25 @@ export default function CRMDemo() {
 
                 {activeContactTab === 'notes' && (
                   <div className="space-y-4">
-                    <label className="block text-white font-extrabold text-xs uppercase tracking-wider mb-2">Daxili Qeydlər</label>
+                    <label className="block text-slate-900 font-extrabold text-xs uppercase tracking-wider mb-2">Daxili Qeydlər</label>
                     <textarea 
                       rows={8} 
                       value={contactNote}
                       onChange={(e) => setContactNote(e.target.value)}
                       placeholder="Müştəri ilə danışıqların əsas xülasəsini bura qeyd edə bilərsiniz..."
-                      className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-slate-300 text-xs font-medium outline-none transition-all resize-none font-sans"
+                      className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-600 text-xs font-medium outline-none transition-all resize-none font-sans"
                     />
                   </div>
                 )}
 
                 {activeContactTab === 'files' && (
                   <div className="space-y-4">
-                    <div className="flex justify-between items-center border-b border-[#25252E] pb-2 mb-3">
-                      <h4 className="text-white font-extrabold text-xs uppercase tracking-wider">Əlavə Edilmiş Sənədlər</h4>
+                    <div className="flex justify-between items-center border-b border-[#E4E4E0] pb-2 mb-3">
+                      <h4 className="text-slate-900 font-extrabold text-xs uppercase tracking-wider">Əlavə Edilmiş Sənədlər</h4>
                       <button
                         type="button"
                         onClick={simulateFileUpload}
-                        className="px-2.5 py-1.5 rounded-lg bg-white/2 hover:bg-white/5 border border-white/5 hover:border-mor/30 text-white text-[10px] font-bold transition-all cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg bg-black/[0.03] hover:bg-black/[0.05] border border-black/5 hover:border-mor/30 text-slate-900 text-[10px] font-bold transition-all cursor-pointer"
                       >
                         📎 Sənəd Yüklə
                       </button>
@@ -3312,15 +3313,15 @@ export default function CRMDemo() {
 
                     <div className="space-y-2 max-h-[280px] overflow-y-auto pr-1">
                       {!selectedContact.files || selectedContact.files.length === 0 ? (
-                        <span className="text-slate-500 text-xs font-medium block text-center py-6">Bu kontakt üçün sənəd əlavə edilməyib.</span>
+                        <span className="text-slate-600 text-xs font-medium block text-center py-6">Bu kontakt üçün sənəd əlavə edilməyib.</span>
                       ) : (
                         selectedContact.files.map((file, idx) => (
-                          <div key={idx} className="p-3 rounded-xl bg-qara/20 border border-white/5 flex items-center justify-between text-xs hover:border-slate-700 transition-all">
+                          <div key={idx} className="p-3 rounded-xl bg-white/20 border border-black/5 flex items-center justify-between text-xs hover:border-slate-200 transition-all">
                             <div className="flex items-center gap-2">
-                              <FileText size={16} className="text-slate-500 shrink-0" />
+                              <FileText size={16} className="text-slate-600 shrink-0" />
                               <div>
-                                <span className="text-slate-200 font-bold block truncate max-w-[200px]" title={file.name}>{file.name}</span>
-                                <span className="text-[10px] text-slate-500">{file.size} // {file.date}</span>
+                                <span className="text-slate-700 font-bold block truncate max-w-[200px]" title={file.name}>{file.name}</span>
+                                <span className="text-[10px] text-slate-600">{file.size} // {file.date}</span>
                               </div>
                             </div>
                             <button
@@ -3339,15 +3340,15 @@ export default function CRMDemo() {
 
                 {activeContactTab === 'deals' && (
                   <div className="space-y-3">
-                    <h4 className="text-white font-extrabold text-xs uppercase tracking-wider mb-2 border-b border-[#25252E] pb-2">Əlaqəli Sövdələşmələr</h4>
+                    <h4 className="text-slate-900 font-extrabold text-xs uppercase tracking-wider mb-2 border-b border-[#E4E4E0] pb-2">Əlaqəli Sövdələşmələr</h4>
                     {deals.filter(d => d.contactId === selectedContact.id).length === 0 ? (
-                      <span className="text-slate-500 text-xs font-medium block text-center py-6">Bu kontakt üçün heç bir satış imkanı yoxdur.</span>
+                      <span className="text-slate-600 text-xs font-medium block text-center py-6">Bu kontakt üçün heç bir satış imkanı yoxdur.</span>
                     ) : (
                       deals.filter(d => d.contactId === selectedContact.id).map(d => (
-                        <div key={d.id} className="p-3.5 rounded-xl bg-qara/20 border border-white/5 flex items-center justify-between text-xs hover:border-slate-700 transition-all">
+                        <div key={d.id} className="p-3.5 rounded-xl bg-white/20 border border-black/5 flex items-center justify-between text-xs hover:border-slate-200 transition-all">
                           <div>
-                            <h5 className="text-white font-bold">{d.title}</h5>
-                            <span className="text-slate-500 text-[10px] font-bold uppercase block mt-0.5">{d.stage}</span>
+                            <h5 className="text-slate-900 font-bold">{d.title}</h5>
+                            <span className="text-slate-600 text-[10px] font-bold uppercase block mt-0.5">{d.stage}</span>
                           </div>
                           <span className="text-mor font-black text-sm">{d.value.toLocaleString()} AZN</span>
                         </div>
@@ -3358,14 +3359,14 @@ export default function CRMDemo() {
 
                 {activeContactTab === 'whatsapp' && (
                   <div className="space-y-4 flex flex-col h-[380px] font-sans">
-                    <h4 className="text-white font-extrabold text-xs uppercase tracking-wider border-b border-[#25252E] pb-2">WhatsApp Çat Tarixçəsi</h4>
+                    <h4 className="text-slate-900 font-extrabold text-xs uppercase tracking-wider border-b border-[#E4E4E0] pb-2">WhatsApp Çat Tarixçəsi</h4>
                     
                     {/* Chat Messages container */}
-                    <div className="flex-grow overflow-y-auto space-y-3 p-3 bg-qara/30 rounded-2xl border border-white/5 flex flex-col custom-scrollbar">
+                    <div className="flex-grow overflow-y-auto space-y-3 p-3 bg-white/30 rounded-2xl border border-black/5 flex flex-col custom-scrollbar">
                       {(() => {
                         const chatMessages = whatsappChats[selectedContact.id] || [];
                         if (chatMessages.length === 0) {
-                          return <div className="text-center py-10 text-xs text-slate-500 font-semibold">WhatsApp söhbət tarixçəsi yoxdur. İlk mesajı yazın.</div>;
+                          return <div className="text-center py-10 text-xs text-slate-600 font-semibold">WhatsApp söhbət tarixçəsi yoxdur. İlk mesajı yazın.</div>;
                         }
                         return chatMessages.map((msg) => {
                           const isContact = msg.sender === 'contact';
@@ -3378,12 +3379,12 @@ export default function CRMDemo() {
                             >
                               <div className={`p-3 rounded-2xl text-xs font-semibold ${
                                 isContact 
-                                  ? 'bg-emerald-950/40 text-emerald-100 border border-emerald-900/30 rounded-tl-none text-left' 
-                                  : 'bg-mor/10 text-slate-100 border border-mor/20 rounded-tr-none text-right'
+                                  ? 'bg-emerald-50 text-emerald-100 border border-emerald-900/30 rounded-tl-none text-left' 
+                                  : 'bg-mor/10 text-slate-800 border border-mor/20 rounded-tr-none text-right'
                               }`}>
                                 {msg.text}
                               </div>
-                              <span className="text-[8px] text-slate-500 mt-1 font-bold px-1">{msg.time}</span>
+                              <span className="text-[8px] text-slate-600 mt-1 font-bold px-1">{msg.time}</span>
                             </div>
                           );
                         });
@@ -3391,13 +3392,13 @@ export default function CRMDemo() {
                     </div>
                     
                     {/* Text Input Footer */}
-                    <form onSubmit={handleSendWhatsApp} className="flex gap-2 border-t border-[#25252E] pt-3 mt-auto shrink-0">
+                    <form onSubmit={handleSendWhatsApp} className="flex gap-2 border-t border-[#E4E4E0] pt-3 mt-auto shrink-0">
                       <input 
                         type="text" 
                         placeholder="WhatsApp mesajı yazın..."
                         value={whatsappInput}
                         onChange={(e) => setWhatsappInput(e.target.value)}
-                        className="flex-grow bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-emerald-600 p-2.5 rounded-xl text-white text-xs font-semibold outline-none transition-all font-sans"
+                        className="flex-grow bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-emerald-600 p-2.5 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all font-sans"
                       />
                       <button 
                         type="submit"
@@ -3412,7 +3413,7 @@ export default function CRMDemo() {
             </div>
 
             {/* Action buttons in Drawer footer */}
-            <div className="border-t border-[#25252E] pt-5 mt-8 flex justify-end gap-3 shrink-0">
+            <div className="border-t border-[#E4E4E0] pt-5 mt-8 flex justify-end gap-3 shrink-0">
               <Button onClick={() => setSelectedContact(null)} variant="glass" size="sm">Bağla</Button>
               <Button onClick={saveContactNote} variant="primary" size="sm">Yadda Saxla</Button>
             </div>
@@ -3423,17 +3424,17 @@ export default function CRMDemo() {
       {/* 2. DEAL DETAIL MODAL */}
       {selectedDeal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="w-full max-w-md bg-[#16161D] border border-[#25252E] rounded-3xl p-6 flex flex-col justify-between shadow-2xl relative animate-scale-up max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-md bg-[#FFFFFF] border border-[#E4E4E0] rounded-3xl p-6 flex flex-col justify-between shadow-2xl relative animate-scale-up max-h-[90vh] overflow-y-auto">
             <div>
               {/* Modal Header */}
-              <div className="flex items-center justify-between border-b border-[#25252E] pb-4 mb-5">
+              <div className="flex items-center justify-between border-b border-[#E4E4E0] pb-4 mb-5">
                 <div>
-                  <h3 className="text-white font-extrabold text-base sm:text-lg font-heading">Sövdələşmə Kartı</h3>
-                  <span className="text-slate-500 text-[10px] font-bold block uppercase mt-0.5">ID: {selectedDeal.id}</span>
+                  <h3 className="text-slate-900 font-extrabold text-base sm:text-lg font-heading">Sövdələşmə Kartı</h3>
+                  <span className="text-slate-600 text-[10px] font-bold block uppercase mt-0.5">ID: {selectedDeal.id}</span>
                 </div>
                 <button 
                   onClick={() => setSelectedDeal(null)} 
-                  className="w-7 h-7 rounded-lg bg-white/2 border border-white/5 flex items-center justify-center text-slate-500 hover:text-white cursor-pointer"
+                  className="w-7 h-7 rounded-lg bg-black/[0.03] border border-black/5 flex items-center justify-center text-slate-600 hover:text-slate-900 cursor-pointer"
                   aria-label="Bağla"
                 >
                   <X size={16} />
@@ -3441,7 +3442,7 @@ export default function CRMDemo() {
               </div>
 
               {/* Tab Selector */}
-              <div className="flex border-b border-[#25252E] mb-6">
+              <div className="flex border-b border-[#E4E4E0] mb-6">
                 {[
                   { key: 'overview', label: 'Məlumat' },
                   { key: 'timeline', label: 'Tarixçə' },
@@ -3454,8 +3455,8 @@ export default function CRMDemo() {
                     onClick={() => setActiveDealTab(t.key as any)}
                     className={`flex-1 pb-3 text-xs font-bold text-center border-b-2 transition-all cursor-pointer ${
                       activeDealTab === t.key
-                        ? 'border-mor text-white'
-                        : 'border-transparent text-slate-500 hover:text-slate-300'
+                        ? 'border-mor text-slate-900'
+                        : 'border-transparent text-slate-600 hover:text-slate-600'
                     }`}
                   >
                     {t.label}
@@ -3467,54 +3468,54 @@ export default function CRMDemo() {
               {activeDealTab === 'overview' && (
                 <div className="space-y-5 text-xs sm:text-sm">
                   <div>
-                    <label className="block text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider mb-1">Satış İmkanının Adı</label>
-                    <span className="text-white text-base font-extrabold">{selectedDeal.title}</span>
+                    <label className="block text-[#64646C] text-[10px] font-bold uppercase tracking-wider mb-1">Satış İmkanının Adı</label>
+                    <span className="text-slate-900 text-base font-extrabold">{selectedDeal.title}</span>
                   </div>
 
                   <div>
-                    <label className="block text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider mb-1">Müştəri Şirkət</label>
-                    <span className="text-slate-200 font-bold flex items-center gap-1.5"><Building2 size={13} className="text-slate-500" /> {selectedDeal.company}</span>
+                    <label className="block text-[#64646C] text-[10px] font-bold uppercase tracking-wider mb-1">Müştəri Şirkət</label>
+                    <span className="text-slate-700 font-bold flex items-center gap-1.5"><Building2 size={13} className="text-slate-600" /> {selectedDeal.company}</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider mb-1">Dəyər (Məbləğ)</label>
+                      <label className="block text-[#64646C] text-[10px] font-bold uppercase tracking-wider mb-1">Dəyər (Məbləğ)</label>
                       <span className="text-mor text-base font-black flex items-center gap-1"><DollarSign size={13} className="text-mor" /> {selectedDeal.value.toLocaleString()} AZN</span>
                     </div>
                     <div>
-                      <label className="block text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider mb-1">Hədəf Tarix</label>
-                      <span className="text-slate-300 font-bold flex items-center gap-1.5"><Calendar size={13} className="text-slate-500" /> {selectedDeal.closeDate}</span>
+                      <label className="block text-[#64646C] text-[10px] font-bold uppercase tracking-wider mb-1">Hədəf Tarix</label>
+                      <span className="text-slate-600 font-bold flex items-center gap-1.5"><Calendar size={13} className="text-slate-600" /> {selectedDeal.closeDate}</span>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider mb-1">Ehtimal faizi</label>
-                      <span className="text-[#3DD9C4] font-black">{selectedDeal.probability}%</span>
+                      <label className="block text-[#64646C] text-[10px] font-bold uppercase tracking-wider mb-1">Ehtimal faizi</label>
+                      <span className="text-[#0E9384] font-black">{selectedDeal.probability}%</span>
                     </div>
                     <div>
-                      <label className="block text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider mb-1">Gedişat müddəti</label>
-                      <span className="text-slate-300 font-bold">{selectedDeal.daysInStage} gün</span>
+                      <label className="block text-[#64646C] text-[10px] font-bold uppercase tracking-wider mb-1">Gedişat müddəti</label>
+                      <span className="text-slate-600 font-bold">{selectedDeal.daysInStage} gün</span>
                     </div>
                   </div>
 
                   {/* Rep Owner Details */}
                   <div>
-                    <label className="block text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider mb-2">Satış Rəhbəri (Owner)</label>
+                    <label className="block text-[#64646C] text-[10px] font-bold uppercase tracking-wider mb-2">Satış Rəhbəri (Owner)</label>
                     <div className="flex items-center gap-2">
                       <span className={`w-6 h-6 rounded-full border flex items-center justify-center text-[9px] font-black ${
                         reps.find(r => r.id === selectedDeal.repId)?.colorClass
                       }`}>
                         {reps.find(r => r.id === selectedDeal.repId)?.initials}
                       </span>
-                      <span className="text-slate-300 font-bold">{reps.find(r => r.id === selectedDeal.repId)?.name}</span>
+                      <span className="text-slate-600 font-bold">{reps.find(r => r.id === selectedDeal.repId)?.name}</span>
                     </div>
                   </div>
 
                   {/* Contract status, Payment received, Invoice status control group */}
-                  <div className="bg-[#0D0D12] border border-white/5 p-4 rounded-2xl space-y-3.5 mt-2">
+                  <div className="bg-[#FAFAF8] border border-black/5 p-4 rounded-2xl space-y-3.5 mt-2">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="text-[#9A9AA5] font-bold">Müqavilə İmzalanıb:</span>
+                      <span className="text-[#64646C] font-bold">Müqavilə İmzalanıb:</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -3529,8 +3530,8 @@ export default function CRMDemo() {
                         }}
                         className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer ${
                           selectedDeal.contractSigned 
-                            ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' 
-                            : 'bg-red-500/10 text-red-400 border border-red-500/20'
+                            ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/20' 
+                            : 'bg-red-500/10 text-red-600 border border-red-500/20'
                         }`}
                       >
                         {selectedDeal.contractSigned ? '✓ İmzalanıb' : '✗ İmzalanmayıb'}
@@ -3538,7 +3539,7 @@ export default function CRMDemo() {
                     </div>
 
                     <div className="flex justify-between items-center text-xs">
-                      <span className="text-[#9A9AA5] font-bold">İlkin Ödəniş Alınıb:</span>
+                      <span className="text-[#64646C] font-bold">İlkin Ödəniş Alınıb:</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -3557,7 +3558,7 @@ export default function CRMDemo() {
                         }}
                         className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer ${
                           selectedDeal.paymentReceived 
-                            ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' 
+                            ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/20' 
                             : 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
                         }`}
                       >
@@ -3565,8 +3566,8 @@ export default function CRMDemo() {
                       </button>
                     </div>
 
-                    <div className="flex justify-between items-center text-xs pt-1.5 border-t border-white/5">
-                      <span className="text-[#9A9AA5] font-bold">Hesab-Faktura (Invoice):</span>
+                    <div className="flex justify-between items-center text-xs pt-1.5 border-t border-black/5">
+                      <span className="text-[#64646C] font-bold">Hesab-Faktura (Invoice):</span>
                       {selectedDeal.invoiceAttached ? (() => {
                         const inv = invoices.find(i => i.dealId === selectedDeal.id);
                         return (
@@ -3579,7 +3580,7 @@ export default function CRMDemo() {
                                 triggerToast('Əlaqədar faktura tapılmadı.');
                               }
                             }}
-                            className="text-[#3DD9C4] hover:text-[#3DD9C4]/80 font-black text-[10px] uppercase tracking-wider border-b border-[#3DD9C4] border-dashed hover:border-solid cursor-pointer"
+                            className="text-[#0E9384] hover:text-[#0E9384]/80 font-black text-[10px] uppercase tracking-wider border-b border-[#0E9384] border-dashed hover:border-solid cursor-pointer"
                           >
                             #{selectedDeal.invoiceId || 'Faktura'} ({inv?.status === 'Paid' ? 'Ödənilib' : 'Gözləyir'})
                           </button>
@@ -3595,7 +3596,7 @@ export default function CRMDemo() {
                             setInvoiceDealId(selectedDeal.id);
                             setIsCreateInvoiceOpen(true);
                           }}
-                          className="px-3 py-1 bg-[#6E56F8]/15 hover:bg-[#6E56F8]/25 text-[#6E56F8] border border-[#6E56F8]/20 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer"
+                          className="px-3 py-1 bg-[#5B2EE5]/15 hover:bg-[#5B2EE5]/25 text-[#5B2EE5] border border-[#5B2EE5]/20 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer"
                         >
                           + Faktura Yarat
                         </button>
@@ -3604,8 +3605,8 @@ export default function CRMDemo() {
                   </div>
 
                   {/* Change Stage Button Options */}
-                  <div className="border-t border-[#25252E] pt-4">
-                    <label className="block text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider mb-3">Sifariş Mərhələsini Dəyişin</label>
+                  <div className="border-t border-[#E4E4E0] pt-4">
+                    <label className="block text-[#64646C] text-[10px] font-bold uppercase tracking-wider mb-3">Sifariş Mərhələsini Dəyişin</label>
                     <div className="flex flex-wrap gap-2">
                       {[
                         { key: 'new', label: 'Yeni' },
@@ -3625,7 +3626,7 @@ export default function CRMDemo() {
                           className={`px-2.5 py-1.5 rounded-lg border text-[10px] font-bold uppercase tracking-wide transition-all cursor-pointer ${
                             selectedDeal.stage === st.key 
                               ? 'bg-mor text-white border-mor shadow-md shadow-mor/20' 
-                              : 'bg-white/2 border-white/5 hover:border-slate-700 text-slate-400 hover:text-white'
+                              : 'bg-black/[0.03] border-black/5 hover:border-slate-200 text-slate-500 hover:text-white'
                           }`}
                         >
                           {st.label}
@@ -3638,23 +3639,23 @@ export default function CRMDemo() {
 
               {activeDealTab === 'timeline' && (
                 <div className="space-y-4">
-                  <h4 className="text-white font-extrabold text-xs uppercase tracking-wider mb-2 border-b border-[#25252E] pb-2">Əməliyyat Logu</h4>
+                  <h4 className="text-slate-900 font-extrabold text-xs uppercase tracking-wider mb-2 border-b border-[#E4E4E0] pb-2">Əməliyyat Logu</h4>
                   <div className="space-y-4 max-h-[250px] overflow-y-auto pr-1">
                     {timelineEvents.filter(e => e.dealId === selectedDeal.id).length === 0 ? (
-                      <span className="text-slate-500 text-xs font-medium block text-center py-6">Bu sövdələşmə üzrə qeyd yoxdur.</span>
+                      <span className="text-slate-600 text-xs font-medium block text-center py-6">Bu sövdələşmə üzrə qeyd yoxdur.</span>
                     ) : (
                       timelineEvents.filter(e => e.dealId === selectedDeal.id).map(e => (
-                        <div key={e.id} className="flex gap-3 text-xs leading-relaxed items-start border-b border-[#25252E]/30 pb-3 last:border-b-0">
-                          <span className="text-sm shrink-0 w-6 h-6 rounded-full bg-white/2 border border-white/5 flex items-center justify-center select-none">
+                        <div key={e.id} className="flex gap-3 text-xs leading-relaxed items-start border-b border-[#E4E4E0]/30 pb-3 last:border-b-0">
+                          <span className="text-sm shrink-0 w-6 h-6 rounded-full bg-black/[0.03] border border-black/5 flex items-center justify-center select-none">
                             {e.type === 'stage_change' && '🔄'}
                             {e.type === 'comment' && '💬'}
                             {e.type === 'note' && '📝'}
                             {e.type === 'email' && '✉'}
                           </span>
                           <div className="flex-grow">
-                            <h5 className="text-white font-extrabold">{e.title}</h5>
-                            <p className="text-slate-400 font-light mt-0.5">{e.description}</p>
-                            <div className="flex gap-2 text-[9px] text-slate-500 mt-1 font-bold">
+                            <h5 className="text-slate-900 font-extrabold">{e.title}</h5>
+                            <p className="text-slate-500 font-light mt-0.5">{e.description}</p>
+                            <div className="flex gap-2 text-[9px] text-slate-600 mt-1 font-bold">
                               <span>{e.actor}</span>
                               <span>•</span>
                               <span>{e.date} {e.time}</span>
@@ -3666,15 +3667,15 @@ export default function CRMDemo() {
                   </div>
 
                   {/* Comment Input */}
-                  <div className="border-t border-[#25252E] pt-3 mt-3">
-                    <label className="block text-white font-extrabold text-[10px] uppercase tracking-wider mb-1.5">Şərh əlavə edin</label>
+                  <div className="border-t border-[#E4E4E0] pt-3 mt-3">
+                    <label className="block text-slate-900 font-extrabold text-[10px] uppercase tracking-wider mb-1.5">Şərh əlavə edin</label>
                     <div className="flex gap-2">
                       <input
                         type="text"
                         placeholder="Satış komandası üçün rəy yazın..."
                         value={newCommentText}
                         onChange={(e) => setNewCommentText(e.target.value)}
-                        className="flex-grow bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-2 rounded-xl text-white text-xs font-semibold outline-none transition-all font-sans"
+                        className="flex-grow bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-2 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all font-sans"
                       />
                       <button
                         type="button"
@@ -3690,25 +3691,25 @@ export default function CRMDemo() {
 
               {activeDealTab === 'notes' && (
                 <div className="space-y-4">
-                  <label className="block text-white font-extrabold text-xs uppercase tracking-wider mb-2">Qeydlər</label>
+                  <label className="block text-slate-900 font-extrabold text-xs uppercase tracking-wider mb-2">Qeydlər</label>
                   <textarea 
                     rows={6} 
                     value={contactNote}
                     onChange={(e) => setContactNote(e.target.value)}
                     placeholder="Sövdələşmə və texniki razılaşmalar barədə qeyd yazın..."
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-slate-300 text-xs font-medium outline-none transition-all resize-none font-sans"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-600 text-xs font-medium outline-none transition-all resize-none font-sans"
                   />
                 </div>
               )}
 
               {activeDealTab === 'files' && (
                 <div className="space-y-4">
-                  <div className="flex justify-between items-center border-b border-[#25252E] pb-2 mb-3">
-                    <h4 className="text-white font-extrabold text-xs uppercase tracking-wider">Əlavə Edilmiş Sənədlər</h4>
+                  <div className="flex justify-between items-center border-b border-[#E4E4E0] pb-2 mb-3">
+                    <h4 className="text-slate-900 font-extrabold text-xs uppercase tracking-wider">Əlavə Edilmiş Sənədlər</h4>
                     <button
                       type="button"
                       onClick={simulateDealFileUpload}
-                      className="px-2.5 py-1.5 rounded-lg bg-white/2 hover:bg-white/5 border border-white/5 hover:border-mor/30 text-white text-[10px] font-bold transition-all cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg bg-black/[0.03] hover:bg-black/[0.05] border border-black/5 hover:border-mor/30 text-slate-900 text-[10px] font-bold transition-all cursor-pointer"
                     >
                       📎 Sənəd Yüklə
                     </button>
@@ -3716,15 +3717,15 @@ export default function CRMDemo() {
 
                   <div className="space-y-2 max-h-[200px] overflow-y-auto pr-1">
                     {!selectedDeal.files || selectedDeal.files.length === 0 ? (
-                      <span className="text-slate-500 text-xs font-medium block text-center py-6">Bu sövdələşmə üçün sənəd yoxdur.</span>
+                      <span className="text-slate-600 text-xs font-medium block text-center py-6">Bu sövdələşmə üçün sənəd yoxdur.</span>
                     ) : (
                       selectedDeal.files.map((file, idx) => (
-                        <div key={idx} className="p-3 rounded-xl bg-qara/20 border border-white/5 flex items-center justify-between text-xs hover:border-slate-700 transition-all">
+                        <div key={idx} className="p-3 rounded-xl bg-white/20 border border-black/5 flex items-center justify-between text-xs hover:border-slate-200 transition-all">
                           <div className="flex items-center gap-2">
-                            <FileText size={16} className="text-slate-500 shrink-0" />
+                            <FileText size={16} className="text-slate-600 shrink-0" />
                             <div>
-                              <span className="text-slate-200 font-bold block truncate max-w-[200px]" title={file.name}>{file.name}</span>
-                              <span className="text-[10px] text-slate-500">{file.size} // {file.date}</span>
+                              <span className="text-slate-700 font-bold block truncate max-w-[200px]" title={file.name}>{file.name}</span>
+                              <span className="text-[10px] text-slate-600">{file.size} // {file.date}</span>
                             </div>
                           </div>
                           <button
@@ -3743,7 +3744,7 @@ export default function CRMDemo() {
             </div>
 
             {/* Modal Actions Footer */}
-            <div className="border-t border-[#25252E] pt-4 mt-6 flex justify-end gap-3 shrink-0">
+            <div className="border-t border-[#E4E4E0] pt-4 mt-6 flex justify-end gap-3 shrink-0">
               <Button onClick={() => setSelectedDeal(null)} variant="glass" size="sm">Bağla</Button>
             </div>
           </div>
@@ -3758,13 +3759,13 @@ export default function CRMDemo() {
 
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in font-sans">
-            <div className="w-full max-w-md bg-[#16161D] border border-[#25252E] rounded-3xl p-6 shadow-2xl relative animate-scale-up">
-              <div className="flex items-center justify-between border-b border-[#25252E] pb-4 mb-4">
-                <h3 className="text-white font-extrabold text-base sm:text-lg font-heading">Faktura Yarat</h3>
+            <div className="w-full max-w-md bg-[#FFFFFF] border border-[#E4E4E0] rounded-3xl p-6 shadow-2xl relative animate-scale-up">
+              <div className="flex items-center justify-between border-b border-[#E4E4E0] pb-4 mb-4">
+                <h3 className="text-slate-900 font-extrabold text-base sm:text-lg font-heading">Faktura Yarat</h3>
                 <button 
                   type="button" 
                   onClick={() => setIsCreateInvoiceOpen(false)} 
-                  className="w-7 h-7 rounded-lg bg-white/2 border border-white/5 flex items-center justify-center text-slate-500 hover:text-white cursor-pointer"
+                  className="w-7 h-7 rounded-lg bg-black/[0.03] border border-black/5 flex items-center justify-center text-slate-600 hover:text-slate-900 cursor-pointer"
                 >
                   <X size={16} />
                 </button>
@@ -3772,25 +3773,25 @@ export default function CRMDemo() {
 
               <div className="space-y-4 text-xs sm:text-sm">
                 <div>
-                  <label className="block text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider mb-1">Müştəri / Şirkət</label>
-                  <div className="text-white font-bold">{contact?.name || 'Məlum deyil'}</div>
-                  <div className="text-slate-500 font-semibold">{deal.company}</div>
+                  <label className="block text-[#64646C] text-[10px] font-bold uppercase tracking-wider mb-1">Müştəri / Şirkət</label>
+                  <div className="text-slate-900 font-bold">{contact?.name || 'Məlum deyil'}</div>
+                  <div className="text-slate-600 font-semibold">{deal.company}</div>
                 </div>
 
                 <div>
-                  <label className="block text-[#9A9AA5] text-[10px] font-bold uppercase tracking-wider mb-1">Satış İmkanı / Dəyər</label>
-                  <div className="text-slate-300 font-bold">{deal.title}</div>
+                  <label className="block text-[#64646C] text-[10px] font-bold uppercase tracking-wider mb-1">Satış İmkanı / Dəyər</label>
+                  <div className="text-slate-600 font-bold">{deal.title}</div>
                   <div className="text-mor font-black">{deal.value.toLocaleString()} AZN</div>
                 </div>
 
-                <div className="bg-qara/20 p-4 rounded-xl border border-white/5 space-y-2">
+                <div className="bg-white/20 p-4 rounded-xl border border-black/5 space-y-2">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-400 font-medium">ƏDV Dərəcəsi:</span>
-                    <span className="text-white font-bold">18% (Standart)</span>
+                    <span className="text-slate-500 font-medium">ƏDV Dərəcəsi:</span>
+                    <span className="text-slate-900 font-bold">18% (Standart)</span>
                   </div>
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-400 font-medium">Toplam Hesab:</span>
-                    <span className="text-white font-black">{(deal.value * 1.18).toLocaleString()} AZN (ƏDV daxil)</span>
+                    <span className="text-slate-500 font-medium">Toplam Hesab:</span>
+                    <span className="text-slate-900 font-black">{(deal.value * 1.18).toLocaleString()} AZN (ƏDV daxil)</span>
                   </div>
                 </div>
 
@@ -3843,11 +3844,11 @@ export default function CRMDemo() {
 
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-fade-in font-sans">
-            <div className="w-full max-w-2xl bg-[#F2F2F5] border border-slate-300 rounded-3xl p-8 flex flex-col justify-between shadow-2xl max-h-[90vh] overflow-y-auto text-slate-800 animate-scale-up">
+            <div className="w-full max-w-2xl bg-[#121214] border border-slate-300 rounded-3xl p-8 flex flex-col justify-between shadow-2xl max-h-[90vh] overflow-y-auto text-slate-300 animate-scale-up">
               
               {/* Modal header with controls */}
               <div className="flex justify-between items-center pb-4 border-b border-slate-300 mb-6 shrink-0">
-                <span className="text-slate-500 font-extrabold text-xs uppercase tracking-wider">Faktura Önizləmə</span>
+                <span className="text-slate-600 font-extrabold text-xs uppercase tracking-wider">Faktura Önizləmə</span>
                 <div className="flex items-center gap-2">
                   <button 
                     type="button"
@@ -3855,14 +3856,14 @@ export default function CRMDemo() {
                       triggerToast('Çap rejimi aktivləşdirildi...');
                       window.print();
                     }}
-                    className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700 cursor-pointer transition-all shadow-sm"
+                    className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-400 cursor-pointer transition-all shadow-sm"
                   >
                     🖨️ Çap Et (Print)
                   </button>
                   <button 
                     type="button"
                     onClick={() => setSelectedInvoice(null)} 
-                    className="w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+                    className="w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-500 transition-colors cursor-pointer"
                   >
                     <X size={15} />
                   </button>
@@ -3873,24 +3874,24 @@ export default function CRMDemo() {
               <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 space-y-8 shadow-inner flex-grow overflow-y-auto">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 font-heading">VOT AGENCY</h1>
-                    <span className="text-[10px] text-slate-500 font-bold block mt-1">Bakı, Azərbaycan</span>
+                    <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-200 font-heading">VOT AGENCY</h1>
+                    <span className="text-[10px] text-slate-600 font-bold block mt-1">Bakı, Azərbaycan</span>
                   </div>
                   <div className="text-right">
-                    <h2 className="text-base sm:text-lg font-black text-slate-900 font-heading">FAKTURA</h2>
-                    <span className="text-xs font-bold text-slate-600 block mt-1"># {selectedInvoice.id}</span>
+                    <h2 className="text-base sm:text-lg font-black text-slate-200 font-heading">FAKTURA</h2>
+                    <span className="text-xs font-bold text-slate-500 block mt-1"># {selectedInvoice.id}</span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 text-xs">
                   <div>
-                    <span className="text-slate-400 font-extrabold uppercase text-[9px] block">Kimə göndərilib (Client):</span>
-                    <strong className="text-slate-800 text-sm block mt-1">{selectedInvoice.contactName}</strong>
-                    <span className="text-slate-600 font-medium">{selectedInvoice.company}</span>
+                    <span className="text-slate-500 font-extrabold uppercase text-[9px] block">Kimə göndərilib (Client):</span>
+                    <strong className="text-slate-300 text-sm block mt-1">{selectedInvoice.contactName}</strong>
+                    <span className="text-slate-500 font-medium">{selectedInvoice.company}</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-slate-400 font-extrabold uppercase text-[9px] block">Faktura Tarixləri:</span>
-                    <span className="text-slate-700 font-bold block mt-1">Verilmə: {selectedInvoice.issueDate}</span>
+                    <span className="text-slate-500 font-extrabold uppercase text-[9px] block">Faktura Tarixləri:</span>
+                    <span className="text-slate-400 font-bold block mt-1">Verilmə: {selectedInvoice.issueDate}</span>
                     <span className="text-red-600 font-bold block">Son Tarix: {selectedInvoice.dueDate}</span>
                   </div>
                 </div>
@@ -3898,7 +3899,7 @@ export default function CRMDemo() {
                 {/* Items list table */}
                 <table className="w-full text-left border-collapse text-xs mt-4">
                   <thead>
-                    <tr className="border-b border-slate-300 bg-slate-50 text-slate-600 font-bold">
+                    <tr className="border-b border-slate-300 bg-slate-50 text-slate-500 font-bold">
                       <th className="p-3">Təsvir (Item)</th>
                       <th className="p-3 text-center">Miqdar (Qty)</th>
                       <th className="p-3 text-right">Qiymət (Unit)</th>
@@ -3907,8 +3908,8 @@ export default function CRMDemo() {
                   </thead>
                   <tbody>
                     {selectedInvoice.items.map((item, idx) => (
-                      <tr key={idx} className="border-b border-slate-200 text-slate-700 font-medium">
-                        <td className="p-3 font-semibold text-slate-800">{item.description}</td>
+                      <tr key={idx} className="border-b border-slate-200 text-slate-400 font-medium">
+                        <td className="p-3 font-semibold text-slate-300">{item.description}</td>
                         <td className="p-3 text-center">{item.qty}</td>
                         <td className="p-3 text-right">{item.price.toLocaleString()} AZN</td>
                         <td className="p-3 text-right pr-4 font-bold">{(item.price * item.qty).toLocaleString()} AZN</td>
@@ -3919,16 +3920,16 @@ export default function CRMDemo() {
 
                 {/* Totals computation */}
                 <div className="flex justify-end pt-4">
-                  <div className="w-64 space-y-2.5 text-xs text-slate-600">
+                  <div className="w-64 space-y-2.5 text-xs text-slate-500">
                     <div className="flex justify-between items-center">
                       <span>Cəm (Subtotal):</span>
-                      <span className="text-slate-800 font-bold">{subtotal.toLocaleString()} AZN</span>
+                      <span className="text-slate-300 font-bold">{subtotal.toLocaleString()} AZN</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span>ƏDV (VAT 18%):</span>
-                      <span className="text-slate-800 font-bold">{vatAmount.toLocaleString()} AZN</span>
+                      <span className="text-slate-300 font-bold">{vatAmount.toLocaleString()} AZN</span>
                     </div>
-                    <div className="flex justify-between items-center border-t border-slate-300 pt-2 text-sm text-slate-900 font-black">
+                    <div className="flex justify-between items-center border-t border-slate-300 pt-2 text-sm text-slate-200 font-black">
                       <span>Toplam Cəm (Total Due):</span>
                       <span>{total.toLocaleString()} AZN</span>
                     </div>
@@ -3939,7 +3940,7 @@ export default function CRMDemo() {
               {/* Toggle status control (Only CEO / Accountant) */}
               <div className="border-t border-slate-300 pt-4 mt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shrink-0 text-xs">
                 <div>
-                  <span className="text-slate-500 font-bold">Faktura Statusu: </span>
+                  <span className="text-slate-600 font-bold">Faktura Statusu: </span>
                   <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider ${
                     selectedInvoice.status === 'Paid' 
                       ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' 
@@ -3976,7 +3977,7 @@ export default function CRMDemo() {
                   <button 
                     type="button"
                     onClick={() => setSelectedInvoice(null)} 
-                    className="px-4 py-2 bg-slate-300 hover:bg-slate-400 text-slate-700 rounded-xl text-xs font-bold cursor-pointer transition-all shadow-sm"
+                    className="px-4 py-2 bg-slate-300 hover:bg-slate-400 text-slate-400 rounded-xl text-xs font-bold cursor-pointer transition-all shadow-sm"
                   >
                     Bağla
                   </button>
@@ -3993,15 +3994,15 @@ export default function CRMDemo() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
           <form 
             onSubmit={handleAddContact}
-            className="w-full max-w-md bg-[#16161D] border border-[#25252E] rounded-3xl p-6 flex flex-col justify-between shadow-2xl relative animate-scale-up"
+            className="w-full max-w-md bg-[#FFFFFF] border border-[#E4E4E0] rounded-3xl p-6 flex flex-col justify-between shadow-2xl relative animate-scale-up"
           >
             <div>
-              <div className="flex items-center justify-between border-b border-[#25252E] pb-4 mb-4">
-                <h3 className="text-white font-extrabold text-base sm:text-lg font-heading">Yeni Kontakt Əlavə Et</h3>
+              <div className="flex items-center justify-between border-b border-[#E4E4E0] pb-4 mb-4">
+                <h3 className="text-slate-900 font-extrabold text-base sm:text-lg font-heading">Yeni Kontakt Əlavə Et</h3>
                 <button 
                   type="button" 
                   onClick={() => setIsAddContactOpen(false)} 
-                  className="w-7 h-7 rounded-lg bg-white/2 border border-white/5 flex items-center justify-center text-slate-500 hover:text-white cursor-pointer"
+                  className="w-7 h-7 rounded-lg bg-black/[0.03] border border-black/5 flex items-center justify-center text-slate-600 hover:text-slate-900 cursor-pointer"
                   aria-label="Bağla"
                 >
                   <X size={16} />
@@ -4010,58 +4011,58 @@ export default function CRMDemo() {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Müştərinin Adı Soyadı *</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Müştərinin Adı Soyadı *</label>
                   <input 
                     type="text" 
                     placeholder="Məs. Fərid Alıyev"
                     required
                     value={newContactName}
                     onChange={(e) => setNewContactName(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Şirkət Adı *</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Şirkət Adı *</label>
                   <input 
                     type="text" 
                     placeholder="Məs. Monc Retail"
                     required
                     value={newContactCompany}
                     onChange={(e) => setNewContactCompany(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">E-poçt Ünvanı</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">E-poçt Ünvanı</label>
                   <input 
                     type="email" 
                     placeholder="Məs. info@monc.az"
                     value={newContactEmail}
                     onChange={(e) => setNewContactEmail(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Telefon Nömrəsi</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Telefon Nömrəsi</label>
                   <input 
                     type="text" 
                     placeholder="Məs. 050 123 45 67"
                     value={newContactPhone}
                     onChange={(e) => setNewContactPhone(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Lead Mənbəyi</label>
+                    <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Lead Mənbəyi</label>
                     <select 
                       value={newContactSource}
                       onChange={(e) => setNewContactSource(e.target.value as any)}
-                      className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer"
+                      className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer"
                     >
                       <option value="Vebsayt">Vebsayt</option>
                       <option value="Referal">Referal</option>
@@ -4072,11 +4073,11 @@ export default function CRMDemo() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Məsul Rep</label>
+                    <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Məsul Rep</label>
                     <select 
                       value={newContactRep}
                       onChange={(e) => setNewContactRep(e.target.value)}
-                      className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer"
+                      className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer"
                     >
                       {reps.map(r => (
                         <option key={r.id} value={r.id}>{r.name}</option>
@@ -4087,7 +4088,7 @@ export default function CRMDemo() {
               </div>
             </div>
 
-            <div className="border-t border-[#25252E] pt-4 mt-6 flex justify-end gap-3 shrink-0">
+            <div className="border-t border-[#E4E4E0] pt-4 mt-6 flex justify-end gap-3 shrink-0">
               <Button type="button" onClick={() => setIsAddContactOpen(false)} variant="glass" size="sm">Ləğv Et</Button>
               <Button type="submit" variant="primary" size="sm">Kontaktı Yarat</Button>
             </div>
@@ -4100,15 +4101,15 @@ export default function CRMDemo() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
           <form 
             onSubmit={handleAddDeal}
-            className="w-full max-w-md bg-[#16161D] border border-[#25252E] rounded-3xl p-6 flex flex-col justify-between shadow-2xl relative animate-scale-up"
+            className="w-full max-w-md bg-[#FFFFFF] border border-[#E4E4E0] rounded-3xl p-6 flex flex-col justify-between shadow-2xl relative animate-scale-up"
           >
             <div>
-              <div className="flex items-center justify-between border-b border-[#25252E] pb-4 mb-4">
-                <h3 className="text-white font-extrabold text-base sm:text-lg font-heading">Yeni Sövdələşmə Əlavə Et</h3>
+              <div className="flex items-center justify-between border-b border-[#E4E4E0] pb-4 mb-4">
+                <h3 className="text-slate-900 font-extrabold text-base sm:text-lg font-heading">Yeni Sövdələşmə Əlavə Et</h3>
                 <button 
                   type="button" 
                   onClick={() => setIsAddDealOpen(false)} 
-                  className="w-7 h-7 rounded-lg bg-white/2 border border-white/5 flex items-center justify-center text-slate-500 hover:text-white cursor-pointer"
+                  className="w-7 h-7 rounded-lg bg-black/[0.03] border border-black/5 flex items-center justify-center text-slate-600 hover:text-slate-900 cursor-pointer"
                   aria-label="Bağla"
                 >
                   <X size={16} />
@@ -4117,35 +4118,35 @@ export default function CRMDemo() {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Fürsət / Sövdələşmə Başlığı *</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Fürsət / Sövdələşmə Başlığı *</label>
                   <input 
                     type="text" 
                     placeholder="Məs. ERP İnteqrasiyası Layihəsi"
                     required
                     value={newDealTitle}
                     onChange={(e) => setNewDealTitle(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Məbləğ (AZN) *</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Məbləğ (AZN) *</label>
                   <input 
                     type="text" 
                     placeholder="Məs. 15,000"
                     required
                     value={newDealValue}
                     onChange={(e) => setNewDealValue(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Əlaqəli Müştəri Kontaktı</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Əlaqəli Müştəri Kontaktı</label>
                   <select 
                     value={newDealContact}
                     onChange={(e) => setNewDealContact(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer"
                   >
                     {contacts.map(c => (
                       <option key={c.id} value={c.id}>{c.name} ({c.company})</option>
@@ -4154,11 +4155,11 @@ export default function CRMDemo() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Məsul Satış Repi</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Məsul Satış Repi</label>
                   <select 
                     value={newDealRep}
                     onChange={(e) => setNewDealRep(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer"
                   >
                     {reps.map(r => (
                       <option key={r.id} value={r.id}>{r.name}</option>
@@ -4168,7 +4169,7 @@ export default function CRMDemo() {
               </div>
             </div>
 
-            <div className="border-t border-[#25252E] pt-4 mt-6 flex justify-end gap-3 shrink-0">
+            <div className="border-t border-[#E4E4E0] pt-4 mt-6 flex justify-end gap-3 shrink-0">
               <Button type="button" onClick={() => setIsAddDealOpen(false)} variant="glass" size="sm">Ləğv Et</Button>
               <Button type="submit" variant="primary" size="sm">Fürsəti Yarat</Button>
             </div>
@@ -4181,15 +4182,15 @@ export default function CRMDemo() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
           <form 
             onSubmit={handleAddActivity}
-            className="w-full max-w-md bg-[#16161D] border border-[#25252E] rounded-3xl p-6 flex flex-col justify-between shadow-2xl relative animate-scale-up"
+            className="w-full max-w-md bg-[#FFFFFF] border border-[#E4E4E0] rounded-3xl p-6 flex flex-col justify-between shadow-2xl relative animate-scale-up"
           >
             <div>
-              <div className="flex items-center justify-between border-b border-[#25252E] pb-4 mb-4">
-                <h3 className="text-white font-extrabold text-base sm:text-lg font-heading">Yeni Tapşırıq / Fəaliyyət Logu</h3>
+              <div className="flex items-center justify-between border-b border-[#E4E4E0] pb-4 mb-4">
+                <h3 className="text-slate-900 font-extrabold text-base sm:text-lg font-heading">Yeni Tapşırıq / Fəaliyyət Logu</h3>
                 <button 
                   type="button" 
                   onClick={() => setIsAddActivityOpen(false)} 
-                  className="w-7 h-7 rounded-lg bg-white/2 border border-white/5 flex items-center justify-center text-slate-500 hover:text-white cursor-pointer"
+                  className="w-7 h-7 rounded-lg bg-black/[0.03] border border-black/5 flex items-center justify-center text-slate-600 hover:text-slate-900 cursor-pointer"
                   aria-label="Bağla"
                 >
                   <X size={16} />
@@ -4198,7 +4199,7 @@ export default function CRMDemo() {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Fəaliyyət Tipi</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Fəaliyyət Tipi</label>
                   <div className="grid grid-cols-4 gap-2">
                     {[
                       { key: 'call', label: 'Zəng', icon: '📞' },
@@ -4213,7 +4214,7 @@ export default function CRMDemo() {
                         className={`py-2 rounded-lg border text-[10px] font-bold uppercase tracking-wide cursor-pointer transition-all ${
                           newActType === t.key 
                             ? 'bg-mor text-white border-mor shadow-md shadow-mor/20' 
-                            : 'bg-white/2 border-white/5 hover:border-slate-700 text-slate-400'
+                            : 'bg-black/[0.03] border-black/5 hover:border-slate-200 text-slate-500'
                         }`}
                       >
                         {t.icon} {t.label}
@@ -4223,23 +4224,23 @@ export default function CRMDemo() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Fəaliyyət Başlığı *</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Fəaliyyət Başlığı *</label>
                   <input 
                     type="text" 
                     placeholder="Məs. Qiymətləndirmə təklifini göndər"
                     required
                     value={newActTitle}
                     onChange={(e) => setNewActTitle(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Əlaqəli Müştəri Kontaktı</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Əlaqəli Müştəri Kontaktı</label>
                   <select 
                     value={newActContact}
                     onChange={(e) => setNewActContact(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer"
                   >
                     {contacts.map(c => (
                       <option key={c.id} value={c.name}>{c.name} ({c.company})</option>
@@ -4249,33 +4250,33 @@ export default function CRMDemo() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Tarix *</label>
+                    <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Tarix *</label>
                     <input 
                       type="date" 
                       required
                       value={newActDate}
                       onChange={(e) => setNewActDate(e.target.value)}
-                      className="w-full bg-[#0A0A0F] border border-[#25252E] p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer"
+                      className="w-full bg-[#F4F1EA] border border-[#E4E4E0] p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Saat</label>
+                    <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Saat</label>
                     <input 
                       type="time" 
                       value={newActTime}
                       onChange={(e) => setNewActTime(e.target.value)}
-                      className="w-full bg-[#0A0A0F] border border-[#25252E] p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer"
+                      className="w-full bg-[#F4F1EA] border border-[#E4E4E0] p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Məsul Rep</label>
+                    <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Məsul Rep</label>
                     <select 
                       value={newActRep}
                       onChange={(e) => setNewActRep(e.target.value)}
-                      className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
+                      className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
                     >
                       {repsList.map(r => (
                         <option key={r.id} value={r.id}>{r.name}</option>
@@ -4283,11 +4284,11 @@ export default function CRMDemo() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Prioritet</label>
+                    <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Prioritet</label>
                     <select 
                       value={newActPriority}
                       onChange={(e) => setNewActPriority(e.target.value as any)}
-                      className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
+                      className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
                     >
                       <option value="low">Aşağı (Low)</option>
                       <option value="medium">Orta (Medium)</option>
@@ -4297,19 +4298,19 @@ export default function CRMDemo() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Əlavə Təsvir / Qeydlər</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Əlavə Təsvir / Qeydlər</label>
                   <textarea 
                     rows={3} 
                     placeholder="Məs. Müqavilə detalları razılaşdırıldı..."
                     value={newActDesc}
                     onChange={(e) => setNewActDesc(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all resize-none"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all resize-none"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="border-t border-[#25252E] pt-4 mt-6 flex justify-end gap-3 shrink-0">
+            <div className="border-t border-[#E4E4E0] pt-4 mt-6 flex justify-end gap-3 shrink-0">
               <Button type="button" onClick={() => setIsAddActivityOpen(false)} variant="glass" size="sm">Ləğv Et</Button>
               <Button type="submit" variant="primary" size="sm">Planlaşdır</Button>
             </div>
@@ -4322,15 +4323,15 @@ export default function CRMDemo() {
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
           <form 
             onSubmit={handleSendEmailSim}
-            className="w-full max-w-md bg-[#16161D] border border-[#25252E] rounded-3xl p-6 flex flex-col justify-between shadow-2xl relative animate-scale-up"
+            className="w-full max-w-md bg-[#FFFFFF] border border-[#E4E4E0] rounded-3xl p-6 flex flex-col justify-between shadow-2xl relative animate-scale-up"
           >
             <div>
-              <div className="flex items-center justify-between border-b border-[#25252E] pb-4 mb-4">
-                <h3 className="text-white font-extrabold text-base sm:text-lg font-heading">E-poçt Yaz (Simulyator)</h3>
+              <div className="flex items-center justify-between border-b border-[#E4E4E0] pb-4 mb-4">
+                <h3 className="text-slate-900 font-extrabold text-base sm:text-lg font-heading">E-poçt Yaz (Simulyator)</h3>
                 <button 
                   type="button" 
                   onClick={() => setIsEmailModalOpen(false)} 
-                  className="w-7 h-7 rounded-lg bg-white/2 border border-white/5 flex items-center justify-center text-slate-500 hover:text-white cursor-pointer"
+                  className="w-7 h-7 rounded-lg bg-black/[0.03] border border-black/5 flex items-center justify-center text-slate-600 hover:text-slate-900 cursor-pointer"
                   aria-label="Bağla"
                 >
                   <X size={16} />
@@ -4339,24 +4340,24 @@ export default function CRMDemo() {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Kimə</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Kimə</label>
                   <input 
                     type="email" 
                     readOnly
                     value={emailTarget}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] p-3 rounded-xl text-slate-400 text-xs font-semibold outline-none cursor-not-allowed"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] p-3 rounded-xl text-slate-500 text-xs font-semibold outline-none cursor-not-allowed"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Şablon Seçin</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Şablon Seçin</label>
                   <select 
                     value={selectedTemplate}
                     onChange={(e) => {
                       const linkedCont = contacts.find(c => c.id === emailContactId);
                       handleTemplateChange(e.target.value, linkedCont ? linkedCont.name : 'Müştəri');
                     }}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer font-sans"
                   >
                     <option value="">Şablon yoxdur (Boş məktub)</option>
                     <option value="demo">Demo görüş sonrası</option>
@@ -4366,32 +4367,32 @@ export default function CRMDemo() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Mövzu *</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Mövzu *</label>
                   <input 
                     type="text" 
                     required
                     placeholder="Mövzu başlığı..."
                     value={emailSubject}
                     onChange={(e) => setEmailSubject(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all font-sans"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all font-sans"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Məktub Mətni *</label>
+                  <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Məktub Mətni *</label>
                   <textarea 
                     rows={6} 
                     required
                     placeholder="Məktubun mətni..."
                     value={emailBody}
                     onChange={(e) => setEmailBody(e.target.value)}
-                    className="w-full bg-[#0A0A0F] border border-[#25252E] hover:border-slate-700 focus:border-mor p-3 rounded-xl text-white text-xs font-semibold outline-none transition-all resize-none font-sans"
+                    className="w-full bg-[#F4F1EA] border border-[#E4E4E0] hover:border-slate-200 focus:border-mor p-3 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all resize-none font-sans"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="border-t border-[#25252E] pt-4 mt-6 flex justify-end gap-3 shrink-0">
+            <div className="border-t border-[#E4E4E0] pt-4 mt-6 flex justify-end gap-3 shrink-0">
               <Button type="button" onClick={() => setIsEmailModalOpen(false)} variant="glass" size="sm">Ləğv Et</Button>
               <Button type="submit" variant="primary" size="sm">Göndər</Button>
             </div>

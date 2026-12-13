@@ -58,20 +58,20 @@ export default function MarketingAutomationDemo() {
       title="Marketinq Avtomatlaşdırılması"
       description="Avtomatlaşdırılmış marketinq ssenariləri (drip campaigns) müştəri davranışlarına əsasən (sifariş, qeydiyyat, səbəti tərk etmə) avtomatik olaraq e-poçt və ya SMS-lərin göndərilməsini təmin edir. Aşağıda fərdi marketinq axınını sınaqdan keçirin və şablonları seçərək canlı mobil e-poçt önbaxışını izləyin."
       ctaText="Marketinqi Avtomatlaşdırın"
-      ctaHash="#contact"
+      ctaHash="#elaqe"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         
         {/* Left Column: Visual Flow Builder */}
-        <div className="lg:col-span-7 flex flex-col justify-between p-6 rounded-2xl bg-qara/20 border border-white/5 gap-6">
+        <div className="lg:col-span-7 flex flex-col justify-between p-6 rounded-2xl bg-white/20 border border-black/5 gap-6">
           <div>
-            <h3 className="text-white font-extrabold text-sm font-heading border-b border-white/5 pb-3 mb-6">Marketinq Ssenari Axını (Flow Chart)</h3>
+            <h3 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3 mb-6">Marketinq Ssenari Axını (Flow Chart)</h3>
             
             {/* Flow node stack with arrows */}
             <div className="space-y-6 relative flex flex-col items-center">
               {nodes.map((node, index) => {
-                const iconColor = node.active ? 'bg-mor text-white border-mor' : 'bg-slate-900 text-slate-600 border-white/5';
-                const opacity = node.active ? 'opacity-100 border-white/10' : 'opacity-50 border-white/5';
+                const iconColor = node.active ? 'bg-mor text-white border-mor' : 'bg-slate-100 text-slate-500 border-black/5';
+                const opacity = node.active ? 'opacity-100 border-black/10' : 'opacity-50 border-black/5';
                 
                 return (
                   <div key={node.id} className="w-full max-w-md relative flex flex-col items-center">
@@ -84,8 +84,8 @@ export default function MarketingAutomationDemo() {
                           {node.type === 'decision' && '❓'}
                         </div>
                         <div>
-                          <h4 className="text-white font-bold text-xs sm:text-sm leading-snug">{node.title}</h4>
-                          <p className="text-slate-500 text-[10px] sm:text-xs font-light mt-0.5">{node.details}</p>
+                          <h4 className="text-slate-900 font-bold text-xs sm:text-sm leading-snug">{node.title}</h4>
+                          <p className="text-slate-600 text-[10px] sm:text-xs font-light mt-0.5">{node.details}</p>
                         </div>
                       </div>
                       
@@ -94,7 +94,7 @@ export default function MarketingAutomationDemo() {
                         className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer border ${
                           node.active 
                             ? 'bg-mor/10 text-mor border-mor/20 hover:bg-mor/20' 
-                            : 'bg-white/2 text-slate-500 border-white/5 hover:text-white hover:border-slate-700'
+                            : 'bg-black/[0.03] text-slate-600 border-black/5 hover:text-slate-900 hover:border-slate-200'
                         }`}
                       >
                         {node.active ? 'Aktiv' : 'Deaktiv'}
@@ -113,7 +113,7 @@ export default function MarketingAutomationDemo() {
             </div>
           </div>
           
-          <div className="text-[10px] text-slate-500 font-medium text-center border-t border-white/5 pt-4 mt-6">
+          <div className="text-[10px] text-slate-600 font-medium text-center border-t border-black/5 pt-4 mt-6">
             Mərhələlərin aktivlik vəziyyətini dəyişərək ssenarini fərdiləşdirə bilərsiniz.
           </div>
         </div>
@@ -122,15 +122,15 @@ export default function MarketingAutomationDemo() {
         <div className="lg:col-span-5 flex flex-col gap-6">
           
           {/* Template Configuration Block */}
-          <div className="p-6 rounded-2xl bg-qara/30 border border-white/5 space-y-4">
-            <h3 className="text-white font-extrabold text-sm font-heading border-b border-white/5 pb-3">E-poçt Şablon Ayarları</h3>
+          <div className="p-6 rounded-2xl bg-white/30 border border-black/5 space-y-4">
+            <h3 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3">E-poçt Şablon Ayarları</h3>
             
             <div>
-              <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Şablon Seçimi</label>
+              <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Şablon Seçimi</label>
               <select
                 value={selectedTemplate}
                 onChange={(e) => handleTemplateChange(e.target.value)}
-                className="w-full bg-[#030712] border border-border-rengi/80 hover:border-slate-700 focus:border-mor p-3.5 rounded-xl text-white text-xs font-semibold outline-none transition-all cursor-pointer"
+                className="w-full bg-[#FFFFFF] border border-[#E4E4E0]/80 hover:border-slate-200 focus:border-mor p-3.5 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all cursor-pointer"
               >
                 {Object.keys(templates).map(k => (
                   <option key={k} value={k}>{templates[k].label}</option>
@@ -139,65 +139,65 @@ export default function MarketingAutomationDemo() {
             </div>
 
             <div>
-              <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Məktubun Mövzusu (Subject)</label>
+              <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Məktubun Mövzusu (Subject)</label>
               <input 
                 type="text" 
                 placeholder="Mövzu başlığı"
                 value={subjectText}
                 onChange={(e) => setSubjectText(e.target.value)}
-                className="w-full bg-[#030712] border border-border-rengi/80 hover:border-slate-700 focus:border-mor p-3.5 rounded-xl text-white text-xs font-semibold outline-none transition-all"
+                className="w-full bg-[#FFFFFF] border border-[#E4E4E0]/80 hover:border-slate-200 focus:border-mor p-3.5 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all"
               />
             </div>
 
             {selectedTemplate === 'discount' && (
               <div>
-                <label className="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Endirim Faizi</label>
+                <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Endirim Faizi</label>
                 <input 
                   type="text" 
                   value={discountPercent}
                   onChange={(e) => setDiscountPercent(e.target.value)}
-                  className="w-full bg-[#030712] border border-border-rengi/80 hover:border-slate-700 focus:border-mor p-3.5 rounded-xl text-white text-xs font-semibold outline-none transition-all"
+                  className="w-full bg-[#FFFFFF] border border-[#E4E4E0]/80 hover:border-slate-200 focus:border-mor p-3.5 rounded-xl text-slate-900 text-xs font-semibold outline-none transition-all"
                 />
               </div>
             )}
           </div>
 
           {/* Premium Mobile Phone Preview Mockup */}
-          <div className="mx-auto w-full max-w-[310px] aspect-[9/18] rounded-[40px] border-4 border-slate-800 bg-[#030712] p-3 shadow-2xl relative flex flex-col justify-between overflow-hidden">
+          <div className="mx-auto w-full max-w-[310px] aspect-[9/18] rounded-[40px] border-4 border-slate-200 bg-[#FFFFFF] p-3 shadow-2xl relative flex flex-col justify-between overflow-hidden">
             {/* Phone Speaker & Camera Notch */}
-            <div className="absolute top-2 left-1/2 -translate-x-1/2 w-28 h-4 rounded-full bg-slate-800 z-30 flex items-center justify-around px-4">
+            <div className="absolute top-2 left-1/2 -translate-x-1/2 w-28 h-4 rounded-full bg-slate-100 z-30 flex items-center justify-around px-4">
               <span className="w-1.5 h-1.5 bg-black rounded-full" />
               <span className="w-12 h-1 bg-black rounded-full" />
             </div>
 
             {/* Live Mail UI Screen */}
-            <div className="flex-grow bg-[#090f1e]/60 rounded-[30px] border border-white/5 p-4 pt-8 flex flex-col gap-4 overflow-y-auto custom-scrollbar relative">
+            <div className="flex-grow bg-[#FFFFFF]/60 rounded-[30px] border border-black/5 p-4 pt-8 flex flex-col gap-4 overflow-y-auto custom-scrollbar relative">
               {/* Mail Header */}
-              <div className="border-b border-white/5 pb-2 text-[10px]">
-                <div className="text-slate-500 font-bold">Kimdən: <span className="text-slate-300 font-light">info@votagency.az</span></div>
-                <div className="text-slate-500 font-bold mt-1">Mövzu: <span className="text-mor font-bold">{subjectText}</span></div>
+              <div className="border-b border-black/5 pb-2 text-[10px]">
+                <div className="text-slate-600 font-bold">Kimdən: <span className="text-slate-600 font-light">info@votagency.az</span></div>
+                <div className="text-slate-600 font-bold mt-1">Mövzu: <span className="text-mor font-bold">{subjectText}</span></div>
               </div>
 
               {/* Mail Body Container */}
-              <div className="p-4 rounded-2xl bg-[#030712] border border-white/5 flex flex-col gap-3">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-black/5 flex flex-col gap-3">
                 {/* Logo representation inside mail */}
                 <div className="flex items-center gap-1.5 justify-center mb-1">
                   <svg className="w-4 h-4 text-mor" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
-                  <span className="text-white text-xs font-black font-heading">VOT <span className="text-mor">Agency</span></span>
+                  <span className="text-slate-900 text-xs font-black font-heading">VOT <span className="text-mor">Agency</span></span>
                 </div>
 
-                <h4 className="text-white font-extrabold text-xs text-center border-t border-white/5 pt-3 leading-snug">
+                <h4 className="text-slate-900 font-extrabold text-xs text-center border-t border-black/5 pt-3 leading-snug">
                   {templates[selectedTemplate].title}
                 </h4>
 
-                <p className="text-slate-400 text-[10px] leading-relaxed text-center font-light">
+                <p className="text-slate-500 text-[10px] leading-relaxed text-center font-light">
                   {templates[selectedTemplate].body}
                 </p>
 
                 {selectedTemplate === 'discount' && (
-                  <div className="p-2.5 rounded-xl border border-dashed border-emerald-500/30 bg-emerald-500/5 text-center text-emerald-400 text-xs font-black my-2">
+                  <div className="p-2.5 rounded-xl border border-dashed border-emerald-500/30 bg-emerald-500/5 text-center text-emerald-600 text-xs font-black my-2">
                     KOD: VOT_PRO_{discountPercent.replace('%', '')} ({discountPercent} ENDİRİM)
                   </div>
                 )}

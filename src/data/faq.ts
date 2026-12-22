@@ -33,7 +33,7 @@ export const homeFaqItems: FaqItem[] = [
     kateqoriya: 'Video & Reels',
     sual: 'Yalnız Bakıda, yoxsa bölgələrdə də Reels və video çəkilişi edirsiniz?',
     cavab:
-      'Bakı (Baku White City mərkəzimiz) ilə yanaşı Sumqayıt, Xırdalan, Gəncə, Şəki və Azərbaycanın digər bölgələrində də 4K mobiloqrafiya, Reels və tanıtım videosu çəkilişləri həyata keçiririk.',
+      'Bakı (ofisimiz Gənclikdədir) ilə yanaşı Sumqayıt, Xırdalan, Gəncə, Şəki və Azərbaycanın digər bölgələrində də 4K mobiloqrafiya, Reels və tanıtım videosu çəkilişləri həyata keçiririk.',
   },
   {
     kateqoriya: 'Başlanğıc',

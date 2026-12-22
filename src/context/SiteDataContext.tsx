@@ -61,7 +61,7 @@ const DEFAULT_SETTINGS: SiteSettings = {
   phoneRaw: '+994705448001',
   whatsappDigits: '994705448001',
   email: 'info@votagency.info.az',
-  address: 'Baku White City, Bakı, Azərbaycan',
+  address: 'Fətəli Xan Xoyski prospekti 108, Bakı (Gənclik metrosu yaxınlığı)',
   workingHours: 'B.e – Şənbə, 09:00 – 19:00',
   instagramUrl: 'https://www.instagram.com/votagency_',
   navbarBadge: 'yeni layihələr qəbul olunur',

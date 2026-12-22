@@ -117,7 +117,7 @@ export default function Home() {
             {gorunen.map((x, i) => (
               <article className="v-skart" key={x.ad} style={{ animationDelay: `${i * 60}ms` }}>
                 <Link to={x.demo} className="v-sshot" tabIndex={-1} aria-hidden="true">
-                  <img src={x.sekil} alt="" decoding="async" />
+                  <img src={x.sekil} alt={`${x.ad}: canlı demo ekranı`} decoding="async" />
                 </Link>
                 <div className="v-sbody">
                   <span className="v-snum">{String(sistemler.indexOf(x) + 1).padStart(2, '0')}/{sistemler.length}</span>

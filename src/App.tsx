@@ -4,11 +4,12 @@ import { Routes, Route, useLocation } from 'react-router'
 import { SiteDataProvider } from './context/SiteDataContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-import Home from './pages/Home'
+import Home from './pages/SeherHome'
 import NotFound from './pages/NotFound'
 import XidmetSehifesi from './pages/XidmetSehifesi'
 import RehberSehifesi from './pages/RehberSehifesi'
 import IslerSehifesi from './pages/IslerSehifesi'
+import MexfilikSehifesi from './pages/MexfilikSehifesi'
 import { seoXidmetler } from './data/seoXidmetler'
 import { rehberler } from './data/rehberler'
 import FloatingContact from './components/ui/FloatingContact'
@@ -31,7 +32,8 @@ export interface DemoComponentMap {
 }
 
 // Client build-də 10 demo və Admin Panel yalnız açıldıqda yüklənir → Ana səhifə və SEO səhifələrində maksimum LCP/PageSpeed.
-const AdminPanel = lazy(() => import('./pages/admin/AdminPanel'))
+// Panel yalnız lokal işləyəndə açılır: parolu brauzerdə yoxlanır, ona görə yayımlanan sayta düşmür.
+const AdminPanel = import.meta.env.DEV ? lazy(() => import('./pages/admin/AdminPanel')) : NotFound
 
 const clientDemos: DemoComponentMap = {
   WebsiteBuilderShowcase: lazy(() => import('./pages/demos/website-builder/WebsiteBuilderShowcase')),
@@ -59,7 +61,7 @@ function RouteFallback() {
 
 function AppShell({ demos }: { demos: DemoComponentMap }) {
   const location = useLocation()
-  const isCrmDemo = location.pathname.startsWith('/demo') || location.pathname === '/' || [...seoXidmetler, ...rehberler, { slug: 'gorduyumuz-isler' }].some((x) => location.pathname === `/${x.slug}`)
+  const isCrmDemo = location.pathname.startsWith('/demo') || location.pathname === '/' || [...seoXidmetler, ...rehberler, { slug: 'gorduyumuz-isler' }, { slug: 'mexfilik' }].some((x) => location.pathname === `/${x.slug}`)
   const isAdminRoute = location.pathname.startsWith('/admin')
   const hidePublicChrome = isCrmDemo || isAdminRoute
 
@@ -114,6 +116,7 @@ function AppShell({ demos }: { demos: DemoComponentMap }) {
               <Route key={r.slug} path={`/${r.slug}`} element={<RehberSehifesi r={r} />} />
             ))}
             <Route path="/gorduyumuz-isler" element={<IslerSehifesi />} />
+            <Route path="/mexfilik" element={<MexfilikSehifesi />} />
 
             {/* Service Demo Routes */}
             <Route path="/demo/website-builder" element={<WebsiteBuilderShowcase />} />

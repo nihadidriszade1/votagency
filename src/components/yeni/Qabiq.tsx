@@ -5,6 +5,7 @@ import { saheler, xidmetler, waLink, TELEFON, EMAIL, INSTAGRAM, UNVAN, IS_SAATI 
 
 export const TEL_GOSTER = '070 544 80 01'
 export const TEL_URL = `tel:+994${TELEFON.slice(1)}`
+import { Fiqur } from './Fiqur'
 import '../../yeni.css'
 
 // Yeni dizaynın ortaq qabığı: menyu, footer, sürətli əlaqə düymələri.
@@ -114,6 +115,7 @@ export function YeniFooter({ ev = false }: { ev?: boolean }) {
       </div>
       <div className="v-wrap v-falt">
         <span>© {new Date().getFullYear()} VOT Agency. Bütün hüquqlar qorunur. Bakı, Azərbaycan.</span>
+        <Link to="/mexfilik">Məxfilik</Link>
       </div>
     </footer>
   )
@@ -127,4 +129,14 @@ export function YeniFloat() {
       <a className="v-float--wa" href={waLink('Salam, VOT!')} target="_blank" rel="noopener" aria-label="WhatsApp-da yazın"><IkonWA /></a>
     </div>
   )
+}
+
+// Hər daxili səhifənin öz personajı (ana səhifədəki ustalar və köməkçilər)
+const PERS: Record<string, string> = {
+  'smm-xidmeti': 'tovuz', 'video-cekilis': 'pisik', 'reklam-xidmeti': 'tulku', 'seo-xidmeti': 'it', 'veb-sayt-hazirlanmasi': 'qunduz', 'tanitim-videosu': 'pisik', 'crm-sistemi': 'crm', 'ai-avtomatlasdirma': 'ai',
+  'erp-sistemi': 'erp', 'anbar-proqrami': 'anbar', 'qr-menyu': 'aspaz', 'restoran-ucun-proqram': 'aspaz', 'otel-ucun-proqram': 'otel', 'klinika-ucun-crm': 'hekim', 'tedris-merkezi-ucun-proqram': 'muellim', 'zavod-ucun-erp': 'muhendis',
+  'reqemsal-agentlik': 'ahtapot', 'bakida-smm-agentliyi-nece-secilir': 'tovuz', 'biznese-crm-lazimdirmi': 'crm', 'biznesi-reqemsallasdirmaq': 'sistem', 'crm-erp-anbar-ferqi': 'erp', 'whatsapp-instagram-catbot-nece-qurulur': 'tutuqusu', 'gorduyumuz-isler': 'buqelemun',
+}
+export function Personaj({ slug }: { slug: string }) {
+  return PERS[slug] ? <div className="v-pers" data-fiqur aria-hidden="true"><Fiqur n={PERS[slug]} /></div> : null
 }

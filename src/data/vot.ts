@@ -152,26 +152,32 @@ export const musteriler = [
 export const elaveMusteriler: string[] = []
 
 // Yığdığımız saytlar
-export const saytlar = [
-  { ad: 'Sibtal' },
-  { ad: 'Wave Solutions' },
-  { ad: 'Decoria', url: 'https://decoria.az' },
-  { ad: 'Güllərim', url: 'https://gullerim.az' },
+export type Sayt = { ad: string; ne: string; sekil: string; url?: string }
+export const saytlar: Sayt[] = [
+  { ad: 'Samor.az', ne: 'Suşi restoranı: menyu və onlayn sifariş', sekil: '/isler/sayt/samor.webp', url: 'https://www.samor.az' },
+  { ad: 'Saner Plaza', ne: 'Biznes mərkəzinin korporativ saytı', sekil: '/isler/sayt/saner.webp', url: 'https://www.sanerplaza.com' },
+  { ad: 'Formachi', ne: 'Futbol formaları mağazası', sekil: '/isler/sayt/formachi.webp', url: 'https://formachi.com' },
+  { ad: 'Nexus Mind', ne: 'Onlayn psixoloq konsultasiyası platforması', sekil: '/isler/sayt/nexus.webp', url: 'https://www.nexusmind.az' },
+  { ad: 'Decoria', ne: 'Dekor və interyer məhsulları mağazası', sekil: '/isler/sayt/decoria.webp', url: 'https://decoria.az' },
+  { ad: 'Güllərim', ne: 'Gül, bitki və ağac mağazası', sekil: '/isler/sayt/gullerim.webp', url: 'https://gullerim.az' },
+  { ad: 'Monc Agency', ne: 'Rəqəmsal agentliyin saytı', sekil: '/isler/sayt/monc.webp', url: 'https://monc-agency.vercel.app' },
+  { ad: 'Lumera', ne: 'Butik üçün onlayn mağaza', sekil: '/isler/sayt/lumera.webp' },
+  { ad: 'Karagöz.az', ne: 'Kafe saytı', sekil: '/isler/sayt/karagoz.webp' },
 ]
 
-export type Is = { src: string; poster: string; musteri: string; ne: string; uf?: boolean }
+export type Is = { src: string; poster: string; musteri: string; ne: string; uf?: boolean; genis?: boolean }
 
 // SMM və video işləri (public/isler)
 export const smmIsler: Is[] = [
-  { src: '/isler/talant-qisa-film.mp4', poster: '/isler/talant-qisa-film.jpg', musteri: 'Talant Tədris Mərkəzi', ne: 'Qısa metrajlı tanıtım filmi', uf: true },
-  { src: '/isler/baloglan.mp4', poster: '/isler/baloglan.jpg', musteri: 'Baloğlan Şadlıq Sarayı', ne: 'Məkan turu, Reels' },
+  { src: '/isler/baloglan.mp4', poster: '/isler/baloglan-2.jpg', musteri: 'Baloğlan Şadlıq Sarayı', ne: 'Məkan turu, Reels', genis: true },
   { src: '/isler/kolya.mp4', poster: '/isler/kolya.jpg', musteri: 'KOLYA', ne: 'Zinət brendi, reklam videosu' },
+  { src: '/isler/talant-qisa-film.mp4', poster: '/isler/talant-qisa-film.jpg', musteri: 'Talant Tədris Mərkəzi', ne: 'Qısa metrajlı tanıtım filmi', uf: true },
+  { src: '/isler/codementor.mp4', poster: '/isler/codementor-2.jpg', musteri: 'Codementor', ne: 'Xidmət tanıtımı, motion' },
   { src: '/isler/talant-pese-kurslari.mp4', poster: '/isler/talant-pese-kurslari.jpg', musteri: 'Talant Tədris Mərkəzi', ne: 'Peşə kursları tanıtımı' },
-  { src: '/isler/codementor.mp4', poster: '/isler/codementor.jpg', musteri: 'Codementor', ne: 'Xidmət tanıtımı, motion' },
   { src: '/isler/tecrube-proqrami.mp4', poster: '/isler/tecrube-proqrami.jpg', musteri: 'Tədris proqramı', ne: '8–15 yaşlı uşaqlar üçün tanıtım' },
   { src: '/isler/video-1024.mp4', poster: '/isler/video-1024.jpg', musteri: 'VOT', ne: 'SMM xidmətimizin tanıtımı' },
-  { src: '/isler/sesli.mp4', poster: '/isler/sesli.jpg', musteri: 'Reels', ne: 'Qısa reklam çarxı' },
-  { src: '/isler/tanitim-2.mp4', poster: '/isler/tanitim-2.jpg', musteri: 'Sosial media', ne: 'Aparıcı ilə tanıtım videosu' },
+  { src: '/isler/sesli.mp4', poster: '/isler/sesli.jpg', musteri: 'Qısa reklam çarxı', ne: 'Reels' },
+  { src: '/isler/tanitim-2.mp4', poster: '/isler/tanitim-2.jpg', musteri: 'Aparıcı ilə tanıtım', ne: 'Sosial media videosu' },
 ]
 
 // Bütün video işlərimiz (xidmət səhifələrində hamısı göstərilir). Son 4-ü Nihadın reposundakı public/portfel-dəndir.
@@ -192,7 +198,7 @@ export const komanda: Uzv[] = [
   { ad: 'Vüsalə Əliyeva', vezife: 'Marketoloq, targetoloq', sahe: 'Meta reklam, hədəf kütlə, analitika' },
   { ad: 'Səbinə Nəbiyeva', vezife: 'Satış meneceri, model', sahe: 'Müştəri ilə ilk görüş, çəkilişlər' },
   { ad: 'Turqut Mustafayev', vezife: 'Kameraman', sahe: 'Çəkiliş, işıq, Reels kadrları' },
-  { ad: 'Səma Şıxıyeva', vezife: 'Aparıcı, model', sahe: 'Kamera qarşısı, tanıtım videoları' },
+  { ad: 'Səma Şəldiyeva', vezife: 'Aparıcı, model', sahe: 'Kamera qarşısı, tanıtım videoları' },
   { ad: 'Rəhimə Rəhimova', vezife: 'Aparıcı, influenser', sahe: 'Kamera qarşısı, sosial media' },
 ]
 
@@ -202,3 +208,6 @@ export const proses = [
   { ad: 'Qurulum', izah: 'Sistemi sizin işinizə uyğun qururuq, köhnə məlumatı köçürürük.' },
   { ad: 'Təlim və dəstək', izah: 'Komandanızı öyrədirik, sonra da yanınızda qalırıq.' },
 ]
+
+// Müştəri rəyləri: yalnız müştərinin özünün yazdığı və icazə verdiyi rəy əlavə olunur. Boş qaldıqca saytda bölmə görünmür.
+export const reyler: { ad: string; sirket: string; rey: string }[] = []

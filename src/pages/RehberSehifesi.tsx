@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
-import { YeniNav, YeniFooter, YeniFloat } from '../components/yeni/Qabiq'
+import { YeniNav, YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
 import { waLink } from '../data/vot'
 import { type Rehber } from '../data/rehberler'
 import { usePageSeo, SITE_URL } from '../hooks/usePageSeo'
@@ -24,7 +24,7 @@ function schema(r: Rehber) {
       url,
       mainEntityOfPage: url,
       inLanguage: 'az',
-      image: `${SITE_URL}/og-image.jpg`,
+      image: `${SITE_URL}/og-seher.jpg`,
       datePublished: '2026-12-23',
       dateModified: r.tarix,
       author: { '@type': 'Organization', '@id': `${SITE_URL}/#agency`, name: 'VOT Agency', url: `${SITE_URL}/` },
@@ -74,6 +74,7 @@ export default function RehberSehifesi({ r }: { r: Rehber }) {
                 <a className="v-btn v-btn--s" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp-da soruşun</a>
               </div>
               <p className="v-rtarix">VOT Agency · <time dateTime={r.tarix}>{tarixYaz(r.tarix)}</time></p>
+              <Personaj slug={r.slug} />
             </div>
           </header>
 

@@ -79,7 +79,7 @@ const DEFAULT_SETTINGS: SiteSettings = {
   ],
 }
 
-const DEFAULT_LEADS: LeadItem[] = [
+const DEFAULT_LEADS: LeadItem[] = !import.meta.env.DEV ? [] : [
   {
     id: 'lead-seed-1',
     name: 'Kamran Məmmədov',
@@ -121,13 +121,11 @@ const DEFAULT_LEADS: LeadItem[] = [
 const DEFAULT_STORE: SiteStoreData = {
   settings: DEFAULT_SETTINGS,
   seoServices: defaultSeoXidmetler,
-  testimonials: defaultTestimonials,
+  testimonials: import.meta.env.DEV ? defaultTestimonials : [],
   faqs: defaultFaqItems,
+  // Nümunə məlumat və giriş yalnız lokal işləyəndə var; yayımlanan sayta düşmür
   leads: DEFAULT_LEADS,
-  adminAuth: {
-    email: 'admin@votagency.az',
-    password: 'vot2026',
-  },
+  adminAuth: import.meta.env.DEV ? { email: 'admin@votagency.az', password: 'vot2026' } : { email: '', password: '' },
 }
 
 interface SiteDataContextValue {

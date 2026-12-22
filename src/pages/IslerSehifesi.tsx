@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
-import { YeniNav, YeniFooter, YeniFloat } from '../components/yeni/Qabiq'
+import { YeniNav, YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
 import { waLink } from '../data/vot'
 import { numuneler } from '../data/rehberler'
 import { ISLER_SEO } from '../data/islerSeo'
@@ -52,6 +52,7 @@ export default function IslerSehifesi() {
             </nav>
             <h1 className="v-h1">Gördüyümüz işlər</h1>
             <p className="v-lead">Hər işdə tapşırıq, etdiyimiz iş və təhvil verdiyimiz nəticə. Videoya səsli baxın, saytları açıb özünüz yoxlayın.</p>
+              <Personaj slug={'gorduyumuz-isler'} />
           </div>
         </section>
         <section className="v-sec" aria-label="Nümunələr">

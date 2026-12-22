@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(kok, 'dist')
 const SAYT = 'https://www.votagency.info.az'
-const { render, seoXidmetler, musteriler, rehberler, ISLER_SEO, EMAIL } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
+const { render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, EMAIL } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
 const sablon = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8')
 
 const demo = (slug, ad, tesvir, keywords) => ({
@@ -38,6 +38,7 @@ const SEHIFELER = [
     lastmod: r.tarix,
   })),
   { url: ISLER_SEO.path, title: ISLER_SEO.title, desc: ISLER_SEO.description, keywords: ISLER_SEO.keywords, prio: '0.8', freq: 'monthly' },
+  { url: MEXFILIK_SEO.path, title: MEXFILIK_SEO.title, desc: MEXFILIK_SEO.description, keywords: MEXFILIK_SEO.keywords, prio: '0.2', freq: 'yearly' },
   demo(
     'website-builder',
     'Vebsayt hazırlanması',

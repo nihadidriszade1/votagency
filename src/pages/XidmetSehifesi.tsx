@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { YeniNav, YeniFooter, YeniFloat } from '../components/yeni/Qabiq'
+import { YeniNav, YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
 import { butunIsler, sistemler, saheler, waLink } from '../data/vot'
 import { type SeoXidmet } from '../data/seoXidmetler'
 import { rehberler } from '../data/rehberler'
@@ -92,6 +92,7 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
               <a className="v-btn v-btn--p" href={whatsappLink} target="_blank" rel="noopener noreferrer">WhatsApp-da yazın</a>
               <a className="v-btn v-btn--s" href="/#elaqe">Pulsuz görüş təyin edin</a>
             </div>
+              <Personaj slug={x.slug} />
             <dl className="v-gost">
               {x.gostericiler.map((g) => (
                 <div key={g.etiket}><dt>{g.etiket}</dt><dd>{g.deyer}</dd></div>

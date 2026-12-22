@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(kok, 'dist')
 const SAYT = 'https://www.votagency.info.az'
-const { render, seoXidmetler, musteriler } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
+const { render, seoXidmetler, musteriler, rehberler, ISLER_SEO, EMAIL } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
 const sablon = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8')
 
 const demo = (slug, ad, tesvir, keywords) => ({
@@ -28,6 +28,16 @@ const SEHIFELER = [
     prio: '0.9',
     freq: 'weekly',
   })),
+  ...rehberler.map((r) => ({
+    url: `/${r.slug}`,
+    title: r.title,
+    desc: r.description,
+    keywords: `${r.acarSozler.join(', ')}, VOT Agency, Bakı, Azərbaycan`,
+    prio: '0.8',
+    freq: 'monthly',
+    lastmod: r.tarix,
+  })),
+  { url: ISLER_SEO.path, title: ISLER_SEO.title, desc: ISLER_SEO.description, keywords: ISLER_SEO.keywords, prio: '0.8', freq: 'monthly' },
   demo(
     'website-builder',
     'Vebsayt hazırlanması',
@@ -138,7 +148,7 @@ for (const s of SEHIFELER) {
 const bugun = new Date().toISOString().slice(0, 10)
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SEHIFELER.map(
   (s) =>
-    `  <url>\n    <loc>${SAYT}${s.url}</loc>\n    <lastmod>${bugun}</lastmod>\n    <changefreq>${s.freq ?? 'monthly'}</changefreq>\n    <priority>${s.prio ?? '0.6'}</priority>\n  </url>`,
+    `  <url>\n    <loc>${SAYT}${s.url}</loc>\n    <lastmod>${s.lastmod ?? bugun}</lastmod>\n    <changefreq>${s.freq ?? 'monthly'}</changefreq>\n    <priority>${s.prio ?? '0.6'}</priority>\n  </url>`,
 ).join('\n')}\n</urlset>\n`
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), xml)
 console.log('✓ sitemap.xml', SEHIFELER.length, 'səhifə')
@@ -152,9 +162,9 @@ console.log('✓ sitemap.xml', SEHIFELER.length, 'səhifə')
   const musteriAdlari = musteriler.join(', ')
   const llms = `# VOT Agency
 
-> VOT Agency Bakıda (Azərbaycan) fəaliyyət göstərən rəqəmsal agentlikdir. Bizneslər üçün CRM, ERP, anbar proqramı, AI çatbot (WhatsApp, Instagram, sayt), veb-sayt və onlayn mağaza qurur; eyni komanda SMM, Reels və tanıtım videosu çəkilişi, target reklam və SEO xidməti göstərir. Restoran, klinika, otel, tədris mərkəzi və zavodlar üçün sahəyə uyğun sistemlər hazırlayır. Saytda 10 sistemin canlı demosu var.
+> VOT Agency Bakıda (Azərbaycan) yerləşən, bizneslər üçün A-dan Z-yə rəqəmsal sistemlər quran agentlikdir: AI avtomatlaşdırma və çatbot (WhatsApp, Instagram, sayt), CRM, ERP, anbar və mühasibatlıq proqramı, onlayn rezervasiya, QR menyu, analitika paneli, veb-sayt və onlayn mağaza. Eyni komanda SMM, Reels və tanıtım videosu çəkilişi, target reklam və SEO xidməti göstərir. Restoran, klinika, otel, tədris mərkəzi, zavod və mağazalar üçün sahəyə uyğun sistemlər hazırlayır. Saytda 10 sistemin canlı demosu var.
 
-Əlaqə: telefon və WhatsApp +994 70 544 80 01, e-poçt info@votagency.az, Instagram https://www.instagram.com/votagency_, ünvan Baku White City, Bakı. İş saatı: bazar ertəsi – şənbə, 09:00–19:00. Dillər: Azərbaycan, rus. Xidmət ərazisi: Bakı və bütün Azərbaycan.
+Əlaqə: telefon və WhatsApp +994 70 544 80 01, e-poçt ${EMAIL}, Instagram https://www.instagram.com/votagency_, ünvan Baku White City, Bakı. İş saatı: bazar ertəsi – şənbə, 09:00–19:00. Dillər: Azərbaycan, rus. Xidmət ərazisi: Bakı və bütün Azərbaycan.
 Qiymətlər saytda göstərilmir: hər layihə biznesin ehtiyacına görə görüşdə müəyyən olunur.
 
 ## Xidmətlər
@@ -163,17 +173,21 @@ ${xidmet.map(sətir).join('\n')}
 ## Sahələr üzrə həllər
 ${sahe.map(sətir).join('\n')}
 
+## Suallara cavablar
+${rehberler.map((r) => `- [${r.h1}](${SAYT}/${r.slug}): ${r.cavab}`).join('\n')}
+
 ## Canlı demolar
 ${demolar.join('\n')}
 
 ## Nümunə işlər
+- [Gördüyümüz işlər](${SAYT}${ISLER_SEO.path}): ${ISLER_SEO.description}
 - Prisma: tədris mərkəzləri üçün idarəetmə platforması (qəbul, davamiyyət, imtahan, ödəniş, sertifikat)
 - TƏHVİL: zavodlar üçün ağıllı növbə təhvili sistemi (Sənaye 4.0 hakatonu)
 - Yığdığımız saytlar: Sibtal, Wave Solutions, Decoria (decoria.az), Güllərim (gullerim.az)
 - Müştərilər: ${musteriAdlari}
 
 ## Кратко на русском
-VOT Agency — digital-агентство в Баку: CRM, ERP, складской учет, AI-чат-боты для WhatsApp и Instagram, сайты и интернет-магазины, SMM, съемка Reels, таргетированная реклама и SEO. Решения для ресторанов, клиник, отелей, учебных центров и производств. Телефон и WhatsApp: +994 70 544 80 01.
+VOT Agency — digital-агентство полного цикла в Баку: AI-автоматизация, CRM, ERP, складской учет, QR-меню, чат-боты для WhatsApp и Instagram, сайты и интернет-магазины, SMM, съемка Reels, таргетированная реклама и SEO. Решения для ресторанов, клиник, отелей, учебных центров и производств. Телефон и WhatsApp: +994 70 544 80 01.
 `
   fs.writeFileSync(path.join(dist, 'llms.txt'), llms)
   console.log('✓ llms.txt')

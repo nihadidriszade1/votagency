@@ -40,4 +40,6 @@ export function render(url: string) {
     </StrictMode>,
   )
 }
-export { musteriler } from './data/vot'
+export { musteriler, EMAIL } from './data/vot'
+export { rehberler } from './data/rehberler'
+export { ISLER_SEO } from './data/islerSeo'

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { rehberler } from '../../data/rehberler'
 import { saheler, xidmetler, waLink, TELEFON, EMAIL, INSTAGRAM, UNVAN, IS_SAATI } from '../../data/vot'
 
 export const TEL_GOSTER = '070 544 80 01'
@@ -78,7 +79,7 @@ export function YeniFooter({ ev = false }: { ev?: boolean }) {
       <div className="v-wrap v-fgrid">
         <div>
           <Loqo acik />
-          <p className="v-fdesc">Bakıda SMM, Reels çəkilişi, target reklam, veb-sayt, CRM, ERP və AI avtomatlaşdırma: hamısı bir komandada.</p>
+          <p className="v-fdesc">A-dan Z-yə rəqəmsal agentlik: AI avtomatlaşdırma, CRM, ERP, anbar, QR menyu, veb-sayt, SMM və reklam bir komandada.</p>
           <p className="v-fslogan">Visual. Optimization. Targeting.</p>
         </div>
         <nav aria-label="Keçidlər">
@@ -93,6 +94,11 @@ export function YeniFooter({ ev = false }: { ev?: boolean }) {
           {xidmetler.map((x) => <Link key={x.ad} to={x.link}>{x.ad}</Link>)}
           <Link to="/erp-sistemi">ERP sistemi</Link>
           <Link to="/anbar-proqrami">Anbar proqramı</Link>
+          <Link to="/qr-menyu">QR menyu</Link>
+          <Link to="/reqemsal-agentlik">Bütün sistemlər</Link>
+          <h3 style={{ marginTop: 20 }}>Məsləhətlər</h3>
+          <Link to="/gorduyumuz-isler">Gördüyümüz işlər</Link>
+          {rehberler.map((r) => <Link key={r.slug} to={`/${r.slug}`}>{r.ad}</Link>)}
         </nav>
         <div className="v-fcon">
           <h3>Əlaqə</h3>

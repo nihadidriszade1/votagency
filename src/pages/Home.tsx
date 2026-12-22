@@ -50,7 +50,7 @@ export default function Home() {
         <div className="v-wrap">
           <div>
             <h1>Biznesinizi <em>bir sistemdən</em> idarə edin.</h1>
-            <p>Bakıda CRM, ERP, AI çatbot, sayt və SMM: hamısını bir komanda qurur, öyrədir və dəstək verir.</p>
+            <p>A-dan Z-yə rəqəmsal agentlik: AI avtomatlaşdırma, CRM, ERP, QR, sayt və SMM. Hamısını bir komanda qurur, öyrədir və dəstək verir.</p>
             <div className="v-cta">
               <a className="v-btn v-btn--p" href="#elaqe">Pulsuz demo sifariş et</a>
               <a className="v-btn v-btn--s" href={waLink('Salam, VOT! Sistemləriniz haqqında məlumat almaq istəyirəm.')} target="_blank" rel="noopener">WhatsApp-da yazın</a>
@@ -231,6 +231,7 @@ export default function Home() {
             {saytlar.map((x) => x.url
               ? <a key={x.ad} href={x.url} target="_blank" rel="noopener">{x.ad}</a>
               : <span key={x.ad}>{x.ad}</span>)}
+            <Link to="/gorduyumuz-isler">Bütün işlər</Link>
           </div>
         </div>
       </section>

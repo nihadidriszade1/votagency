@@ -452,3 +452,51 @@
 .v-xrubox { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--cyan); border-radius: 16px; padding: 28px 32px; display: grid; gap: 12px; max-width: 860px; }
 .v-xrubox span { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 .vy .v-xrubox p { font-size: 17px; color: var(--ink); }
+
+/* Suallara cavab səhifələri (RehberSehifesi) */
+.vy .v-rh1 { max-width: 18ch; font-size: clamp(38px, 5.2vw, 68px); line-height: 1.02; }
+.vy .v-xhero .v-rcavab { max-width: 66ch; color: #E9E5F5; font-size: 20px; line-height: 1.55; }
+.vy .v-rtarix { color: #8A839F; font-size: 14px; margin-top: 32px; }
+.v-rmetn { display: grid; gap: 72px; }
+.v-rmetn > section { display: grid; gap: 20px; max-width: 860px; }
+.v-rmetn h2 { font-size: clamp(27px, 3.2vw, 38px); line-height: 1.1; text-wrap: balance; }
+.vy .v-rmetn p { font-size: 17.5px; line-height: 1.65; color: var(--ink); max-width: 68ch; }
+.v-rmetn h3 { font-size: 19px; line-height: 1.3; }
+.vy .v-rsiyahi { list-style: none; padding: 0; margin: 4px 0 0; border-top: 1px solid var(--ink); }
+.v-rsiyahi li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px 32px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.vy .v-rsiyahi p, .vy .v-rfaq p { font-size: 16.5px; color: var(--muted); }
+.v-rcedvel { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.v-rcedvel table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.v-rcedvel th, .v-rcedvel td { text-align: left; vertical-align: top; padding: 16px 18px; border-bottom: 1px solid var(--line); min-width: 150px; }
+.v-rcedvel thead th { color: var(--acc); font-weight: 700; }
+.v-rcedvel tbody th { font-weight: 700; color: var(--ink); }
+.v-rcedvel tbody tr:last-child > * { border-bottom: 0; }
+.v-rfaq { display: grid; gap: 28px; }
+.v-rfaq div { display: grid; gap: 8px; }
+
+/* Gördüyümüz işlər */
+.v-nlar { display: grid; gap: 88px; }
+.v-nu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 64px; align-items: start; }
+.v-nu + .v-nu { border-top: 1px solid var(--line); padding-top: 88px; }
+.vy .v-nov { color: var(--acc); font-weight: 700; margin-top: 12px; }
+.v-nu dl { margin: 32px 0 0; display: grid; gap: 22px; }
+.v-nu dl > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; }
+.v-nu dt { font-weight: 700; color: var(--ink); }
+.v-nu dd { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.55; }
+.vy .v-nu ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; list-style: disc; }
+.v-nu dd a { color: var(--acc); font-weight: 700; }
+.v-nu video { width: 100%; max-width: 320px; justify-self: end; aspect-ratio: 9 / 16; object-fit: cover; background: #000; border-radius: 18px; }
+.v-nu video.uf { max-width: 420px; aspect-ratio: 16 / 9; }
+@media (max-width: 960px) {
+  .v-nu { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .v-nu video { justify-self: start; }
+  .v-nlar { gap: 64px; }
+  .v-nu + .v-nu { padding-top: 64px; }
+}
+@media (max-width: 560px) {
+  .v-rmetn { gap: 56px; }
+  .v-rsiyahi li, .v-nu dl > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .vy .v-xhero .v-rcavab { font-size: 18px; }
+  .v-rcedvel table { font-size: 14.5px; }
+  .v-rcedvel th, .v-rcedvel td { min-width: 104px; padding: 12px; }
+}

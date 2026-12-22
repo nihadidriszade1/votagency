@@ -3,7 +3,7 @@
 
 export const WHATSAPP = '994705448001'
 export const TELEFON = '0705448001'
-export const EMAIL = 'info@votagency.az'
+export const EMAIL = 'info@votagency.info.az'
 export const INSTAGRAM = 'https://www.instagram.com/votagency_'
 export const UNVAN = 'Baku White City, Bakı, Azərbaycan'
 export const IS_SAATI = 'B.e – Şənbə, 09:00 – 19:00'

@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { YeniNav, YeniFooter, YeniFloat } from '../components/yeni/Qabiq'
 import { butunIsler, sistemler, saheler, waLink } from '../data/vot'
 import { type SeoXidmet } from '../data/seoXidmetler'
+import { rehberler } from '../data/rehberler'
 import { usePageSeo, SITE_URL } from '../hooks/usePageSeo'
 import { useSiteData } from '../context/SiteDataContext'
 
@@ -65,6 +66,7 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
     setFaqAciq(0)
   }, [x.slug])
 
+  const rehber = rehberler.filter((r) => r.bagli.some((b) => b.link === `/${x.slug}`))
   const diger = data.seoServices.filter((d) => d.slug !== x.slug)
   const whatsappLink = waLink(`Salam, VOT! "${x.ad}" xidməti haqqında məlumat almaq istəyirəm.`)
   const sahe = x.sahe !== undefined ? saheler[x.sahe] : undefined
@@ -247,6 +249,18 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
             </div>
           </div>
         </section>
+
+        {/* Bu mövzuda məsləhətlər */}
+        {rehber.length > 0 && (
+          <nav className="v-sec v-xdiger" aria-label="Bu mövzuda məsləhətlər" style={{ paddingBottom: 0 }}>
+            <div className="v-wrap">
+              <h2 className="v-h2">Qərardan əvvəl oxuyun</h2>
+              <ul>
+                {rehber.map((r) => <li key={r.slug}><Link to={`/${r.slug}`}>{r.ad} <i aria-hidden="true">→</i></Link></li>)}
+              </ul>
+            </div>
+          </nav>
+        )}
 
         {/* Digər xidmətlər */}
         <nav className="v-sec v-xdiger" aria-label="Digər xidmətlər">

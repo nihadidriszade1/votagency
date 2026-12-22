@@ -60,7 +60,7 @@ const DEFAULT_SETTINGS: SiteSettings = {
   phoneDisplay: '070 544 80 01',
   phoneRaw: '+994705448001',
   whatsappDigits: '994705448001',
-  email: 'info@votagency.az',
+  email: 'info@votagency.info.az',
   address: 'Baku White City, Bakı, Azərbaycan',
   workingHours: 'B.e – Şənbə, 09:00 – 19:00',
   instagramUrl: 'https://www.instagram.com/votagency_',

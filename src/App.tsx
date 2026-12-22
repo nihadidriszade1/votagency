@@ -7,7 +7,10 @@ import Footer from './components/Footer'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import XidmetSehifesi from './pages/XidmetSehifesi'
+import RehberSehifesi from './pages/RehberSehifesi'
+import IslerSehifesi from './pages/IslerSehifesi'
 import { seoXidmetler } from './data/seoXidmetler'
+import { rehberler } from './data/rehberler'
 import FloatingContact from './components/ui/FloatingContact'
 import AuroraBackground from './components/ui/AuroraBackground'
 import WhaleBackground from './components/ui/WhaleBackground'
@@ -56,7 +59,7 @@ function RouteFallback() {
 
 function AppShell({ demos }: { demos: DemoComponentMap }) {
   const location = useLocation()
-  const isCrmDemo = location.pathname.startsWith('/demo') || location.pathname === '/' || seoXidmetler.some((x) => location.pathname === `/${x.slug}`)
+  const isCrmDemo = location.pathname.startsWith('/demo') || location.pathname === '/' || [...seoXidmetler, ...rehberler, { slug: 'gorduyumuz-isler' }].some((x) => location.pathname === `/${x.slug}`)
   const isAdminRoute = location.pathname.startsWith('/admin')
   const hidePublicChrome = isCrmDemo || isAdminRoute
 
@@ -105,6 +108,12 @@ function AppShell({ demos }: { demos: DemoComponentMap }) {
             {seoXidmetler.map((x) => (
               <Route key={x.slug} path={`/${x.slug}`} element={<XidmetSehifesi x={x} />} />
             ))}
+
+            {/* Suallara cavab səhifələri və görülən işlər */}
+            {rehberler.map((r) => (
+              <Route key={r.slug} path={`/${r.slug}`} element={<RehberSehifesi r={r} />} />
+            ))}
+            <Route path="/gorduyumuz-isler" element={<IslerSehifesi />} />
 
             {/* Service Demo Routes */}
             <Route path="/demo/website-builder" element={<WebsiteBuilderShowcase />} />

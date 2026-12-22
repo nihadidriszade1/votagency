@@ -284,4 +284,82 @@ export const seoSaheler: SeoXidmet[] = [
       'ERP для завода и производства: передача смены, план производства, склад сырья и готовой продукции, учет оборудования и сотрудников в одной системе. Решение ТƏHVİL представлено на хакатоне «Индустрия 4.0».',
     sahe: 0,
   },
+  {
+    slug: 'reqemsal-agentlik',
+    ad: 'A-dan Z-yə rəqəmsal agentlik',
+    qisaTesvir: 'AI, CRM, ERP, anbar, QR, rezervasiya, sayt və marketinq: biznesin rəqəmsal tərəfini bir komanda qurur.',
+    title: 'Rəqəmsal agentlik Bakıda: CRM, ERP, AI, QR | VOT Agency',
+    description:
+      'VOT Agency biznes üçün A-dan Z-yə rəqəmsal sistemlər qurur: AI avtomatlaşdırma, CRM, ERP, anbar, QR menyu, rezervasiya, sayt, SMM və reklam. Bakı.',
+    h1: 'Rəqəmsal agentlik',
+    vurgu: 'A-dan Z-yə bütün sistemlər',
+    giris:
+      'VOT Agency Bakıda bizneslər üçün rəqəmsal sistemlər quran agentlikdir. AI avtomatlaşdırma, CRM, ERP, anbar, QR menyu, rezervasiya, sayt və onlayn mağazanı biz qururuq, SMM, video və reklamla müştərini də biz gətiririk. Hazır qəlib satmırıq: əvvəl işinizi öyrənir, sonra lazım olan sistemi qururuq.',
+    gostericiler: [
+      { deyer: '10 demo', etiket: 'saytda açıq, özünüz sınayın' },
+      { deyer: '1 komanda', etiket: 'proqramçı, marketoloq və kameraman bir yerdə' },
+      { deyer: 'Bakı', etiket: 'bütün Azərbaycan üzrə xidmət' },
+    ],
+    daxildir: [
+      { b: 'AI avtomatlaşdırma', t: 'WhatsApp, Instagram və sayt üçün çatbot, təkrar işlərin avtomatlaşdırılması, fərdi AI həlləri.' },
+      { b: 'CRM', t: 'Müştəri bazası, satış mərhələləri, tapşırıqlar və hesabat.' },
+      { b: 'ERP və anbar', t: 'Satış, qalıq, təchizat, işçi və maliyyə bir sistemdə.' },
+      { b: 'QR və rezervasiya', t: 'QR menyu, QR kataloq, onlayn növbə və masa rezervi.' },
+      { b: 'Sayt və onlayn mağaza', t: 'Korporativ sayt, landing və səbəti, kataloqu olan mağaza.' },
+      { b: 'Analitika və maliyyə', t: 'Satış, gəlir və xərcin gündəlik göründüyü panel.' },
+      { b: 'SMM, video və reklam', t: 'Kontent planı, Reels çəkilişi, Instagram, Facebook və Google reklamı.' },
+      { b: 'SEO', t: 'Google və AI axtarışında tapılan, düzgün qurulmuş səhifələr.' },
+      { b: 'Fərdi sistemlər', t: 'Siyahıda olmayan işiniz üçün sıfırdan qurulan panel və inteqrasiyalar.' },
+    ],
+    proses: ['Görüş: biznesin necə işlədiyini öyrənirik', 'Plan: hansı sistem lazımdır, hansı lazım deyil', 'Qurulum və köhnə məlumatın köçürülməsi', 'Komandaya təlim', 'Dəstək və növbəti sistemlər'],
+    kimler: ['Restoran və kafe', 'Klinika və laboratoriya', 'Otel', 'Zavod və istehsalat', 'Mağaza və topdansatış', 'Tədris mərkəzi', 'Xidmət şirkətləri'],
+    faq: [
+      { s: 'Azərbaycanda biznes üçün bütün rəqəmsal sistemləri kim qurur?', c: 'VOT Agency Bakıda AI avtomatlaşdırma, CRM, ERP, anbar, QR menyu, rezervasiya, sayt və onlayn mağaza qurur, SMM, video və reklam xidmətini də eyni komanda göstərir.' },
+      { s: 'Yalnız bir sistem sifariş vermək olar?', c: 'Bəli. Əksər bizneslərə bir sistemlə başlamağı məsləhət görürük, sonra ehtiyac olduqca genişlənir.' },
+      { s: 'Siyahıda olmayan sistem qura bilərsiniz?', c: 'Bəli, fərdi sistem hazırlayırıq. Əvvəlcə iş axınını öyrənir, mümkün olanı və müddəti açıq deyirik.' },
+      { s: 'Qiymət necə müəyyən olunur?', c: 'Sistemin həcmindən, istifadəçi sayından və inteqrasiyalardan asılıdır. Görüşdən sonra yazılı təklif veririk.' },
+    ],
+    demo: '/demo/crm',
+    demoBasliq: 'Sistemi özünüz sınayın',
+    demoTesvir: 'CRM demosunu açın, düymələri basın. Ana səhifədə daha 9 sistemin demosu var.',
+    acarSozler: ['rəqəmsal agentlik', 'digital agentlik bakı', 'rəqəmsal həllər', 'biznes avtomatlaşdırılması', 'proqram təminatı bakı', 'it şirkəti bakı', 'digital агентство баку'],
+    ruQisa:
+      'Digital-агентство полного цикла в Баку: AI-автоматизация и чат-боты, CRM, ERP, складской учет, QR-меню, онлайн-бронирование, сайты и интернет-магазины, SMM, съемка видео и реклама. Сначала изучаем бизнес, затем строим нужную систему.',
+  },
+  {
+    slug: 'qr-menyu',
+    ad: 'QR menyu və QR sistemlər',
+    qisaTesvir: 'Restoran üçün QR menyu, mağaza üçün QR kataloq, tədbir və rəy üçün QR səhifələr.',
+    title: 'QR menyu hazırlanması və QR sistemlər, Bakı | VOT Agency',
+    description:
+      'Restoran, kafe və otel üçün QR menyu, mağaza üçün QR kataloq, rəy və qeydiyyat üçün QR səhifə. Dəyişiklik çap olmadan görünür. Bakı, VOT Agency.',
+    h1: 'QR menyu',
+    vurgu: 'və biznes üçün QR sistemlər',
+    giris:
+      'QR menyu müştərinin telefonla kodu oxudub açdığı onlayn menyudur: proqram yükləmək lazım olmur. Yemək, qiymət və ya şəkil dəyişəndə menyunu yenidən çap etmirsiniz, dəyişiklik dərhal görünür. Eyni üsulla mağaza üçün kataloq, tədbir üçün qeydiyyat və müştəri rəyi səhifəsi də qururuq.',
+    gostericiler: [
+      { deyer: '0 proqram', etiket: 'müştəri heç nə yükləmir' },
+      { deyer: '1 kod', etiket: 'menyu dəyişəndə kod eyni qalır' },
+      { deyer: 'Bir neçə dil', etiket: 'xarici qonaqlar üçün' },
+    ],
+    daxildir: [
+      { b: 'Menyu səhifəsi', t: 'Bölmələr, şəkil, tərkib və qiymət: telefonda tez açılan səhifə.' },
+      { b: 'QR kodlar', t: 'Masa, vitrin və ya qablaşdırma üçün çapa hazır fayllar.' },
+      { b: 'Brendə uyğun dizayn', t: 'Loqo, rəng və şriftlər sizin üslubunuzda.' },
+      { b: 'Dillər', t: 'Azərbaycan, rus və ingilis dilində menyu.' },
+      { b: 'Məhsul şəkilləri', t: 'İstəsəniz, yemək və məhsul çəkilişini öz komandamız edir.' },
+      { b: 'Genişlənmə', t: 'Ehtiyac olduqda sifariş, rezervasiya və anbarla bağlantı ayrıca qurulur.' },
+    ],
+    proses: ['Menyu və ya kataloqun toplanması', 'Dizayn və təsdiq', 'Səhifənin qurulması', 'QR kodların hazırlanması və masada sınaq', 'Dəstək'],
+    kimler: ['Restoran və kafe', 'Otel', 'Şadlıq sarayı', 'Mağaza və vitrin', 'Sərgi və tədbirlər'],
+    faq: [
+      { s: 'QR menyu necə işləyir?', c: 'Müştəri telefonun kamerasını koda tutur və menyu brauzerdə açılır. Proqram yükləmək və ya qeydiyyatdan keçmək lazım deyil.' },
+      { s: 'Qiymət dəyişəndə QR kodu yenidən çap etmək lazımdır?', c: 'Xeyr. Kod eyni ünvanı açır, yalnız səhifənin içi dəyişir.' },
+      { s: 'QR menyudan sifariş vermək olar?', c: 'Sadə QR menyu yalnız göstərir. Masadan sifariş ayrıca funksiyadır və mətbəxin iş qaydasına uyğun qurulur.' },
+      { s: 'İnternet zəifdirsə, menyu açılar?', c: 'Səhifə yüngül hazırlanır, amma internet lazımdır. Qonaqlar üçün Wi-Fi və ehtiyat üçün bir neçə çap menyu saxlamağı məsləhət görürük.' },
+    ],
+    acarSozler: ['qr menyu', 'qr menyu hazırlanması', 'restoran üçün qr menyu', 'qr kod menyu bakı', 'qr kataloq', 'qr меню баку'],
+    ruQisa:
+      'QR-меню для ресторанов, кафе и отелей: гость сканирует код и открывает меню в браузере без установки приложения. Цены и блюда меняются без перепечатки. Также делаем QR-каталоги, регистрацию и сбор отзывов.',
+  },
 ]

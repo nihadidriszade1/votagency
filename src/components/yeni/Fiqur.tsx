@@ -33,15 +33,18 @@ const FS = `precision highp float;varying vec2 v;uniform sampler2D S;uniform flo
 void main(){vec2 p=(v-vec2(.5,1.))/vec2(.86,.9)+vec2(.5,1.);p.x*=Q;
  p.y=1.-(1.-p.y)*(1.-.012*E*sin(T*1.9));float up=1.-p.y;p.x-=pow(max(up,0.),1.6)*.022*E*sin(T*1.25);
  for(int i=0;i<4;i++){vec2 o=vec2(A[i].x*Q,A[i].y),c=vec2(A[i].z*Q,A[i].w);float w=smoothstep(B[i].x,B[i].x*.3,distance(p,c));float g=-B[i].y*E*w*sin(T*B[i].z+float(i)*1.7);float s=sin(g),k=cos(g);vec2 d=p-o;p=o+vec2(d.x*k-d.y*s,d.x*s+d.y*k);}
- p.x/=Q;if(p.x<0.||p.x>1.||p.y<0.||p.y>1.){gl_FragColor=vec4(0.);return;}gl_FragColor=texture2D(S,p);}`
+ p.x/=Q;vec4 rg=texture2D(S,p,-.4);if(p.x<0.||p.x>1.||p.y<0.||p.y>1.){gl_FragColor=vec4(0.);return;}gl_FragColor=rg;}`
 type Can = { cv: HTMLCanvasElement; ctx: CanvasRenderingContext2D; tx: WebGLTexture; q: number; ad: string; gor: boolean; e: number; h: boolean; f: number; cek?: boolean }
-let M: { gl: WebGLRenderingContext; cv: HTMLCanvasElement; u: Record<string, WebGLUniformLocation | null> } | null | undefined
+let M: { iki: boolean; gl: WebGLRenderingContext; cv: HTMLCanvasElement; u: Record<string, WebGLUniformLocation | null> } | null | undefined
 const hami = new Set<Can>()
+const OLCU = 1300
 let raf = 0, son = 0
 function qur() {
   if (M !== undefined) return M
-  const cv = document.createElement('canvas'); cv.width = cv.height = 900
-  const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true })
+  const cv = document.createElement('canvas'); cv.width = cv.height = OLCU
+  const ayar = { premultipliedAlpha: true, alpha: true }
+  const gl2 = cv.getContext('webgl2', ayar)
+  const gl = (gl2 ?? cv.getContext('webgl', ayar)) as WebGLRenderingContext | null
   if (!gl) return (M = null)
   const pr = gl.createProgram()!
   for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]] as const) { const x = gl.createShader(t)!; gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(pr, x) }
@@ -49,7 +52,7 @@ function qur() {
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
   const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0)
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
-  return (M = { gl, cv, u: Object.fromEntries(['T', 'E', 'Q', 'A', 'B'].map((n) => [n, gl.getUniformLocation(pr, n)])) })
+  return (M = { iki: !!gl2, gl, cv, u: Object.fromEntries(['T', 'E', 'Q', 'A', 'B'].map((n) => [n, gl.getUniformLocation(pr, n)])) })
 }
 function ciz(now: number) {
   raf = 0
@@ -58,7 +61,7 @@ function ciz(now: number) {
     const { gl, cv, u } = M
     for (const c of hami) {
       if (!c.gor) continue
-      const dpr = Math.min(devicePixelRatio || 1, 1.75), w = Math.min(900, Math.round(c.cv.clientWidth * dpr)), h = Math.min(900, Math.round(c.cv.clientHeight * dpr))
+      const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.min(OLCU, Math.round(c.cv.clientWidth * dpr)), h = Math.min(OLCU, Math.round(c.cv.clientHeight * dpr))
       if (!w || !h) continue
       if (c.cv.width !== w || c.cv.height !== h) { c.cv.width = w; c.cv.height = h }
       c.e += ((c.h ? 2.1 : 1) - c.e) * 0.12
@@ -91,7 +94,8 @@ export function Fiqur({ n, src, alt = '' }: { n: string; src?: string; alt?: str
       if (oldu || c) return
       const { gl } = m, tx = gl.createTexture()!
       gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im)
-      for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v)
+      for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, m.iki ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v)
+      if (m.iki) gl.generateMipmap(gl.TEXTURE_2D)
       c = { cv, ctx, tx, q: im.naturalWidth / im.naturalHeight, ad: n, gor, e: 1, h: false, f: (n.charCodeAt(0) * 7 + n.length * 3) % 11 }
       hami.add(c); oyat()
     }

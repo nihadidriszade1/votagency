@@ -68,13 +68,14 @@ function Giris() {
     const sakit = matchMedia('(prefers-reduced-motion: reduce)').matches
     const mob0 = document.documentElement.clientWidth < 760
     let raf = 0, oldu = false, gorunur = true, sehne: Awaited<ReturnType<typeof seherQur>> = null
-    let pc = -1, son = 0, bas = 0, agir = 0, dpr = Math.min(window.devicePixelRatio || 1, mob0 ? 2 : 1.6)
+    let pc = -1, son = 0, bas = 0, agir = 0, dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const enAz = Math.min(window.devicePixelRatio || 1, 1.5) // keyfiyyət heç vaxt bundan aşağı düşmür
     const si = { x: 0, y: 0, hx: 0, hy: 0, px: 0, py: 0, var: 0, k: 0 }, hov = [0, 0, 0]
     let uz = -1, kam = { ox: 0, oy: 0, W: 1, H: 1 }
     const rayon = (x: number, y: number) => { const wx = (x - kam.ox) / kam.W, wy = (y - kam.oy) / kam.H; return wx > 0.08 && wx < 0.92 && wy > 0.26 && wy < 0.8 ? (wx < 0.39 ? 0 : wx < 0.63 ? 1 : 2) : -1 }
     const ciz = (now: number) => {
       raf = 0
-      const dt = Math.min(0.05, (now - son) / 1000 || 0.016); son = now
+      const xam = (now - son) / 1000 || 0.016, dt = Math.min(0.05, xam); son = now
       const vw = document.documentElement.clientWidth, vh = cv.clientHeight || window.innerHeight, mob = vw < 760
       const r = el.getBoundingClientRect(), hedef = clamp(-r.top / (el.offsetHeight - vh))
       pc = pc < 0 || sakit ? hedef : pc + (hedef - pc) * (1 - Math.exp(-dt * 7))
@@ -113,8 +114,8 @@ function Giris() {
         const fx = Math.max(0.02, 1 / s)
         sehne.ciz({ ...kam, s: lift as [number, number, number], h: hov as [number, number, number], f: fin, g: 1 - ara(p, 0.01, 0.09), par: [(-si.hx * 0.016 + (m('x') - 0.5) * 0.024) * fx, (-si.hy * 0.012) * fx], bax: [si.hx, si.hy], sican: [si.px, si.py, si.k], guc, t: sakit ? 4 : tt }, dpr)
         if (!el.dataset.gl) el.dataset.gl = '1'
-        // zəif cihazda ayırdetməni azalt
-        if (dt > 0.03) { if (++agir > 40 && dpr > 0.9) { dpr *= 0.8; agir = 0 } } else agir = Math.max(0, agir - 1)
+        // yalnız həqiqətən zəif cihazda (ardıcıl 20 kadr/san-dən az) bir pillə azalt; 30 kadrlıq enerji qənaəti sayılmır
+        if (xam > 0.05 && xam < 0.4) { if (++agir > 90 && dpr > enAz) { dpr = Math.max(enAz, dpr * 0.85); agir = 0 } } else agir = Math.max(0, agir - 2)
       }
       if (gorunur && !oldu && !(sakit && pc === hedef)) raf = requestAnimationFrame(ciz)
     }

@@ -1,6 +1,7 @@
 // VOT şəhərinin canlı səhnəsi: bir şəkil + dərinlik/yol/su xəritələri, xalis WebGL (kitabxanasız).
 const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'
 const FS = `precision highp float;
+uniform float uD;
 uniform vec2 R,C,Z,M,L;uniform float T,P,uL,uF,uG;uniform vec3 K,H,S;uniform sampler2D A,B,G,V;
 const vec3 cv=vec3(.604,.471,1.),co=vec3(.31,.847,.878),ct=vec3(1.,.541,.357),bg=vec3(.0902,.0824,.1647);
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -20,7 +21,7 @@ void main(){
  float bl=smoothstep(.965,1.,sin(T*1.3)*sin(T*.37+1.))*fz;q.y+=sign(e.y)*bl*7./756.;
  vec3 a=m1(q),b=m2(q);
  q+=b.r*vec2(sin(q.y*900.+T*1.6)*.0009,sin(q.x*420.+T*1.1)*.0011);
- vec4 c=vec4(0.);if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)c=texture2D(A,q);
+ vec4 c=vec4(0.);if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)c=SEHER(q);
  vec3 D=dw(q.x);vec3 dc=cv*D.x+co*D.y+ct*D.z;float lum=dot(c.rgb,vec3(.3,.59,.11));
  // gecə: işıq yolla axıb çatanda yanır
  float gec=a.g+(fb(q*vec2(26.,15.))-.5)*.16*(1.-a.b);float lit=smoothstep(gec,gec+.09,P);
@@ -28,9 +29,10 @@ void main(){
  vec3 x=mix(dark,c.rgb,lit);
  float cb=exp(-abs(P-a.g)*26.)*step(P,1.3);x+=(a.b*1.5+.18)*cb*mix(dc,vec3(1.),.35)*c.a;
  // yollarda axan enerji
- float on=smoothstep(1.05,1.35,P);float pl=pow(fract(a.g*7.-T*.16),14.)+.6*pow(fract(a.g*11.-T*.23+.4),22.);
+ float on=smoothstep(1.05,1.35,P);float f1=fract(a.g*7.-T*.16),f2=fract(a.g*11.-T*.23+.4);float pl=(pow(f1,10.)*smoothstep(1.,.82,f1)+.6*pow(f2,14.)*smoothstep(1.,.82,f2))*1.7;
  float yo=(a.b+m1(q+vec2(.0022,0.)).b+m1(q-vec2(.0022,0.)).b+m1(q+vec2(0.,.0036)).b+m1(q-vec2(0.,.0036)).b)*.2;x+=yo*yo*pl*on*mix(dc,vec3(1.),.35)*.75*c.a;
  // Alov qüllələri: işıq şousu
+ b.g*=1.-smoothstep(.34,.44,a.r);
  if(b.g>.01){float y=(.445-q.y)/.2;float f=fb(vec2(q.x*62.,q.y*26.+T*1.15))+.25*ns(vec2(q.x*150.,q.y*60.+T*2.4));float al=smoothstep(y*.95,y*.95+.28,f);float se=.62+.38*sin(q.y*756.*1.95);
   vec3 fc2=mix(mix(ct,vec3(1.,.86,.5),smoothstep(.35,.85,f-y*.4)),mix(co,vec3(.9,1.,1.),smoothstep(.4,.9,f-y*.4)),smoothstep(-.35,.35,sin(T*.42)));x=mix(x,x*.45+fc2*al*se*1.05,b.g*on*.8);}
  x+=b.r*pow(ns(vec2(q.x*260.,q.y*520.-T*.7)),6.)*dc*.9*on;
@@ -64,7 +66,10 @@ export type Kadr = { ox: number; oy: number; W: number; H: number; s: [number, n
 const sekil = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src })
 
 export async function seherQur(cv: HTMLCanvasElement, mob: boolean, video: HTMLVideoElement, dayan: () => boolean) {
-  const gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' })
+  const ayar = { alpha: false, antialias: false, powerPreference: 'high-performance' } as const
+  // WebGL2: şəhər kiçildiləndə hamar qalsın (mipmap); köhnə brauzerdə WebGL1 ilə eyni səhnə
+  const gl2 = cv.getContext('webgl2', ayar) as WebGL2RenderingContext | null
+  const gl = (gl2 ?? cv.getContext('webgl', ayar)) as WebGLRenderingContext | null
   if (!gl) return null
   const maks = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number
   const [a, b, g] = await Promise.all([sekil(!mob && maks >= 4096 ? '/seher/sehne-l.webp' : '/seher/sehne-m.webp'), sekil('/seher/xerite.webp'), sekil('/seher/herfler.webp')])
@@ -72,7 +77,8 @@ export async function seherQur(cv: HTMLCanvasElement, mob: boolean, video: HTMLV
   const pr = gl.createProgram()!
   for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]] as const) {
     const sh = gl.createShader(t)!
-    gl.shaderSource(sh, s); gl.compileShader(sh)
+    const v2 = t === gl.VERTEX_SHADER ? '#version 300 es\n' + s.replace('attribute', 'in') : '#version 300 es\n' + s.replace('precision highp float;', 'precision highp float;out vec4 cix;\n#define texture2D texture\n#define SEHER(q) textureLod(A,q,uD)\n').replace('gl_FragColor', 'cix')
+    gl.shaderSource(sh, gl2 ? v2 : s.replace('precision highp float;', 'precision highp float;\n#define SEHER(q) texture2D(A,q)\n')); gl.compileShader(sh)
     if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { console.warn('Şəhər səhnəsi:', gl.getShaderInfoLog(sh)); return null }
     gl.attachShader(pr, sh)
   }
@@ -82,7 +88,7 @@ export async function seherQur(cv: HTMLCanvasElement, mob: boolean, video: HTMLV
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
   const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0)
   const u = (n: string) => gl.getUniformLocation(pr, n)
-  const U = Object.fromEntries(['R', 'C', 'Z', 'M', 'L', 'T', 'P', 'uL', 'uF', 'uG', 'K', 'H', 'S'].map((n) => [n, u(n)]))
+  const U = Object.fromEntries(['R', 'C', 'Z', 'M', 'L', 'T', 'P', 'uL', 'uF', 'uG', 'uD', 'K', 'H', 'S'].map((n) => [n, u(n)]))
   const tx: WebGLTexture[] = []
   const tek = (n: number, ad: string, m: TexImageSource | null) => {
     gl.activeTexture(gl.TEXTURE0 + n); const x = gl.createTexture()!; tx.push(x); gl.bindTexture(gl.TEXTURE_2D, x)
@@ -90,6 +96,7 @@ export async function seherQur(cv: HTMLCanvasElement, mob: boolean, video: HTMLV
     if (m) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, m)
     else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]))
     for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v)
+    if (gl2 && n === 0) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR) }
     gl.uniform1i(u(ad), n)
   }
   tek(0, 'A', a); tek(1, 'B', b); tek(2, 'G', g); tek(3, 'V', null)
@@ -102,7 +109,7 @@ export async function seherQur(cv: HTMLCanvasElement, mob: boolean, video: HTMLV
       if (video.readyState >= 2 && video.currentTime !== son) { son = video.currentTime; gl.activeTexture(gl.TEXTURE3); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video); ekran = Math.min(1, ekran + 0.05) }
       gl.uniform2f(U.R, w, h); gl.uniform2f(U.C, k.ox * dpr, k.oy * dpr); gl.uniform2f(U.Z, k.W * dpr, k.H * dpr)
       gl.uniform2f(U.M, ...k.par); gl.uniform2f(U.L, ...k.bax); gl.uniform1f(U.T, k.t); gl.uniform1f(U.P, k.guc)
-      gl.uniform1f(U.uL, ekran); gl.uniform1f(U.uF, k.f); gl.uniform1f(U.uG, k.g); gl.uniform3f(U.K, k.sican[0] * dpr, k.sican[1] * dpr, k.sican[2])
+      gl.uniform1f(U.uL, ekran); gl.uniform1f(U.uF, k.f); gl.uniform1f(U.uG, k.g); gl.uniform1f(U.uD, Math.max(0, Math.log2(a.naturalWidth / (k.W * dpr)) - 0.3)); gl.uniform3f(U.K, k.sican[0] * dpr, k.sican[1] * dpr, k.sican[2])
       gl.uniform3f(U.H, ...k.h); gl.uniform3f(U.S, ...k.s)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     },

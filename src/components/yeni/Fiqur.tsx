@@ -34,7 +34,7 @@ void main(){vec2 p=(v-vec2(.5,1.))/vec2(.86,.9)+vec2(.5,1.);p.x*=Q;
  p.y=1.-(1.-p.y)*(1.-.012*E*sin(T*1.9));float up=1.-p.y;p.x-=pow(max(up,0.),1.6)*.022*E*sin(T*1.25);
  for(int i=0;i<4;i++){vec2 o=vec2(A[i].x*Q,A[i].y),c=vec2(A[i].z*Q,A[i].w);float w=smoothstep(B[i].x,B[i].x*.3,distance(p,c));float g=-B[i].y*E*w*sin(T*B[i].z+float(i)*1.7);float s=sin(g),k=cos(g);vec2 d=p-o;p=o+vec2(d.x*k-d.y*s,d.x*s+d.y*k);}
  p.x/=Q;if(p.x<0.||p.x>1.||p.y<0.||p.y>1.){gl_FragColor=vec4(0.);return;}gl_FragColor=texture2D(S,p);}`
-type Can = { cv: HTMLCanvasElement; ctx: CanvasRenderingContext2D; tx: WebGLTexture; q: number; ad: string; gor: boolean; e: number; h: boolean; f: number }
+type Can = { cv: HTMLCanvasElement; ctx: CanvasRenderingContext2D; tx: WebGLTexture; q: number; ad: string; gor: boolean; e: number; h: boolean; f: number; cek?: boolean }
 let M: { gl: WebGLRenderingContext; cv: HTMLCanvasElement; u: Record<string, WebGLUniformLocation | null> } | null | undefined
 const hami = new Set<Can>()
 let raf = 0, son = 0
@@ -70,6 +70,7 @@ function ciz(now: number) {
       gl.uniform4fv(u.A, o.flatMap((x) => x.slice(0, 4))); gl.uniform3fv(u.B, o.flatMap((x) => x.slice(4)))
       gl.drawArrays(gl.TRIANGLES, 0, 3)
       c.ctx.clearRect(0, 0, w, h); c.ctx.drawImage(cv, 0, cv.height - fh, fw, fh, Math.round((w - fw) / 2), h - fh, fw, fh)
+      if (!c.cek) { c.cek = true; c.cv.parentElement!.dataset.canli = '1' } // şəkil yalnız ilk kadr çəkiləndən sonra gizlənir
     }
   }
   if ([...hami].some((c) => c.gor)) raf = requestAnimationFrame(ciz)
@@ -92,7 +93,7 @@ export function Fiqur({ n, src, alt = '' }: { n: string; src?: string; alt?: str
       gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im)
       for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v)
       c = { cv, ctx, tx, q: im.naturalWidth / im.naturalHeight, ad: n, gor, e: 1, h: false, f: (n.charCodeAt(0) * 7 + n.length * 3) % 11 }
-      hami.add(c); el.dataset.canli = '1'; oyat()
+      hami.add(c); oyat()
     }
     const ev = el.closest('a,button,[data-fiqur]') ?? el
     const gir = () => { if (c) c.h = true }, cix = () => { if (c) c.h = false }

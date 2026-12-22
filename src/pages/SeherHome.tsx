@@ -112,6 +112,7 @@ function Giris() {
         const lift = [ara(p, 0.1, 0.24) * (1 - ara(p, 0.34, 0.42)), ara(p, 0.38, 0.48) * (1 - ara(p, 0.57, 0.65)), ara(p, 0.6, 0.7) * (1 - ara(p, 0.8, 0.86))]
         const fx = Math.max(0.02, 1 / s)
         sehne.ciz({ ...kam, s: lift as [number, number, number], h: hov as [number, number, number], f: fin, g: 1 - ara(p, 0.01, 0.09), par: [(-si.hx * 0.016 + (m('x') - 0.5) * 0.024) * fx, (-si.hy * 0.012) * fx], bax: [si.hx, si.hy], sican: [si.px, si.py, si.k], guc, t: sakit ? 4 : tt }, dpr)
+        if (!el.dataset.gl) el.dataset.gl = '1'
         // zəif cihazda ayırdetməni azalt
         if (dt > 0.03) { if (++agir > 40 && dpr > 0.9) { dpr *= 0.8; agir = 0 } } else agir = Math.max(0, agir - 1)
       }
@@ -135,7 +136,7 @@ function Giris() {
     cv.addEventListener('webglcontextlost', itdi)
     const sebeke = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string; downlink?: number } }).connection
     const zeif = !!sebeke && (sebeke.saveData || /2g|3g/.test(sebeke.effectiveType ?? '') || (sebeke.downlink ?? 10) < 1.5)
-    const basla = () => seherQur(cv, mob0, v, () => oldu).then((x) => { if (oldu) { x?.sil(); return } sehne = x; if (x) { bas = performance.now(); el.dataset.gl = '1'; if (!zeif && !sakit) { v.src = '/seher/ekranlar.mp4'; if (gorunur) v.play().catch(() => {}) } } iste() }).catch(() => {})
+    const basla = () => seherQur(cv, mob0, v, () => oldu).then((x) => { if (oldu) { x?.sil(); return } sehne = x; if (x) { bas = performance.now(); if (!zeif && !sakit) { v.src = '/seher/ekranlar.mp4'; if (gorunur) v.play().catch(() => {}) } } iste() }).catch(() => {})
     const hazirda = () => { if (!oldu && !sebeke?.saveData) setTimeout(basla, 60) }
     if (document.readyState === 'complete') hazirda(); else window.addEventListener('load', hazirda, { once: true })
     window.addEventListener('scroll', iste, { passive: true }); window.addEventListener('resize', iste)

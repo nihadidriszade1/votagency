@@ -506,4 +506,6 @@
 .v-xhero .v-wrap > .v-pers { grid-column: 2; grid-row: 1 / span 5; align-self: end; height: 440px; } .v-pers .s-fiqur { height: 100%; }
 .s-fiqur { display: block; position: relative; } .s-fiqur img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; } .s-fiqur canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .s-fiqur[data-canli] img { opacity: 0; } .s-fiqur[data-canli] canvas { opacity: 1; }
 @media (max-width: 900px) { .v-xhero .v-wrap:has(> .v-pers) { display: block; } .v-xhero .v-wrap > .v-pers { height: 230px; margin: 28px auto 0; } }
-@media (max-width: 960px) { .v-foot nav a, .v-foot .v-fcon a { min-height: 40px; display: flex; align-items: center; } }
+@media (max-width: 960px) { .v-foot nav a, .v-foot .v-fcon p a { min-height: 40px; display: flex; align-items: center; } }
+.v-falt a { margin-left: 16px; text-decoration: underline; }
+.vy .v-sosial a { justify-content: center; }

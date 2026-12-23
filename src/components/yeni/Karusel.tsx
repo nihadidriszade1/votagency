@@ -118,7 +118,7 @@ export function Karusel() {
               <div className="k-on">
                 <img src={qisa(x.src, '.webp')} alt="" loading="lazy" draggable={false} />
                 {q && canli && !tam && <video src={qisa(x.src, '.mp4')} muted autoPlay loop playsInline aria-hidden="true" tabIndex={-1} />}
-                {tam && <video src={x.src} poster={x.uf ? x.poster : undefined} controls autoPlay playsInline />}
+                {tam && <video src={x.src} poster={qisa(x.src, '.webp')} controls autoPlay playsInline />}
                 {!tam && <button tabIndex={q ? 0 : -1} aria-label={q ? `${x.musteri}: ${x.ne}, səsli izlə` : `${x.musteri} videosuna keç`} onClick={() => (q ? setOyna(true) : sec(i))}>{q && <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" /></svg></span>}</button>}
                 <s aria-hidden="true" />
               </div>

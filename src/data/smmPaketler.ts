@@ -31,6 +31,11 @@ export const smmPaketler: SmmPaket[] = [
     reels: 12, post: 16, story: 30, platforma: 'Instagram, Facebook, TikTok və LinkedIn', say: 4, cekilis: '3 çəkiliş günü',
     daxildir: ['Prospekt paketində olan hər şey', 'Ayda 1 animasiyalı video', 'Saytınıza və səhifənizə baxanlara təkrar reklam', 'Həftəlik hesabat və aylıq görüş'],
   },
+  {
+    id: 'paytaxt', ad: 'Paytaxt', kime: 'Böyük şirkət və tanınmış brend', soz: 'Beş platformada hər gün varsınız, mesajlara isə çatbot cavab verir.', fiqur: 'p-at',
+    reels: 16, post: 24, story: 30, platforma: 'Instagram, Facebook, TikTok, LinkedIn və YouTube', say: 5, cekilis: '4 çəkiliş günü',
+    daxildir: ['Şəhər paketində olan hər şey', 'Ayda 2 film üslublu və 2 animasiyalı video', 'Instagram və WhatsApp üçün AI çatbot', 'Hər həftə görüş'],
+  },
 ]
 
 export const sexsiBrend: SmmPaket = {
@@ -60,8 +65,8 @@ export const DAXIL_DEYIL = ['Model haqqı: videoda model lazımdırsa, ayrıca r
 // ₼, Bakı üçün. Paket qiymətlərini Tamerlan yazıb (24.12.2026), hisse qiymətləri ona uyğunlaşdırılıb. null = hələ yazılmayıb. hisse: bir ədədin qiyməti (story bir ədəd, platforma birincidən sonra hər biri, əlavələr aylıq)
 export interface Qiymetler { paket: Record<string, number | null>; hisse: Record<string, number | null>; endirim: Record<'3' | '6', number | null> }
 export const qiymetler: Qiymetler = {
-  paket: { mehelle: 800, prospekt: 1800, seher: 2800, 'sexsi-brend': 4800 },
-  hisse: { danisiq: 140, mehsul: 140, film: 200, animasiya: 180, post: 40, story: 10, platforma: 40, reklam: 250, cavab: 100, catbot: 300 },
+  paket: { mehelle: 800, prospekt: 1800, seher: 2800, paytaxt: 4800, 'sexsi-brend': null },
+  hisse: { danisiq: 140, mehsul: 140, film: 300, animasiya: 250, post: 40, story: 10, platforma: 40, reklam: 250, cavab: 100, catbot: 300 },
   endirim: { 3: null, 6: null }, // faiz; boşdursa müddət seçimi görünmür
 }
-export const tamdir = (q: Qiymetler) => [...Object.values(q.paket), ...Object.values(q.hisse)].every((x) => x !== null)
+export const tamdir = (q: Qiymetler) => [...smmPaketler.map((p) => q.paket[p.id]), ...Object.values(q.hisse)].every((x) => x !== null) // şəxsi brendin qiyməti yazılmayanda «Qiyməti soruşun» görünür

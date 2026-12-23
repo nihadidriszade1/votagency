@@ -265,7 +265,7 @@ function Kino() {
         <h2>SMM və video: çəkirik, montaj edirik, reklama veririk.</h2>
         <div>
           <p>Ssenari, çəkiliş və montaj öz komandamızdadır. Karuseli fırladın, səsli izləmək üçün videoya toxunun.</p>
-          <a className="s-kecid" href={waLink('Salam, VOT! SMM və çəkiliş paketləri haqqında məlumat istəyirəm.')} target="_blank" rel="noopener">SMM paketlərini soruşun</a>
+          <a className="s-kecid" href="/smm-xidmeti#paketler">SMM paketləri və qiymətlər</a>
         </div>
       </div>
       <Karusel />

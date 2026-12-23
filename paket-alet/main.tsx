@@ -12,7 +12,7 @@ type Sahe = [string, string, string]
 const PAKET: Sahe[] = [...smmPaketler, sexsiBrend].map((p) => [`paket.${p.id}`, p.ad, '₼ / ay'])
 const HISSE: Sahe[] = [...videolar.map((v): Sahe => [`hisse.${v.id}`, v.ad, '₼ / 1 video']), ['hisse.post', 'Post', '₼ / 1 post'], ['hisse.story', 'Story', '₼ / 1 story'], ['hisse.platforma', 'Əlavə platforma', '₼, birincidən sonra hər biri'], ...elaveler.map((e): Sahe => [`hisse.${e.id}`, e.ad, '₼ / ay'])]
 const END: Sahe[] = [['endirim.3', '3 aylıq ödəniş', '% endirim, istəsəniz'], ['endirim.6', '6 aylıq ödəniş', '% endirim, istəsəniz']]
-const AC = 'vot-smm-qiymet-2'
+const AC = 'vot-smm-qiymet-3'
 const ILK: Record<string, string> = Object.fromEntries((['paket', 'hisse', 'endirim'] as const).flatMap((g) => Object.entries(qiymetler[g]).filter(([, n]) => n !== null).map(([k, n]) => [`${g}.${k}`, String(n)])))
 const oxu = (): Record<string, string> => { try { return JSON.parse(localStorage.getItem(AC) ?? '{}') } catch { return {} } }
 

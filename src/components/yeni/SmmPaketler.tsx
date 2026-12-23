@@ -10,13 +10,13 @@ const hamisi = [...smmPaketler, sexsiBrend]
 export const PAKET_GORUNUR = tamdir(qiymetler)
 // Google və AI üçün qiymətlər (JSON-LD)
 // eslint-disable-next-line react-refresh/only-export-components
-export const paketTeklif = (url: string) => hamisi.map((p) => ({ '@type': 'Offer', name: `${p.ad} SMM paketi`, url: `${url}#paketler`, areaServed: { '@type': 'City', name: 'Bakı' }, priceSpecification: { '@type': 'UnitPriceSpecification', price: qiymetler.paket[p.id], priceCurrency: 'AZN', unitCode: 'MON' } }))
+export const paketTeklif = (url: string) => hamisi.filter((p) => qiymetler.paket[p.id] !== null).map((p) => ({ '@type': 'Offer', name: `${p.ad} SMM paketi`, url: `${url}#paketler`, areaServed: { '@type': 'City', name: 'Bakı' }, priceSpecification: { '@type': 'UnitPriceSpecification', price: qiymetler.paket[p.id], priceCurrency: 'AZN', unitCode: 'MON' } }))
 // eslint-disable-next-line react-refresh/only-export-components
 export const pul = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0')
 const wa = (p: SmmPaket) => waLink(`Salam, VOT! "${p.ad}" SMM paketi haqqında danışmaq istəyirəm.`)
 
 function Qiymet({ q }: { q: number | null }) {
-  return <p className="v-pk-q">{q !== null ? <b>{pul(q)} ₼</b> : <b className="v-pk-bos">Qiymət</b>}<span>/ ay</span></p>
+  return q !== null ? <p className="v-pk-q"><b>{pul(q)} ₼</b><span>/ ay</span></p> : <p className="v-pk-q v-pk-ferdi"><b>Qiyməti soruşun</b></p>
 }
 function Say({ p }: { p: SmmPaket }) {
   return <dl className="v-pk-say"><div><dt>Reels</dt><dd>{p.reels}</dd></div><div><dt>post</dt><dd>{p.post}</dd></div><div><dt>story</dt><dd>{p.story}</dd></div></dl>
@@ -31,7 +31,7 @@ const Duymeler = ({ p, ag, pdf }: { p: SmmPaket; ag?: boolean; pdf: boolean }) =
 
 const setir: [string, (p: SmmPaket) => string][] = [
   ['Reels', (p) => `${p.reels}`], ['Post', (p) => `${p.post}`], ['Story', (p) => `${p.story}`], ['Çəkiliş günü', (p) => p.cekilis[0]], ['Platforma', (p) => p.platforma],
-  ['Reklamın idarəsi', (p) => (p.id === 'prospekt' || p.id === 'seher' ? 'Var' : 'Əlavə seçim')],
+  ['Reklamın idarəsi', (p) => (p.id === 'mehelle' || p.id === 'sexsi-brend' ? 'Əlavə seçim' : 'Var')], ['AI çatbot', (p) => (p.id === 'paytaxt' ? 'Var' : 'Əlavə seçim')],
 ]
 
 // q yalnız qiymət panelindən gəlir; saytda qiymətlər data/smmPaketler.ts-dəndir
@@ -41,7 +41,6 @@ export default function SmmPaketler({ q = qiymetler, taslaq = false }: { q?: Qiy
   const muddet = (['3', '6'] as const).filter((m) => q.endirim[m])
   const faiz = ay === '1' ? 0 : q.endirim[ay] ?? 0
   const qiy = (p: SmmPaket) => (q.paket[p.id] === null ? null : Math.round(q.paket[p.id]! * (1 - faiz / 100)))
-  const s = sexsiBrend
   return (
     <>
       <section className="v-sec v-pk" id="paketler" aria-labelledby="h-paket">
@@ -55,7 +54,7 @@ export default function SmmPaketler({ q = qiymetler, taslaq = false }: { q?: Qiy
             </div>
           )}
           <div className="v-pk-g">
-            {smmPaketler.map((p) => (
+            {smmPaketler.slice(0, 3).map((p) => (
               <article key={p.id} className="v-pk-k" data-p={p.id} data-fiqur>
                 <div className="v-pk-f" aria-hidden="true"><Fiqur n={p.fiqur} /></div>
                 <h3>{p.ad}</h3>
@@ -68,17 +67,19 @@ export default function SmmPaketler({ q = qiymetler, taslaq = false }: { q?: Qiy
               </article>
             ))}
           </div>
-          <article className="v-pk-sx" data-fiqur>
-            <div className="v-pk-f" aria-hidden="true"><Fiqur n={s.fiqur} /></div>
-            <div>
-              <h3>{s.ad}</h3>
-              <p className="v-pk-kime">{s.kime}</p>
-              <p className="v-pk-soz">{s.soz}</p>
-              <Qiymet q={qiy(s)} />
-              <Duymeler p={s} pdf={!taslaq} />
-            </div>
-            <div><Say p={s} /><Siyahi p={s} /></div>
-          </article>
+          {[smmPaketler[3], sexsiBrend].map((s) => (
+            <article key={s.id} className="v-pk-sx" data-p={s.id} data-fiqur>
+              <div className="v-pk-f" aria-hidden="true"><Fiqur n={s.fiqur} /></div>
+              <div>
+                <h3>{s.ad}</h3>
+                <p className="v-pk-kime">{s.kime}</p>
+                <p className="v-pk-soz">{s.soz}</p>
+                <Qiymet q={qiy(s)} />
+                <Duymeler p={s} pdf={!taslaq} />
+              </div>
+              <div><Say p={s} /><Siyahi p={s} /></div>
+            </article>
+          ))}
           <details className="v-pk-m">
             <summary>Paketləri yan-yana müqayisə edin</summary>
             <div className="v-rcedvel"><table>

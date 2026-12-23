@@ -8,14 +8,14 @@ type Secim = { v: Record<string, number>; post: number; story: number; pl: strin
 const BOS: Secim = { v: { danisiq: 0, mehsul: 0, film: 0, animasiya: 0 }, post: 0, story: 0, pl: ['Instagram'], el: [] }
 const pul = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0')
 const paketden = (p: SmmPaket): Secim => {
-  const an = p.id === 'seher' ? 1 : 0, d = Math.ceil((p.reels - an) / 2)
-  return { v: { danisiq: d, mehsul: p.reels - an - d, film: 0, animasiya: an }, post: p.post, story: p.story, pl: platformalar.slice(0, p.say), el: p.id === 'mehelle' ? [] : ['reklam', 'cavab'] }
+  const an = { seher: 1, paytaxt: 2 }[p.id] ?? 0, film = p.id === 'paytaxt' ? 2 : 0, d = Math.ceil((p.reels - an - film) / 2)
+  return { v: { danisiq: d, mehsul: p.reels - an - film - d, film, animasiya: an }, post: p.post, story: p.story, pl: platformalar.slice(0, p.say), el: p.id === 'mehelle' ? [] : p.id === 'paytaxt' ? ['reklam', 'cavab', 'catbot'] : ['reklam', 'cavab'] }
 }
 const videoSay = (s: Secim) => Object.values(s.v).reduce((a, b) => a + b, 0)
 // Seçimin hamısını əhatə edən ən kiçik hazır paket
 const uygun = (s: Secim) => smmPaketler.find((p) => {
   const x = paketden(p)
-  return videoSay(s) > 0 && videoSay(s) <= p.reels && s.v.film === 0 && s.v.animasiya <= x.v.animasiya && s.post <= p.post && s.story <= p.story && s.pl.length <= p.say && s.pl.every((a) => x.pl.includes(a)) && s.el.every((e) => x.el.includes(e))
+  return videoSay(s) > 0 && videoSay(s) <= p.reels && s.v.film <= x.v.film && s.v.animasiya <= x.v.animasiya && s.post <= p.post && s.story <= p.story && s.pl.length <= p.say && s.pl.every((a) => x.pl.includes(a)) && s.el.every((e) => x.el.includes(e))
 })
 
 // Binalar: [x, en, hündürlük, sütun, sıra]

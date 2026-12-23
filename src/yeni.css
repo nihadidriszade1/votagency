@@ -580,3 +580,7 @@
 .v-pk-dx { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; } .v-pk-dx > div { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px; } .v-pk-dx h3 { font-size: 23px; } .v-pk-dx .v-pk-s { margin-bottom: 0; } .v-pk-dx [data-yox] li::before { width: 13px; height: 0; border-width: 0 0 2.5px; border-color: #B3261E; transform: none; left: 0; top: 11px; }
 .v-qr-e button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 760px) { .v-pk-dx { grid-template-columns: minmax(0, 1fr); gap: 12px; } .v-pk-dx > div { padding: 22px 20px; } }
+.vy .v-pk-ferdi b { font-size: 30px; line-height: 46px; }
+.v-pk-sx[data-p="paytaxt"] { background: #4FD8E0; color: #17132A; --line: rgba(23,19,42,.22); --muted: #22424E; --ink: #17132A; } .v-pk-sx[data-p="paytaxt"] :is(h3, .v-pk-q b, dd, .v-pk-soz) { color: #17132A !important; } .v-pk-sx[data-p="paytaxt"] .v-pk-s li::before { border-color: #17132A; } .v-pk-sx[data-p="paytaxt"] h3 { font-size: clamp(38px, 4.4vw, 56px); }
+@media (min-width: 1021px) { .v-pk-sx[data-p="paytaxt"] { grid-template-columns: 370px minmax(0, 1fr) minmax(0, 1fr); padding-left: 16px; margin-top: 96px; } .v-pk-sx[data-p="paytaxt"] .v-pk-f { height: 520px; margin-top: -110px; } }
+@media (max-width: 1020px) { .v-pk-sx[data-p="paytaxt"] .v-pk-f { height: 340px; } }

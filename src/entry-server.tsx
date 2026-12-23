@@ -43,4 +43,5 @@ export function render(url: string) {
 export { musteriler, EMAIL } from './data/vot'
 export { rehberler } from './data/rehberler'
 export { ISLER_SEO } from './data/islerSeo'
+export { ELAQE_SEO } from './data/elaqeSeo'
 export { MEXFILIK_SEO } from './data/mexfilikSeo'

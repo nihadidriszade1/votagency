@@ -1340,12 +1340,12 @@ export default function CRMDemo() {
             {/* Active Rep Indicator */}
             <div className="flex items-center gap-3">
               <div className="text-right hidden sm:block">
-                <h5 className="text-slate-900 font-extrabold text-xs leading-none">
+                <p className="font-heading text-slate-900 font-extrabold text-xs leading-none">
                   {currentRole === 'rep' ? 'Sarah Chen' :
                    currentRole === 'accountant' ? 'Leyla M. (Mühasib)' :
                    currentRole === 'support' ? 'Əli H. (Dəstək)' :
                    currentRole === 'designer' ? 'Elmin R. (Dizayn)' : 'Fərid Əliyev'}
-                </h5>
+                </p>
                 <span className="text-[10px] text-slate-600 font-bold uppercase mt-1 block">
                   {currentRole === 'ceo' ? 'Baş Direktor (CEO)' :
                    currentRole === 'manager' ? 'Satış Rəhbəri (Manager)' :
@@ -2927,7 +2927,7 @@ export default function CRMDemo() {
                               {r.initials}
                             </span>
                             <div>
-                              <h5 className="text-slate-900 text-xs font-bold">{r.name}</h5>
+                              <p className="font-heading text-slate-900 text-xs font-bold">{r.name}</p>
                               <span className="text-[10px] text-slate-600 font-medium">{r.role} // {r.email}</span>
                             </div>
                           </div>
@@ -3249,7 +3249,7 @@ export default function CRMDemo() {
                               {e.type === 'note' && '📝'}
                             </span>
                             <div className="flex-grow">
-                              <h5 className="text-slate-900 font-extrabold">{e.title}</h5>
+                              <p className="font-heading text-slate-900 font-extrabold">{e.title}</p>
                               <p className="text-slate-500 font-light mt-0.5 whitespace-pre-line">{e.description}</p>
                               <div className="flex gap-2 text-[9px] text-slate-600 mt-1 font-bold">
                                 <span>{e.actor}</span>
@@ -3347,7 +3347,7 @@ export default function CRMDemo() {
                       deals.filter(d => d.contactId === selectedContact.id).map(d => (
                         <div key={d.id} className="p-3.5 rounded-xl bg-white/20 border border-black/5 flex items-center justify-between text-xs hover:border-slate-200 transition-all">
                           <div>
-                            <h5 className="text-slate-900 font-bold">{d.title}</h5>
+                            <p className="font-heading text-slate-900 font-bold">{d.title}</p>
                             <span className="text-slate-600 text-[10px] font-bold uppercase block mt-0.5">{d.stage}</span>
                           </div>
                           <span className="text-mor font-black text-sm">{d.value.toLocaleString()} AZN</span>
@@ -3653,7 +3653,7 @@ export default function CRMDemo() {
                             {e.type === 'email' && '✉'}
                           </span>
                           <div className="flex-grow">
-                            <h5 className="text-slate-900 font-extrabold">{e.title}</h5>
+                            <p className="font-heading text-slate-900 font-extrabold">{e.title}</p>
                             <p className="text-slate-500 font-light mt-0.5">{e.description}</p>
                             <div className="flex gap-2 text-[9px] text-slate-600 mt-1 font-bold">
                               <span>{e.actor}</span>

@@ -312,13 +312,13 @@ export const seoSaheler: SeoXidmet[] = [
   },
   {
     slug: 'reqemsal-agentlik',
-    ad: 'A-dan Z-yə rəqəmsal agentlik',
+    ad: 'Bütün xidmətlər və sistemlər',
     qisaTesvir: 'AI, CRM, ERP, anbar, QR, rezervasiya, sayt və marketinq: biznesin rəqəmsal tərəfini bir komanda qurur.',
-    title: 'Rəqəmsal agentlik Bakıda: CRM, ERP, AI, QR | VOT Agency',
+    title: 'Bütün xidmətlər və sistemlər: hansı sizə lazımdır? | VOT Agency',
     description:
-      'VOT Agency biznes üçün A-dan Z-yə rəqəmsal sistemlər qurur: AI avtomatlaşdırma, CRM, ERP, anbar, QR menyu, rezervasiya, sayt, SMM və reklam. Bakı.',
-    h1: 'Rəqəmsal agentlik',
-    vurgu: 'A-dan Z-yə bütün sistemlər',
+      'VOT Agency-nin bütün xidmətləri bir siyahıda: hər sistemin nə etdiyi, kimə uyğun olduğu və necə qurulduğu. CRM, ERP, AI, QR, rezervasiya, sayt, SMM.',
+    h1: 'Bütün xidmətlər',
+    vurgu: 'və qurduğumuz sistemlər',
     giris:
       'VOT Agency Bakıda bizneslər üçün rəqəmsal sistemlər quran agentlikdir. AI avtomatlaşdırma, CRM, ERP, anbar, QR menyu, rezervasiya, sayt və onlayn mağazanı biz qururuq, SMM, video və reklamla müştərini də biz gətiririk. Hazır qəlib satmırıq: əvvəl işinizi öyrənir, sonra lazım olan sistemi qururuq.',
     gostericiler: [
@@ -348,7 +348,7 @@ export const seoSaheler: SeoXidmet[] = [
     demo: '/demo/crm',
     demoBasliq: 'Sistemi özünüz sınayın',
     demoTesvir: 'CRM demosunu açın, düymələri basın. Ana səhifədə daha 9 sistemin demosu var.',
-    acarSozler: ['rəqəmsal agentlik', 'digital agentlik bakı', 'rəqəmsal həllər', 'biznes avtomatlaşdırılması', 'proqram təminatı bakı', 'it şirkəti bakı', 'digital агентство баку'],
+    acarSozler: ['rəqəmsal xidmətlər', 'biznes üçün sistemlər', 'rəqəmsal həllər', 'biznes avtomatlaşdırılması', 'proqram təminatı bakı', 'it şirkəti bakı', 'digital агентство баку'],
     ruQisa:
       'Digital-агентство полного цикла в Баку: AI-автоматизация и чат-боты, CRM, ERP, складской учет, QR-меню, онлайн-бронирование, сайты и интернет-магазины, SMM, съемка видео и реклама. Сначала изучаем бизнес, затем строим нужную систему.',
   },
@@ -387,5 +387,158 @@ export const seoSaheler: SeoXidmet[] = [
     acarSozler: ['qr menyu', 'qr menyu hazırlanması', 'restoran üçün qr menyu', 'qr kod menyu bakı', 'qr kataloq', 'qr меню баку'],
     ruQisa:
       'QR-меню для ресторанов, кафе и отелей: гость сканирует код и открывает меню в браузере без установки приложения. Цены и блюда меняются без перепечатки. Также делаем QR-каталоги, регистрацию и сбор отзывов.',
+  },
+  {
+    slug: 'onlayn-magaza-hazirlanmasi',
+    ad: 'Onlayn mağaza hazırlanması',
+    qisaTesvir: 'Kataloq, səbət, ödəniş və sifariş paneli olan satış saytı; anbar və CRM ilə bağlana bilir.',
+    title: 'Onlayn mağaza hazırlanması, Bakı | VOT Agency',
+    description:
+      'Onlayn mağaza hazırlanması: məhsul kataloqu, səbət, onlayn ödəniş, çatdırılma və sifariş paneli. Instagram satışından sayta keçid. Canlı demo, Bakı.',
+    h1: 'Onlayn mağaza',
+    vurgu: 'sifarişi özü qəbul edən sayt',
+    giris:
+      'Onlayn mağaza müştərinin məhsulu tapıb, səbətə atıb, ünvan yazıb sifariş verdiyi satış saytıdır. Instagram-dan fərqi budur: qiyməti soruşmaq və cavab gözləmək lazım olmur, sifariş gecə də qəbul olunur. VOT Agency kataloqu, ödənişi, çatdırılma qaydasını və sifariş panelini bir yerdə qurur.',
+    gostericiler: [
+      { deyer: '24 saat', etiket: 'sifariş qəbul edir' },
+      { deyer: 'Telefon', etiket: 'əvvəl mobil ekran üçün qurulur' },
+      { deyer: 'Canlı demo', etiket: 'özünüz sifariş verib yoxlayın' },
+    ],
+    daxildir: [
+      { b: 'Məhsul kataloqu', t: 'Kateqoriya, ölçü, rəng, şəkil, qiymət və stok; axtarış və filtr.' },
+      { b: 'Səbət və sifariş', t: 'Az addımlı sifariş formu: ad, nömrə, ünvan, çatdırılma növü.' },
+      { b: 'Ödəniş', t: 'Qapıda ödəniş və ya bankla müqavilədən sonra kartla onlayn ödəniş.' },
+      { b: 'Sifariş paneli', t: 'Yeni, hazırlanır, yolda, təhvil verildi: hər sifarişin vəziyyəti görünür.' },
+      { b: 'Anbar və CRM əlaqəsi', t: 'İstəsəniz, satılan mal anbardan silinir, alıcı müştəri bazasına düşür.' },
+      { b: 'Google üçün hazırlıq', t: 'Hər məhsulun öz ünvanı, başlığı və təsviri olur.' },
+    ],
+    proses: ['Məhsul siyahısı və çatdırılma qaydası', 'Dizayn və təsdiq', 'Kataloqun yüklənməsi və ödənişin qoşulması', 'Sınaq sifarişləri', 'Təlim və dəstək'],
+    kimler: ['Instagram-da satış edən brendlər', 'Geyim və aksesuar mağazaları', 'Dekor və hədiyyə', 'Gül və bitki', 'Topdan satış'],
+    faq: [
+      { s: 'Onlayn mağaza nədir?', c: 'Müştərinin məhsulu seçib, səbətə atıb sifariş verdiyi saytdır. Adi saytdan fərqi kataloq, səbət, ödəniş və sifariş panelinin olmasıdır.' },
+      { s: 'Onlayn mağazanın qiyməti nədən asılıdır?', c: 'Məhsul və kateqoriyaların sayından, kartla ödənişdən, anbar və kassa ilə bağlantıdan və dizaynın fərdiliyindən. Görüşdən sonra yazılı təklif veririk.' },
+      { s: 'Instagram səhifəm var, sayt lazımdır?', c: 'Sifariş azdırsa, Instagram kifayət edə bilər. Eyni suallara gün boyu cavab yazırsınızsa, sifarişlər qarışırsa və ya Google-dan müştəri istəyirsinizsə, sayt lazımdır.' },
+      { s: 'Kartla ödəniş necə qoşulur?', c: 'Bankla müqavilə biznesin adına bağlanır, bank tələblərini yoxlayır. Biz texniki qoşulmanı və sınaq ödənişlərini edirik. Bankın şərtləri və müddəti bizdən asılı deyil.' },
+      { s: 'Hansı mağazaları qurmusunuz?', c: 'Decoria (decoria.az) və Güllərim (gullerim.az). İkisini də açıb özünüz baxa bilərsiniz.' },
+    ],
+    cedvel: {
+      basliq: 'Instagram, yoxsa onlayn mağaza?',
+      bas: ['', 'Instagram', 'Onlayn mağaza'],
+      setir: [
+        ['Sifariş', 'Mesajla, bir-bir', 'Formla, eyni anda bir neçə nəfər'],
+        ['Qiymət və qalıq', 'Soruşmaq lazımdır', 'Səhifədə yazılıb'],
+        ['Google-da tapılmaq', 'Çətindir', 'Hər məhsul ayrıca çıxa bilər'],
+        ['Müştəri siyahısı', 'Mesajlarda qalır', 'Bazada saxlanılır'],
+        ['Nə vaxt kifayətdir', 'Məhsul və sifariş azdır', 'Məhsul çox, sifariş hər gün gəlir'],
+      ],
+    },
+    demo: '/demo/ecommerce',
+    demoBasliq: 'Demo mağazada sifariş verin',
+    demoTesvir: 'Məhsulu səbətə atın və sifarişi tamamlayın. Ödəniş real deyil.',
+    acarSozler: ['onlayn mağaza hazırlanması', 'onlayn mağaza yaratmaq', 'e-ticarət saytı', 'internet mağaza', 'satış saytı', 'интернет магазин баку'],
+    ruQisa:
+      'Создание интернет-магазина в Баку: каталог, корзина, оплата при доставке или картой, доставка и панель заказов. По желанию связываем со складом и CRM. На сайте есть живое демо, примеры работ: decoria.az и gullerim.az.',
+  },
+  {
+    slug: 'rezervasiya-sistemi',
+    ad: 'Onlayn rezervasiya sistemi',
+    qisaTesvir: 'Müştəri boş vaxtı özü seçir; hər işçinin təqvimi, təsdiq və xatırlatma bir sistemdə.',
+    title: 'Onlayn rezervasiya və növbə sistemi | VOT Agency Bakı',
+    description:
+      'Klinika, salon, restoran və xidmət mərkəzləri üçün onlayn rezervasiya: müştəri boş vaxtı seçir, xatırlatma alır, siz təqvimi bir ekranda görürsünüz. Canlı demo.',
+    h1: 'Onlayn rezervasiya',
+    vurgu: 'və növbə sistemi',
+    giris:
+      'Onlayn rezervasiya sistemi müştəriyə boş saatları göstərir, seçdiyi vaxtı təqvimə yazır və görüşdən əvvəl xatırlatma göndərir. Administrator telefonda saat uyğunlaşdırmır, eyni vaxta iki nəfər yazılmır. VOT Agency sistemi iş saatınıza, işçilərinizə və xidmətlərin müddətinə uyğun qurur.',
+    gostericiler: [
+      { deyer: '1 təqvim', etiket: 'bütün işçilər bir ekranda' },
+      { deyer: 'Xatırlatma', etiket: 'görüşdən əvvəl özü gedir' },
+      { deyer: 'Canlı demo', etiket: 'müştəri kimi özünüz yazılın' },
+    ],
+    daxildir: [
+      { b: 'Boş vaxtların seçimi', t: 'Müştəri xidməti, işçini və saatı özü seçir, dolu saat görünmür.' },
+      { b: 'İşçi təqvimləri', t: 'Hər həkim, usta və ya masa üçün ayrıca iş saatı, fasilə və istirahət günü.' },
+      { b: 'Təsdiq və xatırlatma', t: 'Yazılma təsdiqlənir, vaxt yaxınlaşanda mesaj gedir.' },
+      { b: 'Ləğv və dəyişiklik', t: 'Müştəri vaxtı dəyişə bilir, boşalan saat yenidən açılır.' },
+      { b: 'Müştəri tarixçəsi', t: 'Kim nə vaxt gəlib, hansı xidməti alıb, nə qeyd yazılıb.' },
+      { b: 'Saytda və mesajda link', t: 'Rezerv linkini sayta, Instagram bioya və WhatsApp-a qoyursunuz.' },
+    ],
+    proses: ['Xidmətlər, müddətlər və iş saatı', 'Təqvim və qaydaların qurulması', 'Sayt, Instagram və WhatsApp ilə bağlantı', 'İşçilərlə sınaq', 'Təlim və dəstək'],
+    kimler: ['Klinika və stomatologiya', 'Gözəllik salonu və bərbər', 'Restoran və kafe', 'Kurs və repetitor', 'Servis və xidmət mərkəzi'],
+    faq: [
+      { s: 'Onlayn rezervasiya necə işləyir?', c: 'Müştəri linki açır, xidməti və boş saatı seçir, adını və nömrəsini yazır. Vaxt təqviminizə düşür, siz və müştəri təsdiq alırsınız.' },
+      { s: 'Telefonla yazılanları da əlavə etmək olar?', c: 'Bəli. Administrator zənglə gələn müştərini eyni təqvimə yazır, ona görə onlayn və telefon rezervləri toqquşmur.' },
+      { s: 'Gəlməyən müştərilərin sayı azalar?', c: 'Xatırlatma və asan ləğv buna kömək edir, amma tam qarşısını almır. Çox gəlməmə varsa, əvvəlcədən təsdiq və ya depozit qaydası əlavə etmək olar.' },
+      { s: 'Rezervasiya sisteminin qiyməti nədən asılıdır?', c: 'İşçi və filialların sayından, xatırlatmanın hansı kanalla getməsindən və CRM və ya sayt ilə bağlantıdan. Görüşdən sonra yazılı təklif veririk.' },
+      { s: 'Sistemi əvvəlcə görmək olar?', c: 'Bəli, saytımızda canlı demo var: gün və saat seçib özünüz yazıla bilərsiniz.' },
+    ],
+    cedvel: {
+      basliq: 'Dəftər, yoxsa onlayn rezervasiya?',
+      bas: ['', 'Dəftər və zəng', 'Onlayn rezervasiya'],
+      setir: [
+        ['Yazılmaq', 'Yalnız iş saatında', 'İstənilən vaxt'],
+        ['Eyni saata iki nəfər', 'Səhv ola bilir', 'Dolu saat seçilmir'],
+        ['Xatırlatma', 'Bir-bir zəng', 'Özü gedir'],
+        ['Tarixçə', 'Səhifələri vərəqləmək', 'Ada görə tapılır'],
+        ['Nə vaxt kifayətdir', 'Gündə bir neçə müştəri', 'Bir neçə işçi və ya sıx qrafik'],
+      ],
+    },
+    demo: '/demo/appointments-project',
+    demoBasliq: 'Müştəri kimi vaxt seçin',
+    demoTesvir: 'Günü və saatı seçib qeydiyyatın necə getdiyini özünüz yoxlayın.',
+    acarSozler: ['onlayn rezervasiya sistemi', 'onlayn növbə', 'növbə sistemi', 'rezervasiya proqramı', 'salon üçün proqram', 'онлайн запись баку'],
+    ruQisa:
+      'Система онлайн-записи и бронирования в Баку: клиент сам выбирает свободное время, получает напоминание, а вы видите календарь всех сотрудников. Для клиник, салонов, ресторанов и сервисов. Есть живое демо.',
+  },
+  {
+    slug: 'muhasibatliq-proqrami',
+    ad: 'Mühasibatlıq və maliyyə proqramı',
+    qisaTesvir: 'Gəlir, xərc, borc və mənfəət gündəlik görünür; satış və anbarla bağlana bilir.',
+    title: 'Mühasibatlıq proqramı: gəlir və xərc uçotu | VOT Agency',
+    description:
+      'Biznes üçün gəlir və xərc uçotu proqramı: kassa, borclar, filiallar və mənfəət hesabatı bir paneldə. Satış və anbarla bağlantı. Canlı demo, Bakı.',
+    h1: 'Mühasibatlıq proqramı',
+    vurgu: 'pulun hara getdiyi aydın görünür',
+    giris:
+      'Maliyyə uçotu proqramı gəliri, xərci, borcu və qalan pulu bir yerdə göstərir. Rəhbər ay sonunu gözləmədən bu günün mənfəətini görür. Bu, idarəetmə uçotudur: gündəlik qərar üçündür və mühasibinizin vergi hesabatını əvəz etmir, ona hazır məlumat verir.',
+    gostericiler: [
+      { deyer: 'Hər gün', etiket: 'gəlir, xərc və qalıq görünür' },
+      { deyer: 'Filial', etiket: 'hər biri ayrıca və birlikdə' },
+      { deyer: 'Canlı demo', etiket: 'əməliyyatı özünüz yazın' },
+    ],
+    daxildir: [
+      { b: 'Gəlir və xərc', t: 'Hər əməliyyat növü, tarixi, məbləği və kimin yazdığı ilə.' },
+      { b: 'Kassa və hesablar', t: 'Nağd, kart və bank hesabının qalığı ayrıca görünür.' },
+      { b: 'Borclar', t: 'Kim sizə, siz kimə borclusunuz və nə vaxt ödənməlidir.' },
+      { b: 'Mənfəət hesabatı', t: 'Gün, həftə və ay üzrə; xərc növlərinə görə bölünür.' },
+      { b: 'Filial və işçi icazələri', t: 'Hər işçi yalnız öz kassasını, rəhbər hamısını görür.' },
+      { b: 'Satış və anbar əlaqəsi', t: 'İstəsəniz, satış olan kimi gəlir özü yazılır.' },
+    ],
+    proses: ['Pulun yolunun öyrənilməsi: haradan gəlir, hara gedir', 'Xərc növləri və hesabların qurulması', 'Köhnə Excel-in köçürülməsi', 'Təlim', 'Dəstək və hesabatların genişlənməsi'],
+    kimler: ['Mağaza və filiallı biznes', 'Restoran və kafe', 'Xidmət şirkətləri', 'Tikinti və podratçılar', 'Kurs və mərkəzlər'],
+    faq: [
+      { s: 'Bu proqram mühasibi əvəz edir?', c: 'Xeyr. Proqram gündəlik idarəetmə uçotunu aparır. Vergi bəyannaməsi və rəsmi hesabat mühasibin işi olaraq qalır, proqram ona hazır məlumat verir.' },
+      { s: '1C varsa, bu lazımdır?', c: 'Rəsmi uçot 1C-də qala bilər. Rəhbərə sadə gündəlik mənzərə lazımdırsa, ayrıca panel qurulur və imkan olduqda məlumat 1C-dən götürülür.' },
+      { s: 'Qiymət nədən asılıdır?', c: 'Filial və istifadəçilərin sayından, köhnə məlumatın həcmindən, kassa, satış və 1C ilə bağlantıdan. Görüşdən sonra yazılı təklif veririk.' },
+      { s: 'Məlumatlarımı kim görür?', c: 'İcazələri siz təyin edirsiniz. İşçi yalnız öz hissəsini görür, hər əməliyyatın müəllifi qeyd olunur.' },
+      { s: 'Sistemi əvvəlcə görmək olar?', c: 'Bəli, saytımızda canlı maliyyə demosu var: gəlir və ya xərc əlavə edib balansın dəyişməsinə baxın.' },
+    ],
+    cedvel: {
+      basliq: 'Excel, yoxsa maliyyə proqramı?',
+      bas: ['', 'Excel', 'Maliyyə proqramı'],
+      setir: [
+        ['Bu günün mənfəəti', 'Kimsə hesablamalıdır', 'Ekranda hazırdır'],
+        ['Bir neçə kassa', 'Ayrı-ayrı fayllar', 'Bir paneldə'],
+        ['Borcun vaxtı', 'Yadda saxlamaq lazımdır', 'Xatırlatma gəlir'],
+        ['Dəyişikliyi kim edib', 'Bilinmir', 'Ad və vaxtla görünür'],
+        ['Nə vaxt kifayətdir', 'Əməliyyat az, bir nəfər yazır', 'Bir neçə kassa, işçi və ya filial var'],
+      ],
+    },
+    demo: '/demo/accounting',
+    demoBasliq: 'Canlı maliyyə demosuna baxın',
+    demoTesvir: 'Gəlir və ya xərc əlavə edin, balansın dərhal dəyişdiyini görün.',
+    acarSozler: ['mühasibatlıq proqramı', 'gəlir xərc proqramı', 'maliyyə uçotu', 'kassa proqramı', 'biznes uçotu', 'программа учета финансов баку'],
+    ruQisa:
+      'Программа управленческого учета в Баку: доходы, расходы, кассы, долги и прибыль по дням и филиалам в одной панели. Не заменяет налоговую отчетность бухгалтера, а дает ему готовые данные. Есть живое демо.',
   },
 ]

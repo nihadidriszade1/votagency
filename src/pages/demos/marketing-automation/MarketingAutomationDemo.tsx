@@ -65,7 +65,7 @@ export default function MarketingAutomationDemo() {
         {/* Left Column: Visual Flow Builder */}
         <div className="lg:col-span-7 flex flex-col justify-between p-6 rounded-2xl bg-white/20 border border-black/5 gap-6">
           <div>
-            <h3 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3 mb-6">Marketinq Ssenari Axını (Flow Chart)</h3>
+            <h2 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3 mb-6">Marketinq Ssenari Axını (Flow Chart)</h2>
             
             {/* Flow node stack with arrows */}
             <div className="space-y-6 relative flex flex-col items-center">
@@ -84,7 +84,7 @@ export default function MarketingAutomationDemo() {
                           {node.type === 'decision' && '❓'}
                         </div>
                         <div>
-                          <h4 className="text-slate-900 font-bold text-xs sm:text-sm leading-snug">{node.title}</h4>
+                          <h3 className="text-slate-900 font-bold text-xs sm:text-sm leading-snug">{node.title}</h3>
                           <p className="text-slate-600 text-[10px] sm:text-xs font-light mt-0.5">{node.details}</p>
                         </div>
                       </div>
@@ -123,7 +123,7 @@ export default function MarketingAutomationDemo() {
           
           {/* Template Configuration Block */}
           <div className="p-6 rounded-2xl bg-white/30 border border-black/5 space-y-4">
-            <h3 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3">E-poçt Şablon Ayarları</h3>
+            <h2 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3">E-poçt Şablon Ayarları</h2>
             
             <div>
               <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Şablon Seçimi</label>
@@ -174,7 +174,7 @@ export default function MarketingAutomationDemo() {
             <div className="flex-grow bg-[#FFFFFF]/60 rounded-[30px] border border-black/5 p-4 pt-8 flex flex-col gap-4 overflow-y-auto custom-scrollbar relative">
               {/* Mail Header */}
               <div className="border-b border-black/5 pb-2 text-[10px]">
-                <div className="text-slate-600 font-bold">Kimdən: <span className="text-slate-600 font-light">info@votagency.az</span></div>
+                <div className="text-slate-600 font-bold">Kimdən: <span className="text-slate-600 font-light">info@votagency.info.az</span></div>
                 <div className="text-slate-600 font-bold mt-1">Mövzu: <span className="text-mor font-bold">{subjectText}</span></div>
               </div>
 
@@ -188,9 +188,9 @@ export default function MarketingAutomationDemo() {
                   <span className="text-slate-900 text-xs font-black font-heading">VOT <span className="text-mor">Agency</span></span>
                 </div>
 
-                <h4 className="text-slate-900 font-extrabold text-xs text-center border-t border-black/5 pt-3 leading-snug">
+                <h3 className="text-slate-900 font-extrabold text-xs text-center border-t border-black/5 pt-3 leading-snug">
                   {templates[selectedTemplate].title}
-                </h4>
+                </h3>
 
                 <p className="text-slate-500 text-[10px] leading-relaxed text-center font-light">
                   {templates[selectedTemplate].body}

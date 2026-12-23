@@ -92,7 +92,7 @@ export default function ERPDemo() {
                     className={`p-6 rounded-2xl border text-left cursor-pointer transition-all hover:-translate-y-1 group ${borderClass}`}
                   >
                     <div className="text-3xl mb-4 group-hover:scale-110 transition-transform duration-300 inline-block">{m.icon}</div>
-                    <h3 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading mb-1">{m.label}</h3>
+                    <h2 className="text-slate-900 font-extrabold text-sm sm:text-base font-heading mb-1">{m.label}</h2>
                     <p className="text-slate-600 text-[10px] font-semibold tracking-wide uppercase mb-3">{m.count}</p>
                     
                     <span className={`inline-block text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded ${
@@ -111,9 +111,9 @@ export default function ERPDemo() {
             <div className="lg:col-span-6 p-6 rounded-2xl bg-white/30 border border-black/5 flex flex-col justify-between min-h-[350px]">
               <div>
                 <div className="flex items-center justify-between border-b border-black/5 pb-3 mb-4">
-                  <h3 className="text-slate-900 font-extrabold text-sm font-heading">
+                  <h2 className="text-slate-900 font-extrabold text-sm font-heading">
                     {modules.find(m => m.key === selectedModule)?.label} Real-Time Aktivlik Jurnalı
-                  </h3>
+                  </h2>
                   <span className="animate-pulse text-[9px] font-mono text-slate-600 uppercase tracking-widest">Live Logger</span>
                 </div>
 
@@ -147,7 +147,7 @@ export default function ERPDemo() {
         ) : (
           <div className="py-20 text-center rounded-3xl bg-white/10 border border-dashed border-red-500/20 text-slate-600 flex flex-col items-center justify-center gap-3">
             <span className="text-4xl">🔌</span>
-            <h4 className="text-slate-900 font-extrabold text-base font-heading">ERP Serveri Söndürülüb</h4>
+            <h3 className="text-slate-900 font-extrabold text-base font-heading">ERP Serveri Söndürülüb</h3>
             <p className="text-xs font-light max-w-sm">Məlumat axınını və modullararası inteqrasiya jurnalını yenidən aktiv etmək üçün yuxarıdakı "Serveri Başlat" düyməsinə klikləyin.</p>
           </div>
         )}

@@ -9,6 +9,8 @@ import NotFound from './pages/NotFound'
 import XidmetSehifesi from './pages/XidmetSehifesi'
 import RehberSehifesi from './pages/RehberSehifesi'
 import IslerSehifesi from './pages/IslerSehifesi'
+import MeslehetlerSehifesi from './pages/MeslehetlerSehifesi'
+import DemoAlt from './components/yeni/DemoAlt'
 import ElaqeSehifesi from './pages/ElaqeSehifesi'
 import MexfilikSehifesi from './pages/MexfilikSehifesi'
 import { seoXidmetler } from './data/seoXidmetler'
@@ -62,7 +64,7 @@ function RouteFallback() {
 
 function AppShell({ demos }: { demos: DemoComponentMap }) {
   const location = useLocation()
-  const isCrmDemo = location.pathname.startsWith('/demo') || location.pathname === '/' || [...seoXidmetler, ...rehberler, { slug: 'gorduyumuz-isler' }, { slug: 'mexfilik' }, { slug: 'elaqe' }].some((x) => location.pathname === `/${x.slug}`)
+  const isCrmDemo = location.pathname.startsWith('/demo') || location.pathname === '/' || [...seoXidmetler, ...rehberler, { slug: 'gorduyumuz-isler' }, { slug: 'mexfilik' }, { slug: 'elaqe' }, { slug: 'meslehetler' }].some((x) => location.pathname === `/${x.slug}`)
   const isAdminRoute = location.pathname.startsWith('/admin')
   const hidePublicChrome = isCrmDemo || isAdminRoute
 
@@ -100,6 +102,7 @@ function AppShell({ demos }: { demos: DemoComponentMap }) {
       {!hidePublicChrome && <Navbar />}
 
       <main id="main-content" className="flex-grow w-full relative z-10">
+        {location.pathname === '/demo/crm' && <h1 className="sr-only">CRM sistemi: canlı demo</h1>}
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -117,6 +120,7 @@ function AppShell({ demos }: { demos: DemoComponentMap }) {
               <Route key={r.slug} path={`/${r.slug}`} element={<RehberSehifesi r={r} />} />
             ))}
             <Route path="/gorduyumuz-isler" element={<IslerSehifesi />} />
+            <Route path="/meslehetler" element={<MeslehetlerSehifesi />} />
             <Route path="/elaqe" element={<ElaqeSehifesi />} />
             <Route path="/mexfilik" element={<MexfilikSehifesi />} />
 
@@ -135,6 +139,7 @@ function AppShell({ demos }: { demos: DemoComponentMap }) {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
+        {location.pathname.startsWith('/demo/') && <DemoAlt slug={location.pathname.slice(6).replace(/\/$/, '')} />}
       </main>
 
       {!hidePublicChrome && <Footer />}

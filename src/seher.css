@@ -52,6 +52,7 @@ main:has(.s-sayt), div:has(> main > .s-sayt) { overflow: visible !important; }
 .s-bas a { pointer-events: auto; }
 .s-giris:not([data-r="-1"]) .s-bas { visibility: hidden; }
 .s-bas h1 { font-size: clamp(42px, min(6vw, 10.2vh), 104px); line-height: .98; max-width: 15ch; margin-inline: auto; }
+.s-bas h1 small { display: block; font-size: clamp(15px, 1.5vw, 21px); line-height: 1.3; font-weight: 600; letter-spacing: 0; margin-bottom: 12px; }
 .s-bas h1 em { font-style: normal; color: var(--o); }
 .s-bas p { max-width: 62ch; margin: 18px auto 0; color: var(--boz); }
 .s-cta { display: flex; gap: 12px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }

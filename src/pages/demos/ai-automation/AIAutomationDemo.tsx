@@ -96,7 +96,7 @@ export default function AIAutomationDemo() {
               🤖
             </div>
             <div>
-              <h4 className="text-slate-900 font-extrabold text-xs sm:text-sm leading-snug">VOT AI Assistant</h4>
+              <h2 className="text-slate-900 font-extrabold text-xs sm:text-sm leading-snug">VOT AI Assistant</h2>
               <span className="text-[9px] text-emerald-600 font-bold uppercase tracking-wider block">Avtomatlaşdırılmış Agent</span>
             </div>
           </div>

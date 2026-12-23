@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(kok, 'dist')
 const SAYT = 'https://www.votagency.info.az'
-const { render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, ELAQE_SEO, EMAIL } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
+const { render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, ELAQE_SEO, MESLEHET_SEO, EMAIL } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
 const sablon = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8')
 
 const demo = (slug, ad, tesvir, keywords) => ({
@@ -37,6 +37,7 @@ const SEHIFELER = [
     freq: 'monthly',
     lastmod: r.tarix,
   })),
+  { url: MESLEHET_SEO.path, title: MESLEHET_SEO.title, desc: MESLEHET_SEO.description, keywords: MESLEHET_SEO.keywords, prio: '0.8', freq: 'weekly' },
   { url: ISLER_SEO.path, title: ISLER_SEO.title, desc: ISLER_SEO.description, keywords: ISLER_SEO.keywords, prio: '0.8', freq: 'monthly' },
   { url: ELAQE_SEO.path, title: ELAQE_SEO.title, desc: ELAQE_SEO.description, keywords: ELAQE_SEO.keywords, prio: '0.7', freq: 'monthly' },
   { url: MEXFILIK_SEO.path, title: MEXFILIK_SEO.title, desc: MEXFILIK_SEO.description, keywords: MEXFILIK_SEO.keywords, prio: '0.2', freq: 'yearly' },
@@ -125,6 +126,8 @@ for (const s of SEHIFELER) {
   if (s.keywords) {
     html = html.replace(/<meta name="keywords" content="[^"]*" \/>/, `<meta name="keywords" content="${esc(s.keywords)}" />`)
   }
+  // Cloudflare e-poçtu botlardan gizlətməsin; hazır səhifədə ehtiyat <noscript> mətni lazım deyil
+  html = html.replace(/<a [^>]*href="mailto:[^"]*"[^>]*>.*?<\/a>/g, '<!--email_off-->$&<!--/email_off-->').replace(/\s*<noscript>[\s\S]*?<\/noscript>/, '')
   const fayl = s.url === '/' ? path.join(dist, 'index.html') : path.join(dist, s.url, 'index.html')
   fs.mkdirSync(path.dirname(fayl), { recursive: true })
   fs.writeFileSync(fayl, html)

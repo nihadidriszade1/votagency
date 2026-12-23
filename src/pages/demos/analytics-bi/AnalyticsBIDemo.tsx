@@ -138,10 +138,10 @@ export default function AnalyticsBIDemo() {
         <div className="p-6 rounded-2xl bg-white/20 border border-black/5 space-y-6">
           {/* Controls bar */}
           <div className="flex justify-between items-center border-b border-black/5 pb-4 gap-4">
-            <h4 className="text-slate-900 font-extrabold text-sm font-heading flex items-center gap-2">
+            <h2 className="text-slate-900 font-extrabold text-sm font-heading flex items-center gap-2">
               <span className={`w-2 h-2 rounded-full ${getMetricColor(selectedMetric).split(' ')[1]}`} />
               {getMetricLabel(selectedMetric)} Qrafiki ({timeframe === 'days7' ? 'Həftəlik' : 'Aylıq'})
-            </h4>
+            </h2>
             
             <div className="flex items-center gap-1.5 bg-black/[0.03] border border-black/5 rounded-xl p-1">
               <button

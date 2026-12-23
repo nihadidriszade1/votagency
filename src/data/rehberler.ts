@@ -74,7 +74,7 @@ export const rehberler: Rehber[] = [
     ],
     duyme: { ad: 'Qurduğumuz sistemlərə baxın', link: '/reqemsal-agentlik' },
     bagli: [
-      { ad: 'A-dan Z-yə rəqəmsal agentlik', link: '/reqemsal-agentlik' },
+      { ad: 'Bütün xidmətlər və sistemlər', link: '/reqemsal-agentlik' },
       { ad: 'CRM, ERP və anbar fərqi', link: '/crm-erp-anbar-ferqi' },
       { ad: 'AI avtomatlaşdırma', link: '/ai-avtomatlasdirma' },
     ],

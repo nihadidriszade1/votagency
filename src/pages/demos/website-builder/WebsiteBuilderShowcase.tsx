@@ -29,9 +29,9 @@ export default function WebsiteBuilderShowcase() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF]/90 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-6">
-                    <h3 className="text-slate-900 text-2xl font-black font-heading group-hover:text-mor transition-colors">
+                    <h2 className="text-slate-900 text-2xl font-black font-heading group-hover:text-mor transition-colors">
                       {project.ad}
-                    </h3>
+                    </h2>
                   </div>
                 </div>
 

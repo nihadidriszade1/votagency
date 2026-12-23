@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { rehberler } from '../../data/rehberler'
-import { saheler, xidmetler, waLink, TELEFON, EMAIL, INSTAGRAM, UNVAN, IS_SAATI } from '../../data/vot'
+import { saheler, xidmetler, waLink, TELEFON, EMAIL, INSTAGRAM, LINKEDIN, TIKTOK, UNVAN, IS_SAATI } from '../../data/vot'
 
 export const TEL_GOSTER = '070 544 80 01'
 export const TEL_URL = `tel:+994${TELEFON.slice(1)}`
@@ -24,6 +24,8 @@ export function Loqo({ acik = false }: { acik?: boolean }) {
       <text x="0" y="62" fontFamily="VLogo, sans-serif" fontWeight="800" fontSize="74" fill={herf} letterSpacing="-2">V</text>
       <circle cx="97" cy="36" r="24" fill="none" stroke={`url(#${acik ? 'vy-og2' : 'vy-og'})`} strokeWidth="13" />
       <circle cx="116" cy="15" r="8" fill="#4FD8E0" />
+      {/* O hərfi halqa kimi çəkilib; mətn kimi də oxunsun deyə görünməz hərf */}
+      <text x="72" y="62" fontSize="74" fillOpacity="0">O</text>
       <text x="129" y="62" fontFamily="VLogo, sans-serif" fontWeight="800" fontSize="74" fill={herf}>T</text>
       <text x="4" y="88" fontFamily="VLogo, sans-serif" fontWeight="600" fontSize="17" fill={alt} letterSpacing="10.5">AGENCY</text>
     </svg>
@@ -96,9 +98,13 @@ export function YeniFooter({ ev = false }: { ev?: boolean }) {
           <Link to="/erp-sistemi">ERP sistemi</Link>
           <Link to="/anbar-proqrami">Anbar proqramı</Link>
           <Link to="/qr-menyu">QR menyu</Link>
-          <Link to="/reqemsal-agentlik">Bütün sistemlər</Link>
+          <Link to="/onlayn-magaza-hazirlanmasi">Onlayn mağaza</Link>
+          <Link to="/rezervasiya-sistemi">Rezervasiya sistemi</Link>
+          <Link to="/muhasibatliq-proqrami">Mühasibatlıq proqramı</Link>
+          <Link to="/reqemsal-agentlik">Bütün xidmətlər</Link>
           <h3 style={{ marginTop: 20 }}>Məsləhətlər</h3>
           <Link to="/gorduyumuz-isler">Gördüyümüz işlər</Link>
+          <Link to="/meslehetler">Bütün məsləhətlər</Link>
           {rehberler.map((r) => <Link key={r.slug} to={`/${r.slug}`}>{r.ad}</Link>)}
         </nav>
         <div className="v-fcon">
@@ -107,6 +113,7 @@ export function YeniFooter({ ev = false }: { ev?: boolean }) {
           <p><span>E-poçt</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
           <p><span>Ünvan</span>{UNVAN}</p>
           <p><span>İş saatı</span>{IS_SAATI}</p>
+          <p><span>Bizi izləyin</span><b className="v-fhes"><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a><a href={TIKTOK} target="_blank" rel="noopener">TikTok</a></b></p>
           <div className="v-sosial">
             <a href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram: votagency_"><IkonIG /></a>
             <a href={waLink('Salam, VOT!')} target="_blank" rel="noopener" aria-label="WhatsApp"><IkonWA /></a>
@@ -135,7 +142,7 @@ export function YeniFloat() {
 const PERS: Record<string, string> = {
   'smm-xidmeti': 'tovuz', 'video-cekilis': 'pisik', 'reklam-xidmeti': 'tulku', 'seo-xidmeti': 'it', 'veb-sayt-hazirlanmasi': 'qunduz', 'tanitim-videosu': 'pisik', 'crm-sistemi': 'crm', 'ai-avtomatlasdirma': 'ai',
   'erp-sistemi': 'erp', 'anbar-proqrami': 'anbar', 'qr-menyu': 'aspaz', 'restoran-ucun-proqram': 'aspaz', 'otel-ucun-proqram': 'otel', 'klinika-ucun-crm': 'hekim', 'tedris-merkezi-ucun-proqram': 'muellim', 'zavod-ucun-erp': 'muhendis',
-  'reqemsal-agentlik': 'ahtapot', 'bakida-smm-agentliyi-nece-secilir': 'tovuz', 'biznese-crm-lazimdirmi': 'crm', 'biznesi-reqemsallasdirmaq': 'sistem', 'crm-erp-anbar-ferqi': 'erp', 'whatsapp-instagram-catbot-nece-qurulur': 'tutuqusu', 'gorduyumuz-isler': 'buqelemun',
+  'reqemsal-agentlik': 'ahtapot', 'onlayn-magaza-hazirlanmasi': 'magaza', 'rezervasiya-sistemi': 'novbe', 'muhasibatliq-proqrami': 'muhasib', 'meslehetler': 'tutuqusu', 'bakida-smm-agentliyi-nece-secilir': 'tovuz', 'biznese-crm-lazimdirmi': 'crm', 'biznesi-reqemsallasdirmaq': 'sistem', 'crm-erp-anbar-ferqi': 'erp', 'whatsapp-instagram-catbot-nece-qurulur': 'tutuqusu', 'gorduyumuz-isler': 'buqelemun',
 }
 export function Personaj({ slug }: { slug: string }) {
   return PERS[slug] ? <div className="v-pers" data-fiqur aria-hidden="true"><Fiqur n={PERS[slug]} /></div> : null

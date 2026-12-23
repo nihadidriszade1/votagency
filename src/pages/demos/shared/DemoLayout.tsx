@@ -68,9 +68,9 @@ export default function DemoLayout({
       <div className="demo-cta mt-12 p-8 rounded-3xl bg-[#5B2EE5] flex flex-col md:flex-row justify-between items-center gap-6 shadow-xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-24 h-24 bg-mor/5 rounded-full blur-2xl pointer-events-none" />
         <div className="text-center md:text-left">
-          <h4 className="text-slate-900 font-extrabold text-lg sm:text-xl font-heading mb-1">
+          <h2 className="text-slate-900 font-extrabold text-lg sm:text-xl font-heading mb-1">
             Bu Xidmətin Tam Gücünü Biznesinizə Qoşun
-          </h4>
+          </h2>
           <p className="text-slate-500 text-sm font-light max-w-xl">
             Bu sadələşdirilmiş demo versiyadır. Şirkətiniz üçün tam avtomatlaşdırılmış, genişlənə bilən və fərdiləşdirilmiş sistemlərin qurulması üçün müraciət edin.
           </p>

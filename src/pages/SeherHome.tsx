@@ -154,9 +154,9 @@ function Giris() {
           <Seher usaq={nisanlar.map((n, i) => <Link key={n.ad} to={n.to} className={`s-nisan s-c${n.r}`} data-r={n.r} data-ad={n.ad} style={{ left: `${n.x * 100}%`, top: `${n.y * 100}%`, transitionDelay: `${(i % 3) * 90}ms` }}><span>{n.ad}</span></Link>)} />
         </div>
         <div className="s-bas">
-          <h1>Siz yatanda <em>biznesiniz işləsin.</em></h1>
+          <h1><small>Bakıda A-dan Z-yə rəqəmsal agentlik</small> Siz yatanda <em>biznesiniz işləsin.</em></h1>
           <Saat />
-          <p>A-dan Z-yə rəqəmsal agentlik: AI avtomatlaşdırma, CRM, ERP, QR, sayt və SMM. Hamısını bir komanda qurur, öyrədir və dəstək verir.</p>
+          <p>AI avtomatlaşdırma, CRM, ERP, QR menyu, veb-sayt və SMM. Hamısını bir komanda qurur, öyrədir və dəstək verir.</p>
           <div className="s-cta">
             <a className="s-btn s-btn--p" href="#elaqe" onClick={demoAc}>Pulsuz demo sifariş et</a>
             <a className="s-btn" href={waLink('Salam, VOT! Sistemləriniz haqqında məlumat almaq istəyirəm.')} target="_blank" rel="noopener">WhatsApp-da yazın</a>
@@ -615,7 +615,7 @@ export default function SeherHome() {
       <div className="vy s-vy"><YeniFooter ev /><YeniFloat /></div>
       <div className="s-alt-bar"><a className="s-btn s-btn--p" href="#elaqe" onClick={demoAc}>Pulsuz demo</a><a className="s-btn" href={waLink('Salam, VOT!')} target="_blank" rel="noopener">WhatsApp</a><a className="s-btn" href={TEL_URL}>Zəng</a></div>
       <dialog className="s-dialoq" id="s-demo" aria-labelledby="s-dh" onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
-        <div><div className="s-dbas"><h2 id="s-dh">Pulsuz demo və ilk görüş</h2><form method="dialog"><button>Bağla</button></form></div><MuracietFormu /></div>
+        <div><div className="s-dbas"><h2 id="s-dh">Nömrənizi yazın, sizə zəng edək</h2><form method="dialog"><button>Bağla</button></form></div><MuracietFormu /></div>
       </dialog>
     </div>
   )

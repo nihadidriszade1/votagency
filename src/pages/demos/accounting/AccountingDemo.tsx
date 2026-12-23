@@ -135,7 +135,7 @@ export default function AccountingDemo() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Transaction Entry Form */}
           <form onSubmit={addTransaction} className="lg:col-span-4 p-6 rounded-2xl bg-white/30 border border-black/5 space-y-4">
-            <h3 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3">Yeni Əməliyyat Əlavə Et</h3>
+            <h2 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3">Yeni Əməliyyat Əlavə Et</h2>
             
             <div>
               <label className="block text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Təsvir</label>
@@ -209,7 +209,7 @@ export default function AccountingDemo() {
 
           {/* Ledger Transaction List */}
           <div className="lg:col-span-8 p-6 rounded-2xl bg-white/20 border border-black/5">
-            <h3 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3 mb-4">Maliyyə Dəftəri (Ledger)</h3>
+            <h2 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3 mb-4">Maliyyə Dəftəri (Ledger)</h2>
             
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">

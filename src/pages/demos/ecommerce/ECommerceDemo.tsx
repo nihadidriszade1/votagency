@@ -79,7 +79,7 @@ export default function ECommerceDemo() {
             {isCheckoutSuccess && (
               <div className="absolute inset-0 bg-[#FFFFFF]/95 z-40 rounded-[32px] p-6 flex flex-col items-center justify-center text-center gap-4 animate-scale-up">
                 <span className="text-4xl text-emerald-600">🎉</span>
-                <h4 className="text-slate-900 font-extrabold text-sm font-heading leading-tight">Sifarişiniz Qəbul Olundu!</h4>
+                <h3 className="text-slate-900 font-extrabold text-sm font-heading leading-tight">Sifarişiniz Qəbul Olundu!</h3>
                 <p className="text-slate-500 text-[10px] leading-relaxed max-w-[180px] font-light">Ödəniş uğurla tamamlandı. Təşəkkür məktubu e-poçt ünvanınıza göndərildi.</p>
                 <button 
                   onClick={() => setIsCheckoutSuccess(false)}
@@ -94,7 +94,7 @@ export default function ECommerceDemo() {
             <div className="flex items-center justify-between border-b border-black/5 pb-2 mb-1">
               <div>
                 <span className="text-slate-600 text-[8px] font-bold uppercase tracking-wider block">VOT Store</span>
-                <h3 className="text-slate-900 text-xs font-black font-heading leading-none">Smart Aksesuarlar</h3>
+                <h2 className="text-slate-900 text-xs font-black font-heading leading-none">Smart Aksesuarlar</h2>
               </div>
               
               {/* Cart Toggle Icon */}
@@ -116,10 +116,10 @@ export default function ECommerceDemo() {
               /* Cart List Interface Screen */
               <div className="flex-grow flex flex-col justify-between h-full animate-fade-in">
                 <div>
-                  <h4 className="text-slate-900 font-extrabold text-xs mb-3 flex items-center gap-1.5">
+                  <h3 className="text-slate-900 font-extrabold text-xs mb-3 flex items-center gap-1.5">
                     <span onClick={() => setIsCartOpen(false)} className="cursor-pointer text-slate-600 hover:text-slate-900 mr-1">←</span>
                     Alış-veriş Səbəti
-                  </h4>
+                  </h3>
 
                   {cart.length === 0 ? (
                     <div className="text-slate-600 text-[10px] text-center py-10 font-medium">Səbət boşdur.</div>
@@ -129,7 +129,7 @@ export default function ECommerceDemo() {
                         <div key={item.product.id} className="p-2 rounded-xl bg-[#FFFFFF] border border-black/5 flex items-center justify-between gap-2">
                           <span className="text-xl">{item.product.image}</span>
                           <div className="flex-grow min-w-0">
-                            <h5 className="text-slate-900 text-[10px] font-bold truncate leading-tight">{item.product.name}</h5>
+                            <h4 className="text-slate-900 text-[10px] font-bold truncate leading-tight">{item.product.name}</h4>
                             <span className="text-mor text-[10px] font-bold block mt-0.5">{item.product.price} AZN</span>
                           </div>
                           
@@ -171,7 +171,7 @@ export default function ECommerceDemo() {
                       <div className="w-full aspect-square rounded-xl bg-black/[0.03] border border-black/5 flex items-center justify-center text-3xl select-none">
                         {p.image}
                       </div>
-                      <h4 className="text-slate-900 font-bold text-[10px] leading-snug mt-2 truncate w-full">{p.name}</h4>
+                      <h3 className="text-slate-900 font-bold text-[10px] leading-snug mt-2 truncate w-full">{p.name}</h3>
                       <span className="text-slate-600 text-[8px] font-medium block mt-0.5">{p.category}</span>
                     </div>
 

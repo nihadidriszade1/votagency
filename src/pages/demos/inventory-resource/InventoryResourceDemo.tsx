@@ -89,7 +89,7 @@ export default function InventoryResourceDemo() {
 
                 {/* Product Name */}
                 <div className="mb-4">
-                  <h4 className="text-slate-900 font-extrabold text-sm sm:text-base leading-snug">{p.name}</h4>
+                  <h2 className="text-slate-900 font-extrabold text-sm sm:text-base leading-snug">{p.name}</h2>
                   
                   {/* Current Qty Display */}
                   <div className="flex items-center gap-2 mt-3">

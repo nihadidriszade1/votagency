@@ -120,7 +120,7 @@ export default function AppointmentsProjectDemo() {
           
           {/* Day / Təqvim Selector Column (Left side) */}
           <div className="lg:col-span-5 p-6 rounded-2xl bg-white/20 border border-black/5 space-y-4">
-            <h3 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3">Görüş Gününü Seçin</h3>
+            <h2 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3">Görüş Gününü Seçin</h2>
             
             <div className="flex flex-col gap-2.5">
               {schedule.map((day, idx) => (
@@ -138,7 +138,7 @@ export default function AppointmentsProjectDemo() {
                   }`}
                 >
                   <div>
-                    <h4 className="font-extrabold text-sm leading-snug">{day.dayName}</h4>
+                    <h3 className="font-extrabold text-sm leading-snug">{day.dayName}</h3>
                     <span className="text-[10px] text-slate-600 font-medium block mt-0.5">{day.date}</span>
                   </div>
                   
@@ -154,9 +154,9 @@ export default function AppointmentsProjectDemo() {
           {/* Slots & Registration Form Column (Right side) */}
           <div className="lg:col-span-7 p-6 rounded-2xl bg-white/30 border border-black/5 space-y-6">
             <div>
-              <h3 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3 mb-4">
+              <h2 className="text-slate-900 font-extrabold text-sm font-heading border-b border-black/5 pb-3 mb-4">
                 {selectedDay.dayName} ({selectedDay.date}) üçün Boş Saatlar
-              </h3>
+              </h2>
               
               {/* Hour Slots Grid */}
               <div className="grid grid-cols-2 gap-3">
@@ -195,7 +195,7 @@ export default function AppointmentsProjectDemo() {
             {/* Registration fields (shown only when a slot is chosen) */}
             {selectedSlotId ? (
               <form onSubmit={handleBook} className="border-t border-black/5 pt-6 space-y-4 animate-fade-in">
-                <h4 className="text-slate-900 font-extrabold text-xs uppercase tracking-wider mb-2">Qeydiyyat Məlumatları</h4>
+                <h3 className="text-slate-900 font-extrabold text-xs uppercase tracking-wider mb-2">Qeydiyyat Məlumatları</h3>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>

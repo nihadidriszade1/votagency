@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router'
 import { YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
 import { Menyu } from '../components/yeni/Menyu'
 import { Fiqur } from '../components/yeni/Fiqur'
+import SmmPaketler from '../components/yeni/SmmPaketler'
 import { MuracietFormu } from '../components/yeni/MuracietFormu'
 import { EMAIL, waLink } from '../data/vot'
 import { ruSehifeler, type RuSehifeM } from '../data/ruSehifeler'
@@ -63,6 +64,8 @@ function Sehife({ x }: { x: RuSehifeM }) {
             <ul className="v-dxgrid">{x.daxildir.map((d, i) => <li key={d.b} className="v-dx"><span className="v-snum">{String(i + 1).padStart(2, '0')}</span><h3>{d.b}</h3><p>{d.t}</p></li>)}</ul>
           </div></section>
         )}
+
+        {x.yol === '/ru/smm' && <SmmPaketler />}
 
         {x.demo && (
           <section className="v-sec v-dark v-sist" aria-labelledby="h-demo"><div className="v-wrap v-xdemo">

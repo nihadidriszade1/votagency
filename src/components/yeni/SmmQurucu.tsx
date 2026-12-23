@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { waLink } from '../../data/vot'
+import { WHATSAPP } from '../../data/vot'
+import { t } from '../../dil'
 import { smmPaketler, videolar, platformalar, elaveler, type Qiymetler, type SmmPaket } from '../../data/smmPaketler'
 
 // "Öz şəhərini qur": hər Reels, post və story şəhərdə bir pəncərə yandırır, hər xidmət öz personajını gətirir.
@@ -8,7 +9,7 @@ const BOS: Secim = { v: { danisiq: 0, mehsul: 0, film: 0, animasiya: 0 }, post: 
 const pul = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0')
 const paketden = (p: SmmPaket): Secim => {
   const an = p.id === 'seher' ? 1 : 0, d = Math.ceil((p.reels - an) / 2)
-  return { v: { danisiq: d, mehsul: p.reels - an - d, film: 0, animasiya: an }, post: p.post, story: p.story, pl: platformalar.slice(0, p.say), el: p.id === 'mehelle' ? [] : p.id === 'rayon' ? ['reklam', 'cavab'] : ['reklam', 'aparici', 'cavab'] }
+  return { v: { danisiq: d, mehsul: p.reels - an - d, film: 0, animasiya: an }, post: p.post, story: p.story, pl: platformalar.slice(0, p.say), el: p.id === 'mehelle' ? [] : ['reklam', 'cavab'] }
 }
 const videoSay = (s: Secim) => Object.values(s.v).reduce((a, b) => a + b, 0)
 // Seçimin hamısını əhatə edən ən kiçik hazır paket
@@ -24,9 +25,9 @@ const PENCERE = BINA.flatMap(([x, w, h, c, r]) => Array.from({ length: c * r }, 
   .map((p, i) => ({ ...p, s: (i * 37) % 101 })).sort((a, b) => a.s - b.s)
 const ALOV = ['M204 250C200 190 214 130 246 84c10 40 16 104 12 166z', 'M262 250c-2-74 8-142 40-196 18 52 24 124 16 196z', 'M322 250c4-60 2-118 18-150 24 36 36 92 32 150z']
 
-function Say({ ad, t, n, ad1, set, max = 20, add = 1 }: { ad: string; t: string; n: number; ad1?: string; set: (n: number) => void; max?: number; add?: number }) {
+function Say({ ad, izah, n, ad1, set, max = 20, add = 1 }: { ad: string; izah: string; n: number; ad1?: string; set: (n: number) => void; max?: number; add?: number }) {
   return (
-    <div className="v-qr-s"><div><b>{ad}</b><p>{t}</p></div>
+    <div className="v-qr-s"><div><b>{ad}</b><p>{izah}</p></div>
       <div className="v-qr-n"><button aria-label={`Azalt: ${ad}`} disabled={n === 0} onClick={() => set(Math.max(0, n - add))}>−</button><output aria-label={ad1 ?? ad}>{n}</output><button aria-label={`Artır: ${ad}`} disabled={n >= max} onClick={() => set(Math.min(max, n + add))}>+</button></div>
     </div>
   )
@@ -49,8 +50,8 @@ export default function SmmQurucu({ q }: { q: Qiymetler }) {
   const dolu = vs + s.post + s.story + s.el.length > 0
   const deyis = (k: 'pl' | 'el', x: string) => setS((e) => ({ ...e, [k]: e[k].includes(x) ? e[k].filter((y) => y !== x) : [...e[k], x] }))
   const isiq = [...Array(vs).fill('v'), ...Array(s.post).fill('o'), ...Array(s.story).fill('t')]
-  const kimler: [boolean, string, string][] = [[vs > 0, 'pisik', 'Çəkiliş'], [s.post > 0, 'tovuz', 'Dizayn'], [s.story > 0, 'p-xoruz', 'Story'], [s.pl.length > 1, 'ahtapot', 'Platformalar'], [s.el.includes('reklam'), 'tulku', 'Reklam'], [s.el.includes('aparici'), 'p-bayqus', 'Aparıcı'], [s.el.includes('cavab'), 'it', 'Şərhlər'], [s.el.includes('catbot'), 'tutuqusu', 'Çatbot']]
-  const mesaj = `Salam, VOT! Öz paketimi yığdım.${ad ? `\nBiznes: ${ad}` : ''}\n${setirler.map((x) => `${x.ad}: ${x.say}`).join('\n')}${cem !== null ? `\nCəmi: ${pul(cem)} ₼ / ay` : ''}`
+  const kimler: [boolean, string, string][] = [[vs > 0, 'pisik', 'Çəkiliş'], [s.post > 0, 'tovuz', 'Dizayn'], [s.story > 0, 'p-xoruz', 'Story'], [s.pl.length > 1, 'ahtapot', 'Platformalar'], [s.el.includes('reklam'), 'tulku', 'Reklam'], [s.el.includes('cavab'), 'it', 'Şərhlər'], [s.el.includes('catbot'), 'tutuqusu', 'Çatbot']]
+  const mesaj = [t('Salam, VOT! Öz paketimi yığdım.'), ad && `${t('Biznes')}: ${ad}`, ...setirler.map((x) => `${t(x.ad)}: ${x.say === 'Var' ? t('Var') : x.say}`), cem !== null && `${t('Cəmi')}: ${pul(cem)} ₼`].filter(Boolean).join('\n')
   return (
     <section className="v-sec v-dark v-qr" id="oz-paketim" aria-labelledby="h-qurucu">
       <div className="v-wrap">
@@ -61,10 +62,10 @@ export default function SmmQurucu({ q }: { q: Qiymetler }) {
             <div className="v-qr-h" role="group" aria-label="Haradan başlayaq?"><span>Haradan başlayaq?</span>
               {smmPaketler.map((p) => <button key={p.id} onClick={() => setS(paketden(p))}>{p.ad}</button>)}<button onClick={() => setS(BOS)}>Sıfırdan</button></div>
             <h3>Videolar</h3>
-            {videolar.map((v) => <Say key={v.id} ad={v.ad} t={v.t} n={s.v[v.id]} set={(n) => setS((e) => ({ ...e, v: { ...e.v, [v.id]: n } }))} />)}
+            {videolar.map((v) => <Say key={v.id} ad={v.ad} izah={v.t} n={s.v[v.id]} set={(n) => setS((e) => ({ ...e, v: { ...e.v, [v.id]: n } }))} />)}
             <h3>Səhifənin gündəlik işi</h3>
-            <Say ad="Post" t="Brendinizin rəngində şəkil və ya karusel" n={s.post} max={30} set={(n) => setS({ ...s, post: n })} />
-            <Say ad="Story" t="Günün xəbəri, sual, sifariş linki" n={s.story} max={32} add={2} set={(n) => setS({ ...s, story: n })} />
+            <Say ad="Post" izah="Brendinizin rəngində şəkil və ya karusel" n={s.post} max={30} set={(n) => setS({ ...s, post: n })} />
+            <Say ad="Story" izah="Günün xəbəri, sual, sifariş linki" n={s.story} max={32} add={2} set={(n) => setS({ ...s, story: n })} />
             <h3>Harada paylaşaq?</h3>
             <div className="v-qr-c">{platformalar.map((p) => <button key={p} aria-pressed={s.pl.includes(p)} onClick={() => deyis('pl', p)}>{p}</button>)}</div>
             <h3>Əlavə güc</h3>
@@ -88,8 +89,8 @@ export default function SmmQurucu({ q }: { q: Qiymetler }) {
               {pk && (pq !== null && cem !== null
                 ? (pq < cem ? <p className="v-qr-ipucu"><b>{`${pk.ad} paketi ${pul(cem - pq)} ₼ ucuz başa gəlir.`}</b> Seçdiklərinizin hamısı onun içindədir. <a href="#paketler">Paketə baxın</a></p> : null)
                 : <p className="v-qr-ipucu"><b>{`Bu seçim ${pk.ad} paketinə sığır.`}</b> Hazır paket daha ucuz olsa, burada özümüz deyəcəyik. <a href="#paketler">Paketə baxın</a></p>)}
-              <a className="v-btn v-btn--p" href={waLink(mesaj)} target="_blank" rel="noopener" aria-disabled={!dolu}>Paketimi WhatsApp-a göndər</a>
-              <p className="v-qr-q">Qiymət bir ay üçündür: ssenari, çəkiliş, montaj və paylaşım daxildir. Reklam büdcəsi ayrıdır.</p>
+              <a className="v-btn v-btn--p" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mesaj)}`} target="_blank" rel="noopener" aria-disabled={!dolu}>Paketimi WhatsApp-a göndər</a>
+              <p className="v-qr-q">Qiymət bir ay və Bakı üçündür: ssenari, çəkiliş, montaj və paylaşım daxildir. Model haqqı və reklam büdcəsi daxil deyil. Rayonlar üçün qiymət fərqlidir.</p>
             </div>
           </div>
         </div>

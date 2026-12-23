@@ -2,11 +2,15 @@ import { useState } from 'react'
 import { Fiqur } from './Fiqur'
 import SmmQurucu from './SmmQurucu'
 import { waLink } from '../../data/vot'
-import { smmPaketler, sexsiBrend, qiymetler, tamdir, type Qiymetler, type SmmPaket } from '../../data/smmPaketler'
+import { DIL } from '../../dil'
+import { smmPaketler, sexsiBrend, qiymetler, tamdir, DAXIL, DAXIL_DEYIL, type Qiymetler, type SmmPaket } from '../../data/smmPaketler'
 
 const hamisi = [...smmPaketler, sexsiBrend]
 // eslint-disable-next-line react-refresh/only-export-components
 export const PAKET_GORUNUR = tamdir(qiymetler)
+// Google və AI üçün qiymətlər (JSON-LD)
+// eslint-disable-next-line react-refresh/only-export-components
+export const paketTeklif = (url: string) => hamisi.map((p) => ({ '@type': 'Offer', name: `${p.ad} SMM paketi`, url: `${url}#paketler`, areaServed: { '@type': 'City', name: 'Bakı' }, priceSpecification: { '@type': 'UnitPriceSpecification', price: qiymetler.paket[p.id], priceCurrency: 'AZN', unitCode: 'MON' } }))
 // eslint-disable-next-line react-refresh/only-export-components
 export const pul = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0')
 const wa = (p: SmmPaket) => waLink(`Salam, VOT! "${p.ad}" SMM paketi haqqında danışmaq istəyirəm.`)
@@ -21,13 +25,13 @@ const Siyahi = ({ p }: { p: SmmPaket }) => <ul className="v-pk-s">{[p.cekilis, p
 const Duymeler = ({ p, ag, pdf }: { p: SmmPaket; ag?: boolean; pdf: boolean }) => (
   <div className="v-pk-d">
     <a className={`v-btn ${ag ? 'v-btn--w' : 'v-btn--p'}`} href={wa(p)} target="_blank" rel="noopener">Bu paketi istəyirəm</a>
-    {pdf && <a className="v-pk-pdf" href={`/paketler/vot-${p.id}-paketi.pdf`} target="_blank" rel="noopener">PDF kimi yüklə</a>}
+    {pdf && DIL === 'az' && <a className="v-pk-pdf" href={`/paketler/vot-${p.id}-paketi.pdf`} target="_blank" rel="noopener">PDF kimi yüklə</a>}
   </div>
 )
 
 const setir: [string, (p: SmmPaket) => string][] = [
   ['Reels', (p) => `${p.reels}`], ['Post', (p) => `${p.post}`], ['Story', (p) => `${p.story}`], ['Çəkiliş günü', (p) => p.cekilis[0]], ['Platforma', (p) => p.platforma],
-  ['Reklamın idarəsi', (p) => (p.id === 'rayon' || p.id === 'seher' ? 'Var' : 'Əlavə seçim')], ['Peşəkar aparıcı', (p) => (p.id === 'seher' ? 'Var' : p.id === 'sexsi-brend' ? 'Lazım deyil' : 'Əlavə seçim')],
+  ['Reklamın idarəsi', (p) => (p.id === 'prospekt' || p.id === 'seher' ? 'Var' : 'Əlavə seçim')],
 ]
 
 // q yalnız qiymət panelindən gəlir; saytda qiymətlər data/smmPaketler.ts-dəndir
@@ -43,7 +47,8 @@ export default function SmmPaketler({ q = qiymetler, taslaq = false }: { q?: Qiy
       <section className="v-sec v-pk" id="paketler" aria-labelledby="h-paket">
         <div className="v-wrap">
           <h2 id="h-paket" className="v-h2">SMM paketləri</h2>
-          <p className="v-lead">Əvvəl məhəlləniz sizi tanısın, sonra rayon, sonra bütün şəhər. Haradan başlamağı siz seçirsiniz.</p>
+          <p className="v-lead">Əvvəl məhəlləniz sizi tanısın, sonra prospekt, sonra bütün şəhər. Haradan başlamağı siz seçirsiniz.</p>
+          <p className="v-pk-bolge"><b>Qiymətlər Bakı üçündür.</b> Rayonlar üçün qiymət fərqlidir: şəhərinizi yazın, dəqiq məbləği deyək. <a href={waLink('Salam, VOT! Rayondanam, SMM paketinin qiymətini bilmək istəyirəm.')} target="_blank" rel="noopener">Rayon qiymətini soruşun</a></p>
           {muddet.length > 0 && (
             <div className="v-pk-ay" role="group" aria-label="Ödəniş müddəti">
               {(['1', ...muddet] as const).map((m) => <button key={m} aria-pressed={ay === m} onClick={() => setAy(m)}>{`${m} aylıq`}{m !== '1' && <em>{`−${q.endirim[m]}%`}</em>}</button>)}
@@ -59,7 +64,7 @@ export default function SmmPaketler({ q = qiymetler, taslaq = false }: { q?: Qiy
                 <Say p={p} />
                 <p className="v-pk-soz">{p.soz}</p>
                 <Siyahi p={p} />
-                <Duymeler p={p} ag={p.id === 'rayon'} pdf={!taslaq} />
+                <Duymeler p={p} ag={p.id === 'prospekt'} pdf={!taslaq} />
               </article>
             ))}
           </div>
@@ -81,7 +86,10 @@ export default function SmmPaketler({ q = qiymetler, taslaq = false }: { q?: Qiy
               <tbody>{setir.map(([a, f]) => <tr key={a}><th scope="row">{a}</th>{hamisi.map((p) => <td key={p.id}>{f(p)}</td>)}</tr>)}</tbody>
             </table></div>
           </details>
-          <p className="v-pk-qeyd">Reklam büdcəsi qiymətə daxil deyil: onu birbaşa Instagram və Facebook-a siz ödəyirsiniz. Bakıdan kənar çəkilişdə yol xərci ayrıca hesablanır.</p>
+          <div className="v-pk-dx">
+            <div><h3>Qiymətə daxildir</h3><ul className="v-pk-s">{DAXIL.map((d) => <li key={d}>{d}</li>)}</ul></div>
+            <div data-yox="1"><h3>Qiymətə daxil deyil</h3><ul className="v-pk-s">{DAXIL_DEYIL.map((d) => <li key={d}>{d}</li>)}</ul></div>
+          </div>
         </div>
       </section>
       <SmmQurucu q={q} />

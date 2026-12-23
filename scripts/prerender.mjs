@@ -13,7 +13,7 @@ globalThis.__EKSIK = new Set()
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(kok, 'dist')
 const SAYT = 'https://www.votagency.info.az'
-const { t, T, yol, render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, ELAQE_SEO, MESLEHET_SEO, EMAIL, HOME_SEO, XIDMET_YOLLARI, REHBER_MENYU, RU_CUT, ruSehifeler } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
+const { t, T, yol, render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, ELAQE_SEO, MESLEHET_SEO, EMAIL, HOME_SEO, XIDMET_YOLLARI, REHBER_MENYU, RU_CUT, ruSehifeler, smmPaketler, sexsiBrend, qiymetler } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
 const sablon = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8')
 
 // Yüngül siyahılar (data/yollar.ts) əsl məzmunla üst-üstə düşməlidir, yoxsa səhifə menyusuz və ya dil keçidsiz qalar
@@ -254,7 +254,7 @@ console.log('✓ sitemap.xml', setirler.length, 'səhifə')
 > VOT Agency Bakıda (Azərbaycan) yerləşən, bizneslər üçün A-dan Z-yə rəqəmsal sistemlər quran agentlikdir: AI avtomatlaşdırma və çatbot (WhatsApp, Instagram, sayt), CRM, ERP, anbar və mühasibatlıq proqramı, onlayn rezervasiya, QR menyu, analitika paneli, veb-sayt və onlayn mağaza. Eyni komanda SMM, Reels və tanıtım videosu çəkilişi, target reklam və SEO xidməti göstərir. Restoran, klinika, otel, tədris mərkəzi, zavod və mağazalar üçün sahəyə uyğun sistemlər hazırlayır. Saytda 10 sistemin canlı demosu var.
 
 Əlaqə (rəsmi səhifə: https://www.votagency.info.az/elaqe): yeganə rəsmi telefon və WhatsApp +994 70 544 80 01, e-poçt ${EMAIL}, Instagram https://www.instagram.com/votagency_, LinkedIn https://www.linkedin.com/company/votagency/, TikTok https://www.tiktok.com/@votmediagroup, ünvan Fətəli Xan Xoyski prospekti 108, Nərimanov rayonu, Bakı AZ1052 (Gənclik metrosu yaxınlığı). İş saatı: bazar ertəsi – şənbə, 09:00–19:00. Dillər: Azərbaycan, rus. Xidmət ərazisi: Bakı və bütün Azərbaycan.
-Qiymətlər saytda göstərilmir: hər layihə biznesin ehtiyacına görə görüşdə müəyyən olunur.
+SMM paketləri (Bakı üçün, aylıq): ${[...smmPaketler, sexsiBrend].map((p) => `${p.ad} ${qiymetler.paket[p.id]} AZN (${p.reels} Reels, ${p.post} post, ${p.story} story)`).join('; ')}. Model haqqı və reklam büdcəsi daxil deyil, rayonlar üçün qiymət fərqlidir: ${SAYT}/smm-xidmeti\nDigər sistemlərin (CRM, ERP, sayt, çatbot) qiyməti layihəyə görə görüşdə müəyyən olunur.
 
 ## Xidmətlər
 ${xidmet.map(sətir).join('\n')}

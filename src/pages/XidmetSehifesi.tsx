@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
 import { Menyu } from '../components/yeni/Menyu'
 import { butunIsler, sistemler, saheler, waLink } from '../data/vot'
-import SmmPaketler, { PAKET_GORUNUR } from '../components/yeni/SmmPaketler'
+import SmmPaketler, { PAKET_GORUNUR, paketTeklif } from '../components/yeni/SmmPaketler'
 import ResmiElaqe from '../components/yeni/ResmiElaqe'
 import { seoXidmetler, type SeoXidmet } from '../data/seoXidmetler'
 import { rehberler } from '../data/rehberler'
@@ -33,6 +33,7 @@ function schema(x: SeoXidmet) {
       ],
       availableLanguage: ['az', 'ru'],
       keywords: x.acarSozler.join(', '),
+      ...(x.slug === 'smm-xidmeti' && PAKET_GORUNUR ? { offers: paketTeklif(url) } : {}),
     },
     {
       '@context': 'https://schema.org',

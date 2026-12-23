@@ -31,9 +31,9 @@ export const seoXidmetler: SeoXidmet[] = [
     slug: 'smm-xidmeti',
     ad: 'SMM xidməti',
     qisaTesvir: 'Instagram və TikTok strategiyası, kontent planı, Reels və aylıq satış yönümlü idarəçilik.',
-    title: 'SMM xidməti Bakıda — sosial media idarəçiliyi | VOT Agency',
+    title: 'SMM xidməti Bakıda: paketlər və qiymətlər | VOT Agency',
     description:
-      'Bakıda SMM xidməti: Instagram və TikTok səhifəsinin idarəçiliyi, kontent planı, Reels çəkilişi və target reklam. VOT Agency ilə pulsuz SWOT analizi.',
+      'Bakıda SMM paketləri ayda 800 ₼-dan: Reels çəkilişi, post, story, reklam. Hazır paket seçin və ya öz paketinizi yığın, qiyməti dərhal görün.',
     h1: 'SMM xidməti',
     vurgu: 'Instagram və TikTok üçün',
     giris:
@@ -57,7 +57,7 @@ export const seoXidmetler: SeoXidmet[] = [
       { s: 'SMM xidmətinə nələr daxildir?', c: 'Strategiya, kontent planı, Reels və post çəkilişi, montaj, dizayn, paylaşım, şərh və mesajların idarəsi, target reklam və aylıq hesabat. Paket biznesinizin ehtiyacına görə qurulur.' },
       { s: 'Nəticəni nə vaxt görmək olar?', c: 'Səhifənin görünüşü ilk ayda dəyişir. Davamlı izləyici və müraciət artımı adətən 2–3 aylıq ardıcıl işdən sonra görünür; reklamla bu müddət qısalır.' },
       { s: 'Yalnız Bakıda işləyirsiniz?', c: 'Xeyr. Bakıdan əlavə Şəki, Gəncə, Sumqayıt və digər bölgələrdə də çəkiliş edirik; idarəçilik isə bütün Azərbaycan üzrə uzaqdan aparılır.' },
-      { s: 'Qiymət necə müəyyən olunur?', c: 'Ayda neçə Reels və post lazım olduğundan, çəkiliş günlərindən və reklam büdcəsindən asılıdır. Pulsuz analizdən sonra dəqiq təklif göndəririk.' },
+      { s: 'Qiymət necə müəyyən olunur?', c: 'Hazır paketlər Bakıda ayda 800 ₼-dan başlayır, öz paketinizi də bu səhifədə yığıb qiymətini görə bilərsiniz. Ssenari, çəkiliş, montaj və paylaşım daxildir, model haqqı və reklam büdcəsi daxil deyil. Rayonlar üçün qiymət fərqlidir.' },
     ],
     videolar: ['vot-backstage', 'baloglan-sadliq-sarayi', 'kolya-zinet'],
     acarSozler: ['smm xidməti', 'smm bakı', 'smm agentliyi', 'sosial media idarəçiliyi', 'instagram idarəçiliyi', 'smm qiymətləri'],

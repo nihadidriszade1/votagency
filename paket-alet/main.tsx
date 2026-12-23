@@ -12,12 +12,13 @@ type Sahe = [string, string, string]
 const PAKET: Sahe[] = [...smmPaketler, sexsiBrend].map((p) => [`paket.${p.id}`, p.ad, '₼ / ay'])
 const HISSE: Sahe[] = [...videolar.map((v): Sahe => [`hisse.${v.id}`, v.ad, '₼ / 1 video']), ['hisse.post', 'Post', '₼ / 1 post'], ['hisse.story', 'Story', '₼ / 1 story'], ['hisse.platforma', 'Əlavə platforma', '₼, birincidən sonra hər biri'], ...elaveler.map((e): Sahe => [`hisse.${e.id}`, e.ad, '₼ / ay'])]
 const END: Sahe[] = [['endirim.3', '3 aylıq ödəniş', '% endirim, istəsəniz'], ['endirim.6', '6 aylıq ödəniş', '% endirim, istəsəniz']]
-const AC = 'vot-smm-qiymet-1'
+const AC = 'vot-smm-qiymet-2'
+const ILK: Record<string, string> = Object.fromEntries((['paket', 'hisse', 'endirim'] as const).flatMap((g) => Object.entries(qiymetler[g]).filter(([, n]) => n !== null).map(([k, n]) => [`${g}.${k}`, String(n)])))
 const oxu = (): Record<string, string> => { try { return JSON.parse(localStorage.getItem(AC) ?? '{}') } catch { return {} } }
 
 function Panel() {
   const hot = (window as unknown as { claude?: { hot?: { data?: Record<string, string>; snapshot?: (f: () => unknown) => void } } }).claude?.hot
-  const [d, setD] = useState<Record<string, string>>(() => ({ ...oxu(), ...(hot?.data ?? {}) }))
+  const [d, setD] = useState<Record<string, string>>(() => ({ ...ILK, ...oxu(), ...(hot?.data ?? {}) }))
   const [kocdu, setKocdu] = useState('')
   useEffect(() => { try { localStorage.setItem(AC, JSON.stringify(d)) } catch { /* yaddaş bağlıdır */ } hot?.snapshot?.(() => d) }, [d, hot])
   const say = (k: string) => { const n = parseInt((d[k] ?? '').replace(/\D/g, ''), 10); return Number.isFinite(n) ? n : null }
@@ -31,7 +32,7 @@ function Panel() {
     <div className="vy">
       <section className="a-panel"><div className="v-wrap">
         <h1>Qiymətləri yazın, saytda necə görünəcəyinə baxın</h1>
-        <p>Bu hissəni yalnız siz görürsünüz. Yazdığınız rəqəm aşağıdakı paketlərdə və qurucuda dərhal görünür, bu brauzerdə yadda qalır.</p>
+        <p>Bu hissəni yalnız siz görürsünüz. Paket qiymətləri sizin dedikləriniz, qurucununkular isə mənim təklifimdir: istədiyinizi dəyişin. Yazdığınız rəqəm aşağıdakı paketlərdə və qurucuda dərhal görünür, bu brauzerdə yadda qalır.</p>
         {Qrup('Hazır paketlər', PAKET)}{Qrup('Qurucu: bir ədədin qiyməti', HISSE)}{Qrup('Uzun müddətə endirim', END)}
         <div className="a-alt"><button className="v-btn v-btn--p" onClick={kocur}>Qiymətləri köçür</button><span role="status">{kocdu || `${yazilan} / ${hamisi.length} qiymət yazılıb`}</span></div>
         {kocdu.startsWith('Köçürmək') && <pre>{metn}</pre>}

@@ -9,7 +9,7 @@ export const homeFaqItems: FaqItem[] = [
     kateqoriya: 'SMM & Reklam',
     sual: 'Bakıda SMM xidməti qiymətləri necə müəyyən olunur?',
     cavab:
-      'SMM xidmətinin qiyməti biznesinizin sahəsinə, aylıq Reels və post sayına, çəkiliş günlərinə və target reklam büdcəsinə görə fərdi hesablanır. İşə başlamazdan əvvəl səhifəniz üçün pulsuz SWOT analizi və şəffaf təklif hazırlayırıq.',
+      'Hazır SMM paketləri Bakıda ayda 800 ₼-dan başlayır, qiymət Reels, post və story sayına görə dəyişir. SMM səhifəmizdə öz paketinizi yığıb qiymətini dərhal görə bilərsiniz. Model haqqı və reklam büdcəsi daxil deyil, rayonlar üçün qiymət fərqlidir.',
   },
   {
     kateqoriya: 'SEO & Google',

@@ -3,6 +3,7 @@ import type { CSSProperties, MouseEvent as ReactMouse, ReactNode } from 'react'
 import { Link } from 'react-router'
 import '../seher.css'
 import { MuracietFormu } from '../components/yeni/MuracietFormu'
+import { Karusel } from '../components/yeni/Karusel'
 import { Fiqur } from '../components/yeni/Fiqur'
 import { seherQur } from '../lib/seherGL'
 import { Loqo, YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
@@ -11,7 +12,7 @@ import { usePageSeo } from '../hooks/usePageSeo'
 import { useSiteData } from '../context/SiteDataContext'
 import {
   sistemler, aiHeller, saheler, evezEdir, musteriler, elaveMusteriler, saytlar,
-  smmIsler, reyler, komanda, proses, xidmetler, kateqoriyalar, waLink, EMAIL, UNVAN,
+  reyler, komanda, proses, xidmetler, kateqoriyalar, waLink, EMAIL, UNVAN,
 } from '../data/vot'
 
 // Ana səhifənin "VOT şəhəri" prototipi. Bütün məlumat data/vot.ts-dən gəlir; burada yalnız düzülüş və yer adları var.
@@ -237,37 +238,18 @@ function Ustalar() {
   )
 }
 
-/* Açıq hava kinoteatrı: bütün SMM işləri bir ekranda */
+/* Video işləri: lunapark karuseli */
 function Kino() {
-  const [n, setN] = useState(0)
-  const [oyna, setOyna] = useState(false)
-  const v = smmIsler[n]
   return (
     <div className="s-kino" id="isler">
       <div className="s-bolme-bas">
         <h2>SMM və video: çəkirik, montaj edirik, reklama veririk.</h2>
         <div>
-          <p>Ssenari, çəkiliş və montaj öz komandamızdadır. Səsli izləmək üçün videoya toxunun.</p>
+          <p>Ssenari, çəkiliş və montaj öz komandamızdadır. Karuseli fırladın, səsli izləmək üçün videoya toxunun.</p>
           <a className="s-kecid" href={waLink('Salam, VOT! SMM və çəkiliş paketləri haqqında məlumat istəyirəm.')} target="_blank" rel="noopener">SMM paketlərini soruşun</a>
         </div>
       </div>
-      <div className="s-ekran-yeri">
-        <div className="s-ekran">
-          <img className="s-ekran-fon" src={v.poster} alt="" loading="lazy" />
-          {oyna
-            ? <video key={v.src} src={v.src} poster={v.poster} controls autoPlay playsInline />
-            : <button onClick={() => setOyna(true)} aria-label={`${v.musteri}: ${v.ne}, videonu oynat`}><img src={v.poster} alt="" loading="lazy" className={v.uf || v.genis ? 'uf' : ''} /><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" /></svg></i></button>}
-        </div>
-        <img className="s-kino-sekil" src={S('kino')} alt="" loading="lazy" width="2200" height="1238" />
-      </div>
-      <p className="s-indi" aria-live="polite"><b>{v.musteri}</b> {v.ne}</p>
-      <div className="s-afisa" role="group" aria-label="Videolar">
-        {smmIsler.map((x, i) => (
-          <button key={x.src} aria-pressed={i === n} onClick={() => { setN(i); setOyna(true) }}>
-            <img src={x.poster} alt="" loading="lazy" /><span><b>{x.musteri}</b>{x.ne}</span>
-          </button>
-        ))}
-      </div>
+      <Karusel />
     </div>
   )
 }

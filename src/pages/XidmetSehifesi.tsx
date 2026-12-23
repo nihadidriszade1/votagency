@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
 import { Menyu } from '../components/yeni/Menyu'
 import { butunIsler, sistemler, saheler, waLink } from '../data/vot'
+import SmmPaketler, { PAKET_GORUNUR } from '../components/yeni/SmmPaketler'
 import ResmiElaqe from '../components/yeni/ResmiElaqe'
 import { seoXidmetler, type SeoXidmet } from '../data/seoXidmetler'
 import { rehberler } from '../data/rehberler'
@@ -95,7 +96,9 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
             <p className="v-lead">{x.giris}</p>
             <div className="v-cta">
               <a className="v-btn v-btn--p" href={whatsappLink} target="_blank" rel="noopener noreferrer">WhatsApp-da yazın</a>
-              <a className="v-btn v-btn--s" href="/#elaqe">Pulsuz görüş təyin edin</a>
+              {x.slug === 'smm-xidmeti' && PAKET_GORUNUR
+                ? <a className="v-btn v-btn--s" href="#paketler">Paketlərə baxın</a>
+                : <a className="v-btn v-btn--s" href="/#elaqe">Pulsuz görüş təyin edin</a>}
             </div>
               <Personaj slug={x.slug} />
             <dl className="v-gost">
@@ -105,6 +108,8 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
             </dl>
           </div>
         </section>
+
+        {x.slug === 'smm-xidmeti' && <SmmPaketler />}
 
         {/* Nələr daxildir */}
         <section className="v-sec" aria-labelledby="daxildir">

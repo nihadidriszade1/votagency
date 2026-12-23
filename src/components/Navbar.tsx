@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useScrollPosition } from '../hooks/useScrollPosition'
 import { useSiteData } from '../context/SiteDataContext'
+import { seoXidmetler } from '../data/seoXidmetler'
 import Button from './ui/Button'
 import VotLogo from './ui/VotLogo'
 
@@ -26,7 +27,8 @@ export default function Navbar() {
   const dropdownRef = useRef<HTMLLIElement>(null)
   const closeTimeoutRef = useRef<number | null>(null)
   const { data } = useSiteData()
-  const { seoServices, settings } = data
+  const { settings } = data
+  const seoServices = data.seoServices.length ? data.seoServices : seoXidmetler
 
   const isServiceRoute = seoServices.some((x) => `/${x.slug}` === location.pathname)
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
-import { rehberler } from '../../data/rehberler'
+import { Link, useLocation } from 'react-router'
+import { REHBER_MENYU, RU_CUT } from '../../data/yollar'
 import { saheler, xidmetler, waLink, TELEFON, EMAIL, INSTAGRAM, LINKEDIN, TIKTOK, UNVAN, IS_SAATI } from '../../data/vot'
 
 export const TEL_GOSTER = '070 544 80 01'
@@ -55,6 +55,7 @@ const menyu = [
 
 export function YeniNav({ ev = false }: { ev?: boolean }) {
   const [aciq, setAciq] = useState(false)
+  const ru = RU_CUT[useLocation().pathname.replace(/(.)\/$/, '$1')] ?? '/ru'
   const k = (h: string) => (ev ? h : `/${h}`)
   return (
     <header className="v-nav">
@@ -63,6 +64,7 @@ export function YeniNav({ ev = false }: { ev?: boolean }) {
         <nav aria-label="Əsas menyu">
           {menyu.map((m) => <a key={m.href} href={k(m.href)}>{m.ad}</a>)}
         </nav>
+        <Link className="v-dil" to={ru} lang="ru" hrefLang="ru" aria-label="RU, на русском">RU</Link>
         <a className="v-btn v-btn--p" href={k('#elaqe')}>Demo sifariş et</a>
         <button className="v-menu" aria-expanded={aciq} aria-controls="v-mob" onClick={() => setAciq(!aciq)}>
           {aciq ? 'Bağla' : 'Menyu'}
@@ -105,7 +107,7 @@ export function YeniFooter({ ev = false }: { ev?: boolean }) {
           <h3 style={{ marginTop: 20 }}>Məsləhətlər</h3>
           <Link to="/gorduyumuz-isler">Gördüyümüz işlər</Link>
           <Link to="/meslehetler">Bütün məsləhətlər</Link>
-          {rehberler.map((r) => <Link key={r.slug} to={`/${r.slug}`}>{r.ad}</Link>)}
+          {REHBER_MENYU.map((r) => <Link key={r.slug} to={`/${r.slug}`}>{r.ad}</Link>)}
         </nav>
         <div className="v-fcon">
           <h3>Əlaqə</h3>
@@ -122,7 +124,7 @@ export function YeniFooter({ ev = false }: { ev?: boolean }) {
       </div>
       <div className="v-wrap v-falt">
         <span>© {new Date().getFullYear()} VOT Agency. Bütün hüquqlar qorunur. Bakı, Azərbaycan.</span>
-        <span><Link to="/elaqe">Rəsmi əlaqə</Link> · <Link to="/mexfilik">Məxfilik</Link></span>
+        <span><Link to="/elaqe">Rəsmi əlaqə</Link> · <Link to="/mexfilik">Məxfilik</Link> · <Link to="/ru" lang="ru" hrefLang="ru">На русском</Link></span>
       </div>
     </footer>
   )

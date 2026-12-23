@@ -7,7 +7,7 @@ import { Karusel } from '../components/yeni/Karusel'
 import { Fiqur } from '../components/yeni/Fiqur'
 import { seherQur } from '../lib/seherGL'
 import { Loqo, YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
-import { numuneler } from '../data/rehberler'
+import { numuneler } from '../data/numuneler'
 import { usePageSeo } from '../hooks/usePageSeo'
 import { useSiteData } from '../context/SiteDataContext'
 import {
@@ -42,6 +42,8 @@ const nisanlar = [
   { r: 2, x: 0.795, y: 0.43, ad: 'Analitika', to: '/demo/analytics-bi' },
 ]
 
+// Canlı səhnə brauzer boşalanda qurulur ki, səhifə açılanda telefon donmasın
+const bosda = (f: () => void) => { if ('requestIdleCallback' in window) requestIdleCallback(f, { timeout: 1500 }); else setTimeout(f, 200) }
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const yum = (t: number) => t * t * (3 - 2 * t)
 const ara = (p: number, a: number, b: number) => yum(clamp((p - a) / (b - a)))
@@ -49,7 +51,7 @@ const ara = (p: number, a: number, b: number) => yum(clamp((p - a) / (b - a)))
 function Seher({ gunduz = false, usaq }: { gunduz?: boolean; usaq?: ReactNode }) {
   return (
     <>
-      <picture><source media="(max-width: 760px)" srcSet={S('gece-m')} /><img className="s-ada-g" src={S('gece')} alt="VOT şəhəri: bənövşəyi Vizual, firuzəyi Optimizasiya və narıncı Targetinq rayonları" width="3000" height="1688" fetchPriority={gunduz ? 'auto' : 'high'} loading={gunduz ? 'lazy' : 'eager'} /></picture>
+      <picture><source media="(max-width: 760px)" type="image/avif" srcSet="/seher/gece-m.avif" /><source media="(max-width: 760px)" srcSet={S('gece-m')} /><source type="image/avif" srcSet="/seher/gece.avif" /><img className="s-ada-g" src={S('gece')} alt="VOT şəhəri: bənövşəyi Vizual, firuzəyi Optimizasiya və narıncı Targetinq rayonları" width="3000" height="1688" fetchPriority={gunduz ? 'auto' : 'high'} loading={gunduz ? 'lazy' : 'eager'} /></picture>
       {gunduz && <picture><source media="(max-width: 760px)" srcSet={S('gunduz-m')} /><img className="s-ada-d" src={S('gunduz')} alt="" width="3000" height="1688" loading="lazy" /></picture>}
       {usaq}
     </>
@@ -139,7 +141,7 @@ function Giris() {
     const sebeke = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string; downlink?: number } }).connection
     const zeif = !!sebeke && (sebeke.saveData || /2g|3g/.test(sebeke.effectiveType ?? '') || (sebeke.downlink ?? 10) < 1.5)
     const basla = () => seherQur(cv, mob0, v, () => oldu).then((x) => { if (oldu) { x?.sil(); return } sehne = x; if (x) { bas = performance.now(); if (!zeif && !sakit) { v.src = '/seher/ekranlar.mp4'; if (gorunur) v.play().catch(() => {}) } } iste() }).catch(() => {})
-    const hazirda = () => { if (!oldu && !sebeke?.saveData) setTimeout(basla, 60) }
+    const hazirda = () => { if (!oldu && !sebeke?.saveData) bosda(basla) }
     if (document.readyState === 'complete') hazirda(); else window.addEventListener('load', hazirda, { once: true })
     window.addEventListener('scroll', iste, { passive: true }); window.addEventListener('resize', iste)
     el.addEventListener('pointermove', sican); el.addEventListener('pointerleave', cix); el.addEventListener('click', bas_)
@@ -551,6 +553,7 @@ export default function SeherHome() {
       <header className="s-nav">
         <Link to="/" aria-label="VOT Agency, ana səhifə"><Loqo acik /></Link>
         <nav aria-label="Əsas menyu" data-open={menu} id="s-menyu">{menyu.map(([h, a]) => <a key={h} href={h} onClick={() => setMenu(false)}>{a}</a>)}</nav>
+        <Link className="s-dil" to="/ru" lang="ru" hrefLang="ru" aria-label="RU, на русском">RU</Link>
         <a className="s-btn s-btn--p s-nav-cta" href="#elaqe" onClick={demoAc}>Demo sifariş et</a>
         <button className="s-menu" aria-expanded={menu} aria-controls="s-menyu" onClick={() => setMenu(!menu)}>{menu ? 'Bağla' : 'Menyu'}</button>
       </header>

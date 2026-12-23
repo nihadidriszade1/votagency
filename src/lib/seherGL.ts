@@ -63,7 +63,7 @@ void main(){
 
 export type Kadr = { ox: number; oy: number; W: number; H: number; s: [number, number, number]; h: [number, number, number]; f: number; g: number; par: [number, number]; bax: [number, number]; sican: [number, number, number]; guc: number; t: number }
 
-const sekil = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src })
+const sekil = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => { i.decode().then(() => ok(i), () => ok(i)) }; i.onerror = no; i.src = src })
 
 export async function seherQur(cv: HTMLCanvasElement, mob: boolean, video: HTMLVideoElement, dayan: () => boolean) {
   const ayar = { alpha: false, antialias: false, powerPreference: 'high-performance' } as const
@@ -78,12 +78,13 @@ export async function seherQur(cv: HTMLCanvasElement, mob: boolean, video: HTMLV
   for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]] as const) {
     const sh = gl.createShader(t)!
     const v2 = t === gl.VERTEX_SHADER ? '#version 300 es\n' + s.replace('attribute', 'in') : '#version 300 es\n' + s.replace('precision highp float;', 'precision highp float;out vec4 cix;\n#define texture2D texture\n#define SEHER(q) textureLod(A,q,uD)\n').replace('gl_FragColor', 'cix')
-    gl.shaderSource(sh, gl2 ? v2 : s.replace('precision highp float;', 'precision highp float;\n#define SEHER(q) texture2D(A,q)\n')); gl.compileShader(sh)
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { console.warn('Şəhər səhnəsi:', gl.getShaderInfoLog(sh)); return null }
-    gl.attachShader(pr, sh)
+    gl.shaderSource(sh, gl2 ? v2 : s.replace('precision highp float;', 'precision highp float;\n#define SEHER(q) texture2D(A,q)\n')); gl.compileShader(sh); gl.attachShader(pr, sh)
   }
   gl.linkProgram(pr)
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null
+  // Şeyder arxa planda yığılır: hazır olana qədər səhifə sərbəst qalır, statik şəkil görünür
+  const par = gl.getExtension('KHR_parallel_shader_compile')
+  while (par && !gl.isContextLost() && !gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) { await new Promise((r) => setTimeout(r, 30)); if (dayan()) return null }
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn('Şəhər səhnəsi:', gl.getProgramInfoLog(pr)); return null }
   gl.useProgram(pr)
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
   const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0)

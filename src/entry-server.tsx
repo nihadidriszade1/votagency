@@ -14,10 +14,21 @@ import InventoryResourceDemo from './pages/demos/inventory-resource/InventoryRes
 import ECommerceDemo from './pages/demos/ecommerce/ECommerceDemo'
 import AIAutomationDemo from './pages/demos/ai-automation/AIAutomationDemo'
 import AnalyticsBIDemo from './pages/demos/analytics-bi/AnalyticsBIDemo'
+import Daxili from './pages/Daxili'
+import RuSehife from './pages/RuSehife'
+import { KohneUst, KohneAlt } from './pages/KohneQabiq'
+import DemoAlt from './components/yeni/DemoAlt'
 
+export { XIDMET_YOLLARI, REHBER_MENYU, RU_CUT } from './data/yollar'
+export { ruSehifeler } from './data/ruSehifeler'
 export { seoXidmetler } from './data/seoXidmetler'
 
 const ssrDemos: DemoComponentMap = {
+  Daxili,
+  RuSehife,
+  KohneUst,
+  KohneAlt,
+  DemoAlt,
   WebsiteBuilderShowcase,
   CRMDemo,
   AccountingDemo,

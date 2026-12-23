@@ -524,3 +524,21 @@
 .vy .v-btn--k { border: 1.5px solid var(--ink); color: var(--ink); background: transparent; }
 .vy .v-mlink { color: inherit; text-decoration: none; } .vy .v-mlink:hover { color: var(--acc); }
 .v-fhes { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+
+/* Dil düyməsi və rusca səhifələr. Archivo-da kiril hərfi yoxdur, ona görə rusca mətn Golos ilə yazılır */
+.v-nav .v-dil { display: grid; place-items: center; min-width: 44px; min-height: 44px; font-size: 15px; font-weight: 700; color: #B9B3CB; text-decoration: none; margin-left: auto; }
+.v-nav .v-dil:hover { color: #fff; }
+@font-face { font-family: 'VRu'; src: url('/fonts/golos-cyr.woff2') format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116; }
+@font-face { font-family: 'VRu'; src: url('/fonts/golos-lat.woff2') format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2190-2193, U+2212; }
+.vy.v-ru, .v-ru :is(h1, h2, h3, dd), .v-ru .s-sayt { font-family: 'VRu', 'VSans', system-ui, sans-serif; }
+.v-ru :is(h1, h2, h3) { letter-spacing: -.03em; overflow-wrap: break-word; hyphens: manual; }
+.v-ru [id] { scroll-margin-top: 88px; }
+.v-ru .v-rukart .v-dx { position: relative; } .vy.v-ru .v-rukart h3 a { display: inline; min-height: 0; padding: 0; background: none; border: 0; font: inherit; color: var(--ink); } .v-ru .v-rukart h3 a::after { content: ''; position: absolute; inset: 0; } .vy.v-ru .v-rukart .v-dx:hover a { color: var(--acc); }
+.v-ruform .v-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; } .v-ruform .v-wrap > div:first-child > p:last-child { color: #E5DCFF; margin-top: 20px; }
+.v-ruform .v-runom { display: grid; gap: 4px; margin-top: 28px; font-weight: 800; font-size: clamp(20px, 2.2vw, 30px); letter-spacing: -.02em; } .vy .v-ruform .v-runom a { color: #fff; text-decoration: none; padding: 6px 0; }
+.v-ruform .v-ruqutu { background: none; min-width: 0; }
+.v-rufoot.v-fgrid { grid-template-columns: 1.4fr 1fr 1.2fr; }
+@media (max-width: 900px) { .v-ruform .v-wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; } .v-rufoot.v-fgrid { grid-template-columns: minmax(0, 1fr); } }
+.vy .v-ruform .v-lead { color: #E5DCFF; }
+@media (min-width: 901px) { .v-butov { white-space: nowrap; } }
+@media (min-width: 1100px) { .vy.v-ru .v-rukart { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

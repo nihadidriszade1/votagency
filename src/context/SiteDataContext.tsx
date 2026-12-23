@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react'
 import type { ReactNode } from 'react'
-import { seoXidmetler as defaultSeoXidmetler, type SeoXidmet } from '../data/seoXidmetler'
+import type { SeoXidmet } from '../data/seoXidmetler'
 import { testimonials as defaultTestimonials, type Testimonial } from '../data/testimonials'
 import { homeFaqItems as defaultFaqItems, type FaqItem } from '../data/faq'
 import { HOME_SEO } from '../hooks/usePageSeo'
@@ -54,6 +54,9 @@ export interface SiteStoreData {
 }
 
 const STORAGE_KEY = 'vot_agency_cms_v2'
+
+// Xidmət mətnləri ayrıca yüklənir (ana səhifə ağırlaşmasın); boş siyahı = səhifə öz mətnini göstərir
+let defaultSeoXidmetler: SeoXidmet[] = []
 
 const DEFAULT_SETTINGS: SiteSettings = {
   brandName: 'VOT Agency',
@@ -185,12 +188,16 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false)
 
   useEffect(() => {
-    const saved = loadFromStorage()
-    if (saved) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setData(saved)
+    // Yayımlanan saytda mətn həmişə kodun özündən gəlir: brauzerdə qalmış köhnə nüsxə (və müraciətlər) silinir
+    if (!import.meta.env.DEV) {
+      try { window.localStorage.removeItem(STORAGE_KEY) } catch { /* yaddaş bağlıdır */ }
+      return
     }
-    setHydrated(true)
+    import('../data/seoXidmetler').then((x) => {
+      defaultSeoXidmetler = x.seoXidmetler
+      setData(loadFromStorage() ?? { ...DEFAULT_STORE, seoServices: x.seoXidmetler })
+      setHydrated(true)
+    })
   }, [])
 
   useEffect(() => {
@@ -231,7 +238,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
       notes: '',
       createdAt: new Date().toISOString(),
     }
-    setData((prev) => ({ ...prev, leads: [created, ...prev.leads] }))
+    if (import.meta.env.DEV) setData((prev) => ({ ...prev, leads: [created, ...prev.leads] }))
     return created
   }, [])
 
@@ -295,7 +302,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const resetStore = useCallback(() => {
-    setData(DEFAULT_STORE)
+    setData({ ...DEFAULT_STORE, seoServices: defaultSeoXidmetler })
     if (typeof window !== 'undefined') {
       window.localStorage.removeItem(STORAGE_KEY)
     }

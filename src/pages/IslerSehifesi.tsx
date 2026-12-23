@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { YeniNav, YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
 import { waLink } from '../data/vot'
-import { numuneler } from '../data/rehberler'
+import { numuneler } from '../data/numuneler'
 import { ISLER_SEO } from '../data/islerSeo'
 import { usePageSeo, SITE_URL } from '../hooks/usePageSeo'
 

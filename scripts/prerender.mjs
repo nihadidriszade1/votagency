@@ -6,8 +6,25 @@ import { fileURLToPath } from 'node:url'
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(kok, 'dist')
 const SAYT = 'https://www.votagency.info.az'
-const { render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, ELAQE_SEO, MESLEHET_SEO, EMAIL } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
+const { render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, ELAQE_SEO, MESLEHET_SEO, EMAIL, XIDMET_YOLLARI, REHBER_MENYU, RU_CUT, ruSehifeler } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
 const sablon = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8')
+
+// Yüngül siyahılar (data/yollar.ts) əsl məzmunla üst-üstə düşməlidir, yoxsa səhifə menyusuz və ya dil keçidsiz qalar
+{
+  const eyni = (ad, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`data/yollar.ts yenilənməyib: ${ad}`) }
+  eyni('XIDMET_YOLLARI', XIDMET_YOLLARI, seoXidmetler.map((x) => x.slug))
+  eyni('REHBER_MENYU', REHBER_MENYU, rehberler.map(({ slug, ad }) => ({ slug, ad })))
+  eyni('RU_CUT', RU_CUT, Object.fromEntries(ruSehifeler.map((x) => [x.az, x.yol])))
+}
+// Səhifənin öz hissəsi (js/css) gec tapılmasın deyə HTML-ə əvvəlcədən yazılır
+const manifest = JSON.parse(fs.readFileSync(path.join(dist, '.vite/manifest.json'), 'utf-8'))
+const giris = Object.keys(manifest).find((k) => manifest[k].isEntry)
+const hisseler = (acar, gorulen = new Set()) => { if (acar !== giris && !gorulen.has(acar)) { gorulen.add(acar); (manifest[acar].imports ?? []).forEach((i) => hisseler(i, gorulen)) } return gorulen }
+const elaveBas = (url) => {
+  const m = url === '/' ? [] : url.startsWith('/ru') ? ['src/pages/RuSehife.tsx'] : url.startsWith('/demo/') ? ['src/components/yeni/DemoAlt.tsx'] : ['src/pages/Daxili.tsx']
+  const h = [...new Set(m.flatMap((x) => [...hisseler(x)]))]
+  return [...h.flatMap((x) => (manifest[x].css ?? []).map((c) => `<link rel="stylesheet" href="/${c}" />`)), ...h.map((x) => `<link rel="modulepreload" crossorigin href="/${manifest[x].file}" />`)].join('')
+}
 
 const demo = (slug, ad, tesvir, keywords) => ({
   url: `/demo/${slug}`,
@@ -37,6 +54,7 @@ const SEHIFELER = [
     freq: 'monthly',
     lastmod: r.tarix,
   })),
+  ...ruSehifeler.map((x) => ({ url: x.yol, title: x.title, desc: x.description, keywords: `${x.acarSozler.join(', ')}, VOT Agency`, prio: x.yol === '/ru' ? '0.9' : '0.8', freq: 'monthly', dil: 'ru', az: x.az })),
   { url: MESLEHET_SEO.path, title: MESLEHET_SEO.title, desc: MESLEHET_SEO.description, keywords: MESLEHET_SEO.keywords, prio: '0.8', freq: 'weekly' },
   { url: ISLER_SEO.path, title: ISLER_SEO.title, desc: ISLER_SEO.description, keywords: ISLER_SEO.keywords, prio: '0.8', freq: 'monthly' },
   { url: ELAQE_SEO.path, title: ELAQE_SEO.title, desc: ELAQE_SEO.description, keywords: ELAQE_SEO.keywords, prio: '0.7', freq: 'monthly' },
@@ -110,8 +128,8 @@ for (const s of SEHIFELER) {
   const tam = SAYT + (s.url === '/' ? '/' : s.url)
   html = html
     .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${tam}" />`)
-    .replace(/<link rel="alternate" hreflang="az" href="[^"]*" \/>/, `<link rel="alternate" hreflang="az" href="${tam}" />`)
-    .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*" \/>/, `<link rel="alternate" hreflang="x-default" href="${tam}" />`)
+    .replace(/<link rel="alternate" hreflang="az" href="[^"]*" \/>/, `<link rel="alternate" hreflang="az" href="${SAYT}${s.az ?? s.url}" />${RU_CUT[s.az ?? s.url] ? `\n    <link rel="alternate" hreflang="ru" href="${SAYT}${RU_CUT[s.az ?? s.url]}" />` : ''}`)
+    .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*" \/>/, `<link rel="alternate" hreflang="x-default" href="${SAYT}${s.az ?? s.url}" />`)
     .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${tam}" />`)
   if (s.title) {
     html = html
@@ -126,6 +144,9 @@ for (const s of SEHIFELER) {
   if (s.keywords) {
     html = html.replace(/<meta name="keywords" content="[^"]*" \/>/, `<meta name="keywords" content="${esc(s.keywords)}" />`)
   }
+  if (s.dil === 'ru') html = html.replace('<html lang="az">', '<html lang="ru">').replace('content="az_AZ"', 'content="ru_RU"').replace(/(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*/g, '$1VOT Agency: digital-агентство в Баку')
+    .replace('<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />', '<link rel="preload" href="/fonts/golos-cyr.woff2" as="font" type="font/woff2" crossorigin />')
+  html = html.replace('</head>', `${elaveBas(s.url)}</head>`)
   // Cloudflare e-poçtu botlardan gizlətməsin; hazır səhifədə ehtiyat <noscript> mətni lazım deyil
   html = html.replace(/<a [^>]*href="mailto:[^"]*"[^>]*>.*?<\/a>/g, '<!--email_off-->$&<!--/email_off-->').replace(/\s*<noscript>[\s\S]*?<\/noscript>/, '')
   const fayl = s.url === '/' ? path.join(dist, 'index.html') : path.join(dist, s.url, 'index.html')
@@ -192,9 +213,12 @@ ${demolar.join('\n')}
 - Müştərilər: ${musteriAdlari}
 
 ## Кратко на русском
+${ruSehifeler.map((x) => `- [${x.yol === '/ru' ? 'Сайт на русском' : x.ad}](${SAYT}${x.yol}): ${x.qisa || x.description}`).join('\n')}
+
 VOT Agency — digital-агентство полного цикла в Баку: AI-автоматизация, CRM, ERP, складской учет, QR-меню, чат-боты для WhatsApp и Instagram, сайты и интернет-магазины, SMM, съемка Reels, таргетированная реклама и SEO. Решения для ресторанов, клиник, отелей, учебных центров и производств. Телефон и WhatsApp: +994 70 544 80 01.
 `
   fs.writeFileSync(path.join(dist, 'llms.txt'), llms)
   console.log('✓ llms.txt')
 }
+fs.rmSync(path.join(dist, '.vite'), { recursive: true, force: true })
 fs.rmSync(path.join(kok, 'dist-ssr'), { recursive: true, force: true })

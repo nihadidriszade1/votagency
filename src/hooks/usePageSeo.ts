@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { RU_CUT } from '../data/yollar'
 
 export const SITE_URL = 'https://www.votagency.info.az'
 
@@ -16,6 +17,8 @@ interface PageSeoOptions {
   description: string
   keywords?: string
   path: string
+  dil?: 'az' | 'ru'
+  az?: string // rusca səhifənin Azərbaycanca qarşılığı
 }
 
 function setMeta(attr: 'name' | 'property', key: string, value: string) {
@@ -42,7 +45,7 @@ function setLink(rel: string, href: string, extraAttr?: [string, string]) {
   el.setAttribute('href', href)
 }
 
-export function usePageSeo({ title, description, keywords, path }: PageSeoOptions) {
+export function usePageSeo({ title, description, keywords, path, dil = 'az', az }: PageSeoOptions) {
   useEffect(() => {
     const cleanPath = path === '/' ? '/' : path.startsWith('/') ? path : `/${path}`
     const fullUrl = `${SITE_URL}${cleanPath}`
@@ -60,7 +63,12 @@ export function usePageSeo({ title, description, keywords, path }: PageSeoOption
     setMeta('name', 'twitter:description', description)
 
     setLink('canonical', fullUrl)
-    setLink('alternate', fullUrl, ['hreflang', 'az'])
-    setLink('alternate', fullUrl, ['hreflang', 'x-default'])
-  }, [title, description, keywords, path])
+    document.documentElement.lang = dil
+    setMeta('property', 'og:locale', dil === 'ru' ? 'ru_RU' : 'az_AZ')
+    const azYol = az ?? cleanPath, ruYol = RU_CUT[azYol]
+    setLink('alternate', SITE_URL + azYol, ['hreflang', 'az'])
+    setLink('alternate', SITE_URL + azYol, ['hreflang', 'x-default'])
+    if (ruYol) setLink('alternate', SITE_URL + ruYol, ['hreflang', 'ru'])
+    else document.querySelector('link[rel="alternate"][hreflang="ru"]')?.remove()
+  }, [title, description, keywords, path, dil, az])
 }

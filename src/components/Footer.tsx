@@ -1,12 +1,14 @@
 import { Link, useLocation, useNavigate } from 'react-router'
 import VotLogo from './ui/VotLogo'
 import { useSiteData } from '../context/SiteDataContext'
+import { seoXidmetler } from '../data/seoXidmetler'
 
 export default function Footer() {
   const location = useLocation()
   const navigate = useNavigate()
   const { data, telUrl, whatsappUrl } = useSiteData()
-  const { settings, seoServices } = data
+  const { settings } = data
+  const seoServices = data.seoServices.length ? data.seoServices : seoXidmetler
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault()

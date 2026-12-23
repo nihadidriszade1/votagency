@@ -1,27 +1,17 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import type { ComponentType } from 'react'
 import { Routes, Route, useLocation } from 'react-router'
 import { SiteDataProvider } from './context/SiteDataContext'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
 import Home from './pages/SeherHome'
-import NotFound from './pages/NotFound'
-import XidmetSehifesi from './pages/XidmetSehifesi'
-import RehberSehifesi from './pages/RehberSehifesi'
-import IslerSehifesi from './pages/IslerSehifesi'
-import MeslehetlerSehifesi from './pages/MeslehetlerSehifesi'
-import DemoAlt from './components/yeni/DemoAlt'
-import ElaqeSehifesi from './pages/ElaqeSehifesi'
-import MexfilikSehifesi from './pages/MexfilikSehifesi'
-import { seoXidmetler } from './data/seoXidmetler'
-import { rehberler } from './data/rehberler'
-import FloatingContact from './components/ui/FloatingContact'
-import AuroraBackground from './components/ui/AuroraBackground'
-import WhaleBackground from './components/ui/WhaleBackground'
-import SpiderWeb from './components/ui/SpiderWeb'
+import { XIDMET_YOLLARI, REHBER_MENYU, RU_CUT } from './data/yollar'
 import { useKartIsigi } from './hooks/useKartIsigi'
 
 export interface DemoComponentMap {
+  Daxili: ComponentType
+  RuSehife: ComponentType
+  KohneUst: ComponentType
+  KohneAlt: ComponentType
+  DemoAlt: ComponentType<{ slug: string }>
   WebsiteBuilderShowcase: ComponentType
   CRMDemo: ComponentType
   AccountingDemo: ComponentType
@@ -36,9 +26,14 @@ export interface DemoComponentMap {
 
 // Client build-də 10 demo və Admin Panel yalnız açıldıqda yüklənir → Ana səhifə və SEO səhifələrində maksimum LCP/PageSpeed.
 // Panel yalnız lokal işləyəndə açılır: parolu brauzerdə yoxlanır, ona görə yayımlanan sayta düşmür.
-const AdminPanel = import.meta.env.DEV ? lazy(() => import('./pages/admin/AdminPanel')) : NotFound
+const AdminPanel = import.meta.env.DEV ? lazy(() => import('./pages/admin/AdminPanel')) : null
 
 const clientDemos: DemoComponentMap = {
+  Daxili: lazy(() => import('./pages/Daxili')),
+  RuSehife: lazy(() => import('./pages/RuSehife')),
+  KohneUst: lazy(() => import('./pages/KohneQabiq').then((m) => ({ default: m.KohneUst }))),
+  KohneAlt: lazy(() => import('./pages/KohneQabiq').then((m) => ({ default: m.KohneAlt }))),
+  DemoAlt: lazy(() => import('./components/yeni/DemoAlt')),
   WebsiteBuilderShowcase: lazy(() => import('./pages/demos/website-builder/WebsiteBuilderShowcase')),
   CRMDemo: lazy(() => import('./pages/demos/crm/CRMDemo')),
   AccountingDemo: lazy(() => import('./pages/demos/accounting/AccountingDemo')),
@@ -62,15 +57,34 @@ function RouteFallback() {
   )
 }
 
+// Yeni dizaynlı səhifələr: köhnə menyu və fon yalnız 404-də (və lokal paneldə) qalıb
+const YENI_DIZAYN = new Set(['/', '/gorduyumuz-isler', '/mexfilik', '/elaqe', '/meslehetler', ...XIDMET_YOLLARI.map((x) => `/${x}`), ...REHBER_MENYU.map((x) => `/${x.slug}`), ...Object.values(RU_CUT)])
+const GEIST = 'https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,400;1,500&display=swap'
+
 function AppShell({ demos }: { demos: DemoComponentMap }) {
   const location = useLocation()
-  const isCrmDemo = location.pathname.startsWith('/demo') || location.pathname === '/' || [...seoXidmetler, ...rehberler, { slug: 'gorduyumuz-isler' }, { slug: 'mexfilik' }, { slug: 'elaqe' }, { slug: 'meslehetler' }].some((x) => location.pathname === `/${x.slug}`)
+  const yol = location.pathname.replace(/(.)\/$/, '$1')
+  const isCrmDemo = yol.startsWith('/demo') || YENI_DIZAYN.has(yol)
   const isAdminRoute = location.pathname.startsWith('/admin')
   const hidePublicChrome = isCrmDemo || isAdminRoute
 
   useKartIsigi()
 
+  // Geist yalnız demolara və 404-ə lazımdır; ana səhifə onu yükləmir
+  const geist = !YENI_DIZAYN.has(yol)
+  useEffect(() => {
+    if (!geist || document.querySelector('link[data-geist]')) return
+    const l = document.createElement('link')
+    l.rel = 'stylesheet'; l.href = GEIST; l.dataset.geist = '1'
+    document.head.appendChild(l)
+  }, [geist])
+
   const {
+    Daxili,
+    RuSehife,
+    KohneUst,
+    KohneAlt,
+    DemoAlt,
     WebsiteBuilderShowcase,
     CRMDemo,
     AccountingDemo,
@@ -85,11 +99,6 @@ function AppShell({ demos }: { demos: DemoComponentMap }) {
 
   return (
     <div className="flex flex-col min-h-screen bg-tund-qara relative overflow-x-hidden">
-      {!hidePublicChrome && <AuroraBackground />}
-      {!hidePublicChrome && <SpiderWeb />}
-      {!hidePublicChrome && <WhaleBackground />}
-      {!hidePublicChrome && <div id="scroll-progress-bar" aria-hidden="true" />}
-
       {!isAdminRoute && (
         <a
           href="#main-content"
@@ -99,7 +108,7 @@ function AppShell({ demos }: { demos: DemoComponentMap }) {
         </a>
       )}
 
-      {!hidePublicChrome && <Navbar />}
+      {!hidePublicChrome && <Suspense fallback={null}><KohneUst /></Suspense>}
 
       <main id="main-content" className="flex-grow w-full relative z-10">
         {location.pathname === '/demo/crm' && <h1 className="sr-only">CRM sistemi: canlı demo</h1>}
@@ -108,21 +117,7 @@ function AppShell({ demos }: { demos: DemoComponentMap }) {
             <Route path="/" element={<Home />} />
 
             {/* Admin Panel (noindex, lazy-loaded) */}
-            <Route path="/admin" element={<AdminPanel />} />
-
-            {/* Axtarış üçün xidmət səhifələri (SEO) */}
-            {seoXidmetler.map((x) => (
-              <Route key={x.slug} path={`/${x.slug}`} element={<XidmetSehifesi x={x} />} />
-            ))}
-
-            {/* Suallara cavab səhifələri və görülən işlər */}
-            {rehberler.map((r) => (
-              <Route key={r.slug} path={`/${r.slug}`} element={<RehberSehifesi r={r} />} />
-            ))}
-            <Route path="/gorduyumuz-isler" element={<IslerSehifesi />} />
-            <Route path="/meslehetler" element={<MeslehetlerSehifesi />} />
-            <Route path="/elaqe" element={<ElaqeSehifesi />} />
-            <Route path="/mexfilik" element={<MexfilikSehifesi />} />
+            {AdminPanel && <Route path="/admin" element={<AdminPanel />} />}
 
             {/* Service Demo Routes */}
             <Route path="/demo/website-builder" element={<WebsiteBuilderShowcase />} />
@@ -136,14 +131,15 @@ function AppShell({ demos }: { demos: DemoComponentMap }) {
             <Route path="/demo/ai-automation" element={<AIAutomationDemo />} />
             <Route path="/demo/analytics-bi" element={<AnalyticsBIDemo />} />
 
-            <Route path="*" element={<NotFound />} />
+            {/* Rusca səhifələr; qalan hər şey (xidmət, məsləhət, əlaqə, 404) Daxili-dədir */}
+            {Object.values(RU_CUT).map((r) => <Route key={r} path={r} element={<RuSehife />} />)}
+            <Route path="*" element={<Daxili />} />
           </Routes>
         </Suspense>
-        {location.pathname.startsWith('/demo/') && <DemoAlt slug={location.pathname.slice(6).replace(/\/$/, '')} />}
+        {yol.startsWith('/demo/') && <Suspense fallback={null}><DemoAlt slug={yol.slice(6)} /></Suspense>}
       </main>
 
-      {!hidePublicChrome && <Footer />}
-      {!hidePublicChrome && <FloatingContact />}
+      {!hidePublicChrome && <Suspense fallback={null}><KohneAlt /></Suspense>}
     </div>
   )
 }

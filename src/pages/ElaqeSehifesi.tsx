@@ -1,10 +1,9 @@
 import { useEffect } from 'react'
 import { YeniNav, YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
-import { EMAIL, INSTAGRAM, IS_SAATI, waLink } from '../data/vot'
+import { EMAIL, INSTAGRAM, IS_SAATI, LINKEDIN, TIKTOK, waLink } from '../data/vot'
 import { ELAQE_SEO } from '../data/elaqeSeo'
 import { usePageSeo } from '../hooks/usePageSeo'
 
-const LINKEDIN = 'https://www.linkedin.com/company/votagency/'
 const XERITE = 'https://www.google.com/maps/search/?api=1&query=40.402027,49.860142'
 const SAYT = 'https://www.votagency.info.az'
 
@@ -12,7 +11,7 @@ const suallar: [string, string][] = [
   ['VOT Agency-nin nömrəsi neçədir?', 'VOT Agency-nin bir rəsmi nömrəsi var: 070 544 80 01. Həm zəng, həm də WhatsApp üçündür.'],
   ['Ofis haradadır?', 'Bakıda, Fətəli Xan Xoyski prospekti 108, Gənclik metrosunun yaxınlığında. Görüş üçün əvvəlcədən yazın və ya zəng edin.'],
   ['Hansı saatlarda işləyirsiniz?', 'Bazar ertəsindən şənbəyə qədər, 09:00–19:00. Bazar günü bağlıdır.'],
-  ['Rəsmi sosial media hesablarınız hansılardır?', 'Instagram-da @votagency_, LinkedIn-də VOT Agency şirkət səhifəsi.'],
+  ['Rəsmi sosial media hesablarınız hansılardır?', 'Instagram-da @votagency_, LinkedIn-də VOT Agency şirkət səhifəsi, TikTok-da @votmediagroup.'],
 ]
 
 const schema = [
@@ -46,6 +45,7 @@ export default function ElaqeSehifesi() {
               <tr><th scope="row">İş saatı</th><td>{IS_SAATI}</td></tr>
               <tr><th scope="row">Instagram</th><td><a className="v-link" href={INSTAGRAM} target="_blank" rel="noopener">@votagency_</a></td></tr>
               <tr><th scope="row">LinkedIn</th><td><a className="v-link" href={LINKEDIN} target="_blank" rel="noopener">VOT Agency</a></td></tr>
+              <tr><th scope="row">TikTok</th><td><a className="v-link" href={TIKTOK} target="_blank" rel="noopener">@votmediagroup</a></td></tr>
               <tr><th scope="row">Dillər</th><td>Azərbaycan, rus</td></tr>
             </tbody></table></div>
           </section>

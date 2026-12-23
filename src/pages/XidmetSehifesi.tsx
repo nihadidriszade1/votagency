@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { YeniNav, YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
 import { butunIsler, sistemler, saheler, waLink } from '../data/vot'
+import ResmiElaqe from '../components/yeni/ResmiElaqe'
 import { type SeoXidmet } from '../data/seoXidmetler'
 import { rehberler } from '../data/rehberler'
 import { usePageSeo, SITE_URL } from '../hooks/usePageSeo'
@@ -21,7 +22,7 @@ function schema(x: SeoXidmet) {
       serviceType: x.ad,
       description: x.description,
       url,
-      provider: { '@id': `${SITE_URL}/#agency` },
+      provider: { '@type': 'ProfessionalService', '@id': `${SITE_URL}/#agency`, name: 'VOT Agency', telephone: '+994705448001', url: `${SITE_URL}/` },
       areaServed: [
         { '@type': 'City', name: 'Bakı' },
         { '@type': 'Country', name: 'Azərbaycan' },
@@ -189,6 +190,20 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
           </section>
         )}
 
+        {x.cedvel && (
+          <section className="v-sec" aria-labelledby="muqayise" style={{ paddingBottom: 0 }}>
+            <div className="v-wrap v-rmetn">
+              <section>
+                <h2 id="muqayise">{x.cedvel.basliq}</h2>
+                <div className="v-rcedvel"><table>
+                  <thead><tr>{x.cedvel.bas.map((b) => <th key={b} scope="col">{b}</th>)}</tr></thead>
+                  <tbody>{x.cedvel.setir.map((s) => <tr key={s[0]}>{s.map((c, i) => (i ? <td key={i}>{c}</td> : <th key={i} scope="row">{c}</th>))}</tr>)}</tbody>
+                </table></div>
+              </section>
+            </div>
+          </section>
+        )}
+
         {/* Proses + kimlər üçün */}
         <section className="v-sec" aria-label="İş qaydası">
           <div className="v-wrap v-xiki">
@@ -250,6 +265,8 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
             </div>
           </div>
         </section>
+
+        <ResmiElaqe movzu={x.ad} />
 
         {/* Bu mövzuda məsləhətlər */}
         {rehber.length > 0 && (

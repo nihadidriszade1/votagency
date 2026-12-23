@@ -509,3 +509,11 @@
 @media (max-width: 960px) { .v-foot nav a, .v-foot .v-fcon p a { min-height: 40px; display: flex; align-items: center; } }
 .v-falt a { margin-left: 16px; text-decoration: underline; }
 .vy .v-sosial a { justify-content: center; }
+
+/* Rəsmi əlaqə zolağı (xidmət və məsləhət səhifələri) */
+.v-resmi dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 32px 0 28px; padding: 28px 0; border-block: 1px solid var(--line); }
+.v-resmi dt { font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+.v-resmi dd { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--ink); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.vy .v-resmi dd a { color: var(--acc); }
+@media (max-width: 900px) { .v-resmi dl { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 560px) { .v-resmi dl { grid-template-columns: minmax(0, 1fr); gap: 20px; } }

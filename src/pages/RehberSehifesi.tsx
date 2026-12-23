@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { YeniNav, YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
 import { waLink } from '../data/vot'
 import { type Rehber } from '../data/rehberler'
+import ResmiElaqe from '../components/yeni/ResmiElaqe'
 import { usePageSeo, SITE_URL } from '../hooks/usePageSeo'
 
 // Bir müştəri sualına cavab verən səhifə: qısa cavab → izah, siyahı və müqayisə → suallar → keçidlər.
@@ -120,6 +121,7 @@ export default function RehberSehifesi({ r }: { r: Rehber }) {
           </div>
         </nav>
       </main>
+      <ResmiElaqe movzu={r.ad} />
       <YeniFooter />
       <YeniFloat />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(r)) }} />

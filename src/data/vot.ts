@@ -5,6 +5,8 @@ export const WHATSAPP = '994705448001'
 export const TELEFON = '0705448001'
 export const EMAIL = 'info@votagency.info.az'
 export const INSTAGRAM = 'https://www.instagram.com/votagency_'
+export const LINKEDIN = 'https://www.linkedin.com/company/votagency/'
+export const TIKTOK = 'https://www.tiktok.com/@votmediagroup'
 export const UNVAN = 'Fətəli Xan Xoyski prospekti 108, Bakı (Gənclik metrosu yaxınlığı)'
 export const IS_SAATI = 'B.e – Şənbə, 09:00 – 19:00'
 

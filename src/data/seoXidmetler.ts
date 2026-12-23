@@ -22,6 +22,7 @@ export interface SeoXidmet {
   demoTesvir?: string
   acarSozler: string[]
   ruQisa?: string // rusca qısa xülasə (Bakıda axtarışın bir hissəsi rusca gedir)
+  cedvel?: { basliq: string; bas: string[]; setir: string[][] } // müqayisə cədvəli
   sahe?: number // data/vot.ts saheler indeksi: səhifədə həmin sahənin real nümunəsi göstərilir
 }
 

@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { YeniNav, YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
+import { YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
+import { Menyu } from '../components/yeni/Menyu'
 import { butunIsler, sistemler, saheler, waLink } from '../data/vot'
 import ResmiElaqe from '../components/yeni/ResmiElaqe'
 import { type SeoXidmet } from '../data/seoXidmetler'
 import { rehberler } from '../data/rehberler'
+import { DIL, ld } from '../dil'
 import { usePageSeo, SITE_URL } from '../hooks/usePageSeo'
 import { useSiteData } from '../context/SiteDataContext'
 
@@ -75,7 +77,7 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
 
   return (
     <div className="vy">
-      <YeniNav />
+      <Menyu />
       <main>
         {/* Başlıq */}
         <section className="v-dark v-xhero">
@@ -242,7 +244,7 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
         </section>
 
         {/* Rusca qısa */}
-        {x.ruQisa && (
+        {x.ruQisa && DIL === 'az' && (
           <section className="v-sec v-xru" lang="ru" aria-label="Кратко на русском" style={{ paddingTop: 0 }}>
             <div className="v-wrap">
               <div className="v-xrubox">
@@ -292,7 +294,7 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
       </main>
       <YeniFooter />
       <YeniFloat />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(x)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(schema(x)) }} />
     </div>
   )
 }

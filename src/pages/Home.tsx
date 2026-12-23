@@ -2,7 +2,9 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router'
 import '../yeni.css'
-import { YeniNav, YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
+import { YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
+import { Menyu } from '../components/yeni/Menyu'
+import { ld } from '../dil'
 import { usePageSeo } from '../hooks/usePageSeo'
 import { useSiteData } from '../context/SiteDataContext'
 import {
@@ -43,7 +45,7 @@ export default function Home() {
 
   return (
     <div className="vy">
-      <YeniNav ev />
+      <Menyu ev />
 
       {/* 1. Hero */}
       <section className="v-hero">
@@ -285,7 +287,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.sual, acceptedAnswer: { '@type': 'Answer', text: f.cavab } })) }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.sual, acceptedAnswer: { '@type': 'Answer', text: f.cavab } })) }) }} />
       </section>
 
       {/* 9. Əlaqə */}

@@ -1,6 +1,9 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
+import en from 'virtual:dil/en'
+import ru from 'virtual:dil/ru'
+import { DIL, PRE, yukle } from './dil'
 import App, { type DemoComponentMap } from './App.tsx'
 
 // SSR prerender zamanı demolar sinxron yüklənir ki, hər demo səhifəsi tam HTML-ə çevrilsin
@@ -16,6 +19,9 @@ import AIAutomationDemo from './pages/demos/ai-automation/AIAutomationDemo'
 import AnalyticsBIDemo from './pages/demos/analytics-bi/AnalyticsBIDemo'
 
 export { seoXidmetler } from './data/seoXidmetler'
+
+if (DIL !== 'az') yukle(DIL === 'en' ? en : ru)
+export { t, T, yol } from './dil'
 
 const ssrDemos: DemoComponentMap = {
   WebsiteBuilderShowcase,
@@ -34,7 +40,7 @@ const ssrDemos: DemoComponentMap = {
 export function render(url: string) {
   return renderToString(
     <StrictMode>
-      <StaticRouter location={url}>
+      <StaticRouter basename={PRE || undefined} location={PRE + (PRE && url === '/' ? '' : url)}>
         <App demos={ssrDemos} />
       </StaticRouter>
     </StrictMode>,
@@ -46,3 +52,4 @@ export { ISLER_SEO } from './data/islerSeo'
 export { MESLEHET_SEO } from './data/meslehetSeo'
 export { ELAQE_SEO } from './data/elaqeSeo'
 export { MEXFILIK_SEO } from './data/mexfilikSeo'
+export { HOME_SEO } from './hooks/usePageSeo'

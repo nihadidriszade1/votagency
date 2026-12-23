@@ -1,5 +1,6 @@
 /* VOT Agency — yeni ana səhifə (2026-12-13). Açıq fon, tək bənövşəyi aksent, ə dəstəkli şriftlər. */
 @font-face { font-family: 'VSans'; src: url('/fonts/archivo.woff2') format('woff2'); font-weight: 400 800; font-stretch: 100% 118%; font-display: swap; }
+@font-face { font-family: 'VSans'; src: url('/fonts/geologica-ru.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+400-45F, U+AB, U+BB, U+2116; }
 @font-face { font-family: 'VLogo'; src: url('/fonts/vlogo.woff2') format('woff2'); font-weight: 600 800; font-display: block; }
 
 .vy {
@@ -35,14 +36,6 @@
 .vy .v-link:hover { color: var(--acc-ink); }
 
 /* Başlıq */
-.v-nav { position: sticky; top: 0; z-index: 50; background: rgba(23,21,42,.92); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid #2B2544; }
-.v-nav .v-wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
-.v-nav nav { display: flex; gap: 28px; font-size: 15px; font-weight: 600; }
-.v-nav nav a { text-decoration: none; color: #B9B3CB; }
-.v-nav nav a:hover { color: #fff; }
-.v-nav .v-btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
-.v-menu { display: none; background: none; border: 1.5px solid #4A4363; border-radius: 999px; min-height: 44px; padding: 0 16px; font: inherit; font-weight: 700; color: #fff; }
-.v-mob { display: none; }
 
 /* Hero */
 .v-hero { padding: 72px 0 104px; background: var(--dark); color: #CFC9DE; }
@@ -168,10 +161,6 @@
 /* Mobil */
 @media (max-width: 960px) {
   .v-sec { padding: 80px 0; }
-  .v-nav nav, .v-nav .v-btn { display: none; }
-  .v-menu { display: inline-flex; align-items: center; }
-  .v-mob[data-open="true"] { display: grid; gap: 4px; padding: 8px 24px 20px; border-top: 1px solid #2B2544; }
-  .vy .v-mob a { color: #fff; min-height: 48px; display: flex; align-items: center; font-weight: 700; text-decoration: none; font-size: 18px; }
   .v-hero { padding: 40px 0 64px; }
   .v-hero .v-wrap, .v-case, .v-ai, .v-contact .v-wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .v-case, .v-form { padding: 24px; }
@@ -524,3 +513,5 @@
 .vy .v-btn--k { border: 1.5px solid var(--ink); color: var(--ink); background: transparent; }
 .vy .v-mlink { color: inherit; text-decoration: none; } .vy .v-mlink:hover { color: var(--acc); }
 .v-fhes { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+
+@media (max-width: 760px) { .vy :lang(ru).v-h1, :lang(ru) .vy .v-h1 { font-size: clamp(30px, 8.2vw, 44px); } }

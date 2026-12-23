@@ -162,6 +162,8 @@ function loadFromStorage(): SiteStoreData | null {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     if (!raw) return null
     const parsed = JSON.parse(raw) as Partial<SiteStoreData>
+    // Yayımlanan saytda yalnız müraciətlər yaddaşdan oxunur; mətnlər həmişə saytın son versiyasındandır
+    if (!import.meta.env.DEV) return { ...DEFAULT_STORE, leads: Array.isArray(parsed.leads) ? parsed.leads : [] }
     const mergedSettings = { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) }
     if (LEGACY_HOME_TITLES.has(mergedSettings.homeSeoTitle)) {
       mergedSettings.homeSeoTitle = DEFAULT_SETTINGS.homeSeoTitle

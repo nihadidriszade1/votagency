@@ -1,3 +1,4 @@
+import { t } from '../dil'
 // VOT Agency — yeni ana səhifənin məzmunu (2026-12-13).
 // Qayda: saytda qiymət YAZILMIR. Rəqəm, rəy, loqo yalnız real və icazəli olanlar.
 
@@ -23,7 +24,7 @@ export const xidmetler = [
 ]
 
 export const waLink = (text: string) =>
-  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
+  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t(text))}`
 
 export type Kateqoriya = 'veb' | 'crm' | 'ai' | 'erp'
 export const kateqoriyalar: { k: Kateqoriya | 'hamisi'; ad: string }[] = [

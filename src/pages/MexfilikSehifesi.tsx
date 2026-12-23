@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
-import { YeniNav, YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
+import { YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
+import { Menyu } from '../components/yeni/Menyu'
 import { EMAIL } from '../data/vot'
 import { MEXFILIK_SEO } from '../data/mexfilikSeo'
 import { usePageSeo } from '../hooks/usePageSeo'
@@ -18,7 +19,7 @@ export default function MexfilikSehifesi() {
   useEffect(() => { window.scrollTo(0, 0) }, [])
   return (
     <div className="vy">
-      <YeniNav />
+      <Menyu />
       <main>
         <section className="v-dark v-xhero"><div className="v-wrap"><h1 className="v-h1">Məxfilik</h1><p className="v-lead">Bizə yazdığınız məlumatla nə etdiyimiz, qısa və açıq.</p></div></section>
         <div className="v-sec"><div className="v-wrap v-rmetn">

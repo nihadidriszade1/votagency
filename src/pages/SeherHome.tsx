@@ -6,8 +6,11 @@ import { MuracietFormu } from '../components/yeni/MuracietFormu'
 import { Karusel } from '../components/yeni/Karusel'
 import { Fiqur } from '../components/yeni/Fiqur'
 import { seherQur } from '../lib/seherGL'
-import { Loqo, YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
+import { Menyu } from '../components/yeni/Menyu'
+import { YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
 import { numuneler } from '../data/rehberler'
+import { DIL, ld, t as ter } from '../dil'
+import { SOZ } from '../data/beledciSoz'
 import { usePageSeo } from '../hooks/usePageSeo'
 import { useSiteData } from '../context/SiteDataContext'
 import {
@@ -20,7 +23,6 @@ const S = (n: string) => `/seher/${n}.webp`
 const SB = ['crm', 'erp', 'anbar', 'muhasib', 'novbe', 'catbot', 'magaza', 'marketinq', 'analitika', 'sayt']
 const HB = ['muhendis', 'hekim', 'otel', 'aspaz', 'muellim', 'seher']
 const xid = (e: string) => xidmetler.find((x) => x.etiket === e)!
-const menyu = [['#xidmetler', 'Xidmətlər'], ['#sistemler', 'Sistemlər'], ['#saheler', 'Sahələr'], ['#isler', 'SMM işləri'], ['#komanda', 'Komanda'], ['#faq', 'Suallar'], ['#elaqe', 'Əlaqə']]
 // Formu istənilən yerdən açır; JavaScript yoxdursa link səhifənin sonundakı forma aparır
 const demoAc = (e: ReactMouse) => { const d = document.querySelector<HTMLDialogElement>('#s-demo'); if (d?.showModal) { e.preventDefault(); d.showModal(); d.querySelector<HTMLInputElement>('input[autocomplete=name]')?.focus() } }
 
@@ -207,13 +209,28 @@ const USTA: Usta[] = [
   { f: 'buqelemun', ad: 'Dizayn', soz: 'Brendinizin rənginə girir.', izah: 'Loqo, brend üslubu, sosial media vizualları, sayt və tətbiq dizaynı.', o: 'i', r: 'k' },
   { f: 'b2a', ad: 'B2A', soz: 'Sizin AI müştərinin AI-si ilə danışır.', izah: 'Biznesinizi AI köməkçilərinin tapıb sifariş verə biləcəyi hala gətiririk.', o: 'j', r: 'n' },
 ]
-const ELIFBA: [string, [string, string][]][] = [
+type Elifba = [string, [string, string][]][]
+const E_AZ: Elifba = [
   ['A', [['AI agentlər', '/ai-avtomatlasdirma'], ['Anbar', '/anbar-proqrami']]], ['B', [['Bot', '/demo/ai-automation'], ['B2A', '']]], ['C', [['CRM', '/crm-sistemi']]], ['Ç', [['Çəkiliş', '/video-cekilis']]],
   ['D', [['Dizayn', ''], ['Dashboard', '/demo/analytics-bi']]], ['E', [['ERP', '/erp-sistemi'], ['E-ticarət', '/demo/ecommerce']]], ['F', [['Fərdi AI proqram', '#sistemler']]], ['G', [['Google reklamı', '/reklam-xidmeti']]],
   ['H', [['Hesabat paneli', '/demo/analytics-bi']]], ['İ', [['İnteqrasiya', '#sistemler']]], ['K', [['Kontent planı', '/smm-xidmeti']]], ['L', [['Landing', '/veb-sayt-hazirlanmasi'], ['Loqo', '']]],
   ['M', [['Mühasibatlıq', '/demo/accounting'], ['Montaj', '/video-cekilis']]], ['N', [['Növbə sistemi', '/demo/appointments-project'], ['n8n', '/ai-avtomatlasdirma']]], ['O', [['Onlayn mağaza', '/demo/ecommerce']]], ['Q', [['QR menyu', '/qr-menyu']]],
   ['R', [['Reels', '/video-cekilis'], ['Rezervasiya', '/demo/appointments-project']]], ['S', [['SMM', '/smm-xidmeti'], ['SEO', '/seo-xidmeti'], ['Ssenari', '/video-cekilis']]], ['T', [['Target', '/reklam-xidmeti'], ['Tanıtım filmi', '/tanitim-videosu']]], ['U', [['UI/UX', '']]], ['V', [['Veb-sayt', '/veb-sayt-hazirlanmasi']]], ['Z', [['Zənglərə AI cavabı', '#sistemler']]],
 ]
+const E_EN: Elifba = [
+  ['A', [['AI agents', '/ai-avtomatlasdirma'], ['Accounting', '/muhasibatliq-proqrami']]], ['B', [['Bot', '/ai-avtomatlasdirma'], ['Booking', '/rezervasiya-sistemi'], ['B2A', '']]], ['C', [['CRM', '/crm-sistemi'], ['Custom AI', '#sistemler'], ['Content plan', '/smm-xidmeti']]],
+  ['D', [['Design', ''], ['Dashboard', '/demo/analytics-bi']]], ['E', [['ERP', '/erp-sistemi'], ['E-commerce', '/onlayn-magaza-hazirlanmasi'], ['Editing', '/video-cekilis']]], ['F', [['Filming', '/video-cekilis']]], ['G', [['Google Ads', '/reklam-xidmeti']]],
+  ['I', [['Integration', '#sistemler']]], ['L', [['Landing page', '/veb-sayt-hazirlanmasi'], ['Logo', '']]], ['M', [['Marketing', '/smm-xidmeti']]], ['N', [['n8n', '/ai-avtomatlasdirma']]], ['O', [['Online store', '/onlayn-magaza-hazirlanmasi']]],
+  ['P', [['Promo film', '/tanitim-videosu'], ['Phone AI', '#sistemler']]], ['Q', [['QR menu', '/qr-menyu'], ['Queue system', '/rezervasiya-sistemi']]], ['R', [['Reels', '/video-cekilis'], ['Reports', '/demo/analytics-bi']]], ['S', [['SMM', '/smm-xidmeti'], ['SEO', '/seo-xidmeti'], ['Script', '/video-cekilis']]],
+  ['T', [['Targeting', '/reklam-xidmeti']]], ['U', [['UI/UX', '']]], ['V', [['Video', '/video-cekilis']]], ['W', [['Website', '/veb-sayt-hazirlanmasi'], ['Warehouse', '/anbar-proqrami']]],
+]
+const E_RU: Elifba = [
+  ['А', [['Автоматизация', '/ai-avtomatlasdirma'], ['Аналитика', '/demo/analytics-bi']]], ['Б', [['Бот', '/ai-avtomatlasdirma'], ['Бронирование', '/rezervasiya-sistemi'], ['Бухгалтерия', '/muhasibatliq-proqrami']]], ['В', [['Видео', '/video-cekilis'], ['Веб-сайт', '/veb-sayt-hazirlanmasi']]],
+  ['Д', [['Дизайн', ''], ['Дашборд', '/demo/analytics-bi']]], ['З', [['Звонки с AI', '#sistemler']]], ['И', [['Интернет-магазин', '/onlayn-magaza-hazirlanmasi'], ['Интеграция', '#sistemler']]], ['К', [['Контент-план', '/smm-xidmeti'], ['Клиенты и CRM', '/crm-sistemi']]],
+  ['Л', [['Лендинг', '/veb-sayt-hazirlanmasi'], ['Логотип', '']]], ['М', [['Монтаж', '/video-cekilis'], ['Меню по QR', '/qr-menyu']]], ['О', [['Отчёты', '/demo/analytics-bi'], ['Очередь', '/rezervasiya-sistemi']]], ['П', [['Промо-фильм', '/tanitim-videosu'], ['Продвижение SEO', '/seo-xidmeti']]],
+  ['Р', [['Reels', '/video-cekilis'], ['Реклама в Google', '/reklam-xidmeti']]], ['С', [['SMM', '/smm-xidmeti'], ['Склад', '/anbar-proqrami'], ['Съёмка', '/video-cekilis'], ['Сценарий', '/video-cekilis']]], ['Т', [['Таргет', '/reklam-xidmeti']]], ['У', [['Учёт и ERP', '/erp-sistemi']]], ['Ч', [['Чат-бот', '/ai-avtomatlasdirma']]], ['Э', [['E-commerce', '/onlayn-magaza-hazirlanmasi']]],
+]
+const ELIFBA = DIL === 'en' ? E_EN : DIL === 'ru' ? E_RU : E_AZ
 const sorusLink = (ad: string) => waLink(`Salam, VOT! ${ad} haqqında məlumat almaq istəyirəm.`)
 function Kecid({ to, ad, children }: { to: string; ad: string; children: ReactNode }) {
   return !to ? <a href={sorusLink(ad)} target="_blank" rel="noopener">{children}</a> : to.startsWith('#') ? <a href={to}>{children}</a> : <Link to={to}>{children}</Link>
@@ -266,7 +283,7 @@ function Sistemler() {
     <div className="s-sist" id="sistemler">
       <div className="s-bolme-bas">
         <h2>Rəqəmsal biznes həllərimiz</h2>
-        <div><p>10 sistem, hər birinin canlı demosu var. Girin, düymələri basın, özünüz yoxlayın: heç nə pozulmur.</p></div>
+        <div><p>10 sistem, hər birinin canlı demosu var. Girin, düymələri basın, özünüz yoxlayın: heç nə pozulmur.</p>{DIL !== 'az' && <p className="s-demodil">{DIL === 'en' ? 'The demo screens are in Azerbaijani.' : 'Экраны демо на азербайджанском языке.'}</p>}</div>
       </div>
       <div className="s-masa">
         <div className="s-masa-m">
@@ -450,20 +467,21 @@ function Komanda() {
 
 /* Yeni 1: AI bələdçi. Prototipdə cavablar saytın öz məlumatından tapılır (server yoxdur). */
 type Cavab = { kim: 'bot' | 'sen'; metn: string; to?: string; ad?: string }
-const sade = (t: string) => t.toLocaleLowerCase('az').replace(/ə/g, 'e').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g')
+const sade = (t: string) => t.toLocaleLowerCase('az').replace(/ə/g, 'e').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ё/g, 'е')
 function Beledci() {
   const { data } = useSiteData()
   const [yaz, setYaz] = useState('')
   const [m, setM] = useState<Cavab[]>([{ kim: 'bot', metn: 'Salam! Mən VOT şəhərinin bələdçisiyəm. Biznesiniz nədir və ya nə axtarırsınız? Sizi düz yerinə aparım.' }])
   const qutu = useRef<HTMLDivElement>(null)
+  const elave = DIL === 'az' ? null : SOZ[DIL]
   const baza = useMemo(() => [
-    ...saheler.map((s, i) => ({ k: [[ 'zavod', 'senaye', 'istehsal', 'fabrik'], ['klinika', 'laborator', 'hekim', 'xestexana', 'stomatolo'], ['otel', 'hotel', 'qonaq evi'], ['restoran', 'kafe', 'yemek'], ['tedris', 'kurs', 'mekteb', 'telebe'], ['seher', 'vetendas', 'belediyye']][i], metn: `${s.problem} ${s.hell}`, to: s.sehife ?? '#saheler', ad: s.ad })),
-    ...sistemler.map((s, i) => ({ k: [['crm', 'musteri bazasi', 'satis komanda'], ['erp', 'sobe'], ['anbar', 'qaliq', 'mal '], ['muhasib', 'gelir', 'xerc', 'maliyye'], ['rezerv', 'novbe', 'gorus', 'qeydiyyat'], ['catbot', 'chatbot', 'bot', 'mesaj', 'cavab ver', 'whatsapp', 'gece'], ['magaza', 'onlayn sat', 'mehsul sat', 'e-ticaret'], ['avtomatlas', 'kampaniya', 'xatirlatma'], ['analitika', 'hesabat', 'reqem', 'dashboard'], ['sayt', 'landing', 'veb']][i], metn: `${s.nedir} ${s.bacarir[0]}.`, to: s.demo, ad: `${s.ad} demosu` })),
-    ...xidmetler.map((x) => ({ k: ({ SMM: ['smm', 'instagram', 'tiktok', 'sehife'], Reels: ['reels', 'cekilis', 'montaj', 'video'], Reklam: ['reklam', 'target', 'facebook'], SEO: ['seo', 'google', 'axtaris'], Sayt: ['veb-sayt'], 'Tanıtım': ['tanitim', 'carx', 'animasiya'], CRM: ['satis hunisi'], AI: ['suni intellekt', ' ai', 'ai '] } as Record<string, string[]>)[x.etiket], metn: x.izah, to: x.link, ad: x.ad })),
-    { k: ['qiymet', 'nece manat', 'neceye', 'paket'], metn: data.faqs[0]?.cavab ?? '', to: '#elaqe', ad: 'Pulsuz demo' },
-    { k: ['nece gun', 'ne qeder vaxt', 'muddet', 'ne vaxt hazir'], metn: data.faqs[2]?.cavab ?? '', to: '#faq', ad: 'Suallar' },
-    { k: ['unvan', 'harada', 'telefon', 'nomre', 'elaqe'], metn: `Zəng və WhatsApp: ${TEL_GOSTER}. Ünvan: ${UNVAN}.`, to: '#elaqe', ad: 'Əlaqə' },
-  ], [data.faqs])
+    ...saheler.map((s, i) => ({ k: [[ 'zavod', 'senaye', 'istehsal', 'fabrik'], ['klinika', 'laborator', 'hekim', 'xestexana', 'stomatolo'], ['otel', 'hotel', 'qonaq evi'], ['restoran', 'kafe', 'yemek'], ['tedris', 'kurs', 'mekteb', 'telebe'], ['seher', 'vetendas', 'belediyye']][i].concat(elave?.saheler[i] ?? []), metn: `${ter(s.problem)} ${ter(s.hell)}`, to: s.sehife ?? '#saheler', ad: s.ad })),
+    ...sistemler.map((s, i) => ({ k: [['crm', 'musteri bazasi', 'satis komanda'], ['erp', 'sobe'], ['anbar', 'qaliq', 'mal '], ['muhasib', 'gelir', 'xerc', 'maliyye'], ['rezerv', 'novbe', 'gorus', 'qeydiyyat'], ['catbot', 'chatbot', 'bot', 'mesaj', 'cavab ver', 'whatsapp', 'gece'], ['magaza', 'onlayn sat', 'mehsul sat', 'e-ticaret'], ['avtomatlas', 'kampaniya', 'xatirlatma'], ['analitika', 'hesabat', 'reqem', 'dashboard'], ['sayt', 'landing', 'veb']][i].concat(elave?.sistemler[i] ?? []), metn: `${ter(s.nedir)} ${ter(s.bacarir[0])}.`, to: s.demo, ad: `${s.ad} demosu` })),
+    ...xidmetler.map((x) => ({ k: ({ SMM: ['smm', 'instagram', 'tiktok', 'sehife'], Reels: ['reels', 'cekilis', 'montaj', 'video'], Reklam: ['reklam', 'target', 'facebook'], SEO: ['seo', 'google', 'axtaris'], Sayt: ['veb-sayt'], 'Tanıtım': ['tanitim', 'carx', 'animasiya'], CRM: ['satis hunisi'], AI: ['suni intellekt', ' ai', 'ai '] } as Record<string, string[]>)[x.etiket].concat(elave?.xidmetler[x.etiket] ?? []), metn: x.izah, to: x.link, ad: x.ad })),
+    { k: ['qiymet', 'nece manat', 'neceye', 'paket'].concat(elave?.sual[0] ?? []), metn: data.faqs[0]?.cavab ?? '', to: '#elaqe', ad: 'Pulsuz demo' },
+    { k: ['nece gun', 'ne qeder vaxt', 'muddet', 'ne vaxt hazir'].concat(elave?.sual[1] ?? []), metn: data.faqs[2]?.cavab ?? '', to: '#faq', ad: 'Suallar' },
+    { k: ['unvan', 'harada', 'telefon', 'nomre', 'elaqe'].concat(elave?.sual[2] ?? []), metn: `Zəng və WhatsApp: ${TEL_GOSTER}. Ünvan: ${UNVAN}.`, to: '#elaqe', ad: 'Əlaqə' },
+  ], [data.faqs, elave])
   const sorus = (q: string) => {
     const t = ` ${sade(q)} `
     const tap = baza.map((b) => ({ b, xal: b.k.reduce((c, k) => Math.max(c, t.includes(k) ? k.length : 0), 0) })).sort((a, b) => b.xal - a.xal)[0]
@@ -526,14 +544,13 @@ function Seherdir() {
   )
 }
 
-const inisial = (n: string) => n.split(' ').map((p) => p[0]).slice(0, 2).join('')
+const inisial = (n: string) => ter(n).split(' ').map((p) => p[0]).slice(0, 2).join('')
 const FOTO: Record<string, string> = { 'Tamerlan Nəsrullayev': '/komanda/tamerlan-resmi.webp', 'Rafiq Safarov': '/komanda/rafiq-resmi.webp', 'Nihat İdriszadə': '/komanda/nihat-resmi.webp' }
 
 export default function SeherHome() {
   const { data } = useSiteData()
   const { settings, faqs } = data
   usePageSeo({ title: settings.homeSeoTitle, description: settings.homeSeoDescription, keywords: settings.homeSeoKeywords, path: '/' })
-  const [menu, setMenu] = useState(false)
   const kok = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -548,12 +565,7 @@ export default function SeherHome() {
 
   return (
     <div className="s-sayt" ref={kok}>
-      <header className="s-nav">
-        <Link to="/" aria-label="VOT Agency, ana səhifə"><Loqo acik /></Link>
-        <nav aria-label="Əsas menyu" data-open={menu} id="s-menyu">{menyu.map(([h, a]) => <a key={h} href={h} onClick={() => setMenu(false)}>{a}</a>)}</nav>
-        <a className="s-btn s-btn--p s-nav-cta" href="#elaqe" onClick={demoAc}>Demo sifariş et</a>
-        <button className="s-menu" aria-expanded={menu} aria-controls="s-menyu" onClick={() => setMenu(!menu)}>{menu ? 'Bağla' : 'Menyu'}</button>
-      </header>
+      <Menyu ev demo={demoAc} />
 
       <Giris />
 
@@ -599,7 +611,7 @@ export default function SeherHome() {
             <h2>Tez-tez verilən suallar</h2>
             <div>{faqs.map((f, i) => <details key={f.sual} open={i === 0}><summary>{f.sual}</summary><p>{f.cavab}</p></details>)}</div>
           </div>
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.sual, acceptedAnswer: { '@type': 'Answer', text: f.cavab } })) }) }} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.sual, acceptedAnswer: { '@type': 'Answer', text: f.cavab } })) }) }} />
         </section>
         <section className="s-elaqe" id="elaqe">
           <div className="s-en">

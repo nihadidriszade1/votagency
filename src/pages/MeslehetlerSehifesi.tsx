@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
-import { YeniNav, YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
+import { YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
+import { Menyu } from '../components/yeni/Menyu'
 import ResmiElaqe from '../components/yeni/ResmiElaqe'
 import { rehberler } from '../data/rehberler'
 import { MESLEHET_SEO } from '../data/meslehetSeo'
+import { ld } from '../dil'
 import { usePageSeo, SITE_URL } from '../hooks/usePageSeo'
 
 const schema = [
@@ -17,7 +19,7 @@ export default function MeslehetlerSehifesi() {
   useEffect(() => { window.scrollTo(0, 0) }, [])
   return (
     <div className="vy">
-      <YeniNav />
+      <Menyu />
       <main>
         <section className="v-dark v-xhero"><div className="v-wrap">
           <nav aria-label="Breadcrumb"><ol className="v-bc"><li><Link to="/">Ana səhifə</Link></li><li aria-hidden="true">/</li><li aria-current="page">Məsləhətlər</li></ol></nav>
@@ -37,7 +39,7 @@ export default function MeslehetlerSehifesi() {
         <ResmiElaqe movzu="Məsləhətlər" />
       </main>
       <YeniFooter /><YeniFloat />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(schema) }} />
     </div>
   )
 }

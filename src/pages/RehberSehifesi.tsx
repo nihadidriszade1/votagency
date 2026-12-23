@@ -1,14 +1,16 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
-import { YeniNav, YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
+import { YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
+import { Menyu } from '../components/yeni/Menyu'
 import { waLink } from '../data/vot'
 import { type Rehber } from '../data/rehberler'
 import ResmiElaqe from '../components/yeni/ResmiElaqe'
+import { DIL, ld } from '../dil'
 import { usePageSeo, SITE_URL } from '../hooks/usePageSeo'
 
 // Bir müştəri sualına cavab verən səhifə: qısa cavab → izah, siyahı və müqayisə → suallar → keçidlər.
 
-const AYLAR = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr']
+const AYLAR = DIL === 'en' ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : DIL === 'ru' ? ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'] : ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr']
 const tarixYaz = (t: string) => {
   const [il, ay, gun] = t.split('-').map(Number)
   return `${gun} ${AYLAR[ay - 1]} ${il}`
@@ -54,7 +56,7 @@ export default function RehberSehifesi({ r }: { r: Rehber }) {
 
   return (
     <div className="vy">
-      <YeniNav />
+      <Menyu />
       <main>
         <article>
           <header className="v-dark v-xhero">
@@ -124,7 +126,7 @@ export default function RehberSehifesi({ r }: { r: Rehber }) {
       <ResmiElaqe movzu={r.ad} />
       <YeniFooter />
       <YeniFloat />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(r)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(schema(r)) }} />
     </div>
   )
 }

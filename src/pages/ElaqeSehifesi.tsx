@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
-import { YeniNav, YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
+import { YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
+import { Menyu } from '../components/yeni/Menyu'
 import { EMAIL, INSTAGRAM, IS_SAATI, LINKEDIN, TIKTOK, waLink } from '../data/vot'
 import { ELAQE_SEO } from '../data/elaqeSeo'
+import { ld } from '../dil'
 import { usePageSeo } from '../hooks/usePageSeo'
 
 const XERITE = 'https://www.google.com/maps/search/?api=1&query=40.402027,49.860142'
@@ -24,8 +26,8 @@ export default function ElaqeSehifesi() {
   useEffect(() => { window.scrollTo(0, 0) }, [])
   return (
     <div className="vy">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <YeniNav />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(schema) }} />
+      <Menyu />
       <main>
         <section className="v-dark v-xhero"><div className="v-wrap">
           <h1 className="v-h1">VOT Agency ilə əlaqə</h1>

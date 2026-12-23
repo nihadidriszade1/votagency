@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router'
 import { rehberler } from '../../data/rehberler'
 import { saheler, xidmetler, waLink, TELEFON, EMAIL, INSTAGRAM, LINKEDIN, TIKTOK, UNVAN, IS_SAATI } from '../../data/vot'
@@ -6,31 +5,11 @@ import { saheler, xidmetler, waLink, TELEFON, EMAIL, INSTAGRAM, LINKEDIN, TIKTOK
 export const TEL_GOSTER = '070 544 80 01'
 export const TEL_URL = `tel:+994${TELEFON.slice(1)}`
 import { Fiqur } from './Fiqur'
+import { Loqo } from './Loqo'
 import '../../yeni.css'
 
 // Yeni dizaynın ortaq qabığı: menyu, footer, sürətli əlaqə düymələri.
 // ev = ana səhifədə (keçidlər "#bölmə"), əks halda "/#bölmə".
-
-export function Loqo({ acik = false }: { acik?: boolean }) {
-  const herf = acik ? '#FFFFFF' : '#2F3238'
-  const alt = acik ? '#B9B3CB' : '#5F6368'
-  return (
-    <svg width="113" height="47" viewBox="0 0 220 92" role="img" aria-label="VOT Agency">
-      <defs>
-        <linearGradient id={acik ? 'vy-og2' : 'vy-og'} x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor={acik ? '#7B5CFF' : '#5B2EE5'} /><stop offset="1" stopColor={acik ? '#A77BFF' : '#8A3BE0'} />
-        </linearGradient>
-      </defs>
-      <text x="0" y="62" fontFamily="VLogo, sans-serif" fontWeight="800" fontSize="74" fill={herf} letterSpacing="-2">V</text>
-      <circle cx="97" cy="36" r="24" fill="none" stroke={`url(#${acik ? 'vy-og2' : 'vy-og'})`} strokeWidth="13" />
-      <circle cx="116" cy="15" r="8" fill="#4FD8E0" />
-      {/* O hərfi halqa kimi çəkilib; mətn kimi də oxunsun deyə görünməz hərf */}
-      <text x="72" y="62" fontSize="74" fillOpacity="0">O</text>
-      <text x="129" y="62" fontFamily="VLogo, sans-serif" fontWeight="800" fontSize="74" fill={herf}>T</text>
-      <text x="4" y="88" fontFamily="VLogo, sans-serif" fontWeight="600" fontSize="17" fill={alt} letterSpacing="10.5">AGENCY</text>
-    </svg>
-  )
-}
 
 export function IkonIG() {
   return <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
@@ -40,39 +19,6 @@ export function IkonWA() {
 }
 export function IkonTel() {
   return <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
-}
-
-const menyu = [
-  { href: '#xidmetler', ad: 'Xidmətlər' },
-  { href: '#sistemler', ad: 'Sistemlər' },
-  { href: '#saheler', ad: 'Sahələr' },
-  { href: '#isler', ad: 'SMM işləri' },
-  { href: '#komanda', ad: 'Komanda' },
-  { href: '#faq', ad: 'Suallar' },
-  { href: '#elaqe', ad: 'Əlaqə' },
-]
-
-
-export function YeniNav({ ev = false }: { ev?: boolean }) {
-  const [aciq, setAciq] = useState(false)
-  const k = (h: string) => (ev ? h : `/${h}`)
-  return (
-    <header className="v-nav">
-      <div className="v-wrap">
-        <Link to="/" aria-label="VOT Agency, ana səhifə"><Loqo acik /></Link>
-        <nav aria-label="Əsas menyu">
-          {menyu.map((m) => <a key={m.href} href={k(m.href)}>{m.ad}</a>)}
-        </nav>
-        <a className="v-btn v-btn--p" href={k('#elaqe')}>Demo sifariş et</a>
-        <button className="v-menu" aria-expanded={aciq} aria-controls="v-mob" onClick={() => setAciq(!aciq)}>
-          {aciq ? 'Bağla' : 'Menyu'}
-        </button>
-      </div>
-      <div className="v-mob" id="v-mob" data-open={aciq}>
-        {menyu.map((m) => <a key={m.href} href={k(m.href)} onClick={() => setAciq(false)}>{m.ad}</a>)}
-      </div>
-    </header>
-  )
 }
 
 export function YeniFooter({ ev = false }: { ev?: boolean }) {

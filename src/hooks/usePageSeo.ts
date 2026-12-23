@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { DIL, DILLER, t, yol } from '../dil'
 
 export const SITE_URL = 'https://www.votagency.info.az'
 
@@ -42,15 +43,16 @@ function setLink(rel: string, href: string, extraAttr?: [string, string]) {
   el.setAttribute('href', href)
 }
 
-export function usePageSeo({ title, description, keywords, path }: PageSeoOptions) {
+export function usePageSeo({ title: xamT, description: xamD, keywords, path }: PageSeoOptions) {
+  const title = t(xamT), description = t(xamD)
   useEffect(() => {
-    const cleanPath = path === '/' ? '/' : path.startsWith('/') ? path : `/${path}`
-    const fullUrl = `${SITE_URL}${cleanPath}`
+    const cleanPath = path.startsWith('/') ? path : `/${path}`
+    const fullUrl = SITE_URL + yol(cleanPath)
 
     document.title = title
     setMeta('name', 'title', title)
     setMeta('name', 'description', description)
-    if (keywords) setMeta('name', 'keywords', keywords)
+    if (keywords && DIL === 'az') setMeta('name', 'keywords', keywords)
 
     setMeta('property', 'og:title', title)
     setMeta('property', 'og:description', description)
@@ -60,7 +62,7 @@ export function usePageSeo({ title, description, keywords, path }: PageSeoOption
     setMeta('name', 'twitter:description', description)
 
     setLink('canonical', fullUrl)
-    setLink('alternate', fullUrl, ['hreflang', 'az'])
-    setLink('alternate', fullUrl, ['hreflang', 'x-default'])
+    if (!cleanPath.startsWith('/demo')) for (const d of DILLER) setLink('alternate', SITE_URL + yol(cleanPath, d), ['hreflang', d])
+    setLink('alternate', SITE_URL + cleanPath, ['hreflang', 'x-default'])
   }, [title, description, keywords, path])
 }

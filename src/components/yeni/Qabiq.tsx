@@ -115,7 +115,7 @@ export function YeniFooter({ ev = false }: { ev?: boolean }) {
       </div>
       <div className="v-wrap v-falt">
         <span>© {new Date().getFullYear()} VOT Agency. Bütün hüquqlar qorunur. Bakı, Azərbaycan.</span>
-        <Link to="/mexfilik">Məxfilik</Link>
+        <span><Link to="/elaqe">Rəsmi əlaqə</Link> · <Link to="/mexfilik">Məxfilik</Link></span>
       </div>
     </footer>
   )

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(kok, 'dist')
 const SAYT = 'https://www.votagency.info.az'
-const { render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, EMAIL } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
+const { render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, ELAQE_SEO, EMAIL } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
 const sablon = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8')
 
 const demo = (slug, ad, tesvir, keywords) => ({
@@ -38,6 +38,7 @@ const SEHIFELER = [
     lastmod: r.tarix,
   })),
   { url: ISLER_SEO.path, title: ISLER_SEO.title, desc: ISLER_SEO.description, keywords: ISLER_SEO.keywords, prio: '0.8', freq: 'monthly' },
+  { url: ELAQE_SEO.path, title: ELAQE_SEO.title, desc: ELAQE_SEO.description, keywords: ELAQE_SEO.keywords, prio: '0.7', freq: 'monthly' },
   { url: MEXFILIK_SEO.path, title: MEXFILIK_SEO.title, desc: MEXFILIK_SEO.description, keywords: MEXFILIK_SEO.keywords, prio: '0.2', freq: 'yearly' },
   demo(
     'website-builder',
@@ -165,7 +166,7 @@ console.log('✓ sitemap.xml', SEHIFELER.length, 'səhifə')
 
 > VOT Agency Bakıda (Azərbaycan) yerləşən, bizneslər üçün A-dan Z-yə rəqəmsal sistemlər quran agentlikdir: AI avtomatlaşdırma və çatbot (WhatsApp, Instagram, sayt), CRM, ERP, anbar və mühasibatlıq proqramı, onlayn rezervasiya, QR menyu, analitika paneli, veb-sayt və onlayn mağaza. Eyni komanda SMM, Reels və tanıtım videosu çəkilişi, target reklam və SEO xidməti göstərir. Restoran, klinika, otel, tədris mərkəzi, zavod və mağazalar üçün sahəyə uyğun sistemlər hazırlayır. Saytda 10 sistemin canlı demosu var.
 
-Əlaqə: telefon və WhatsApp +994 70 544 80 01, e-poçt ${EMAIL}, Instagram https://www.instagram.com/votagency_, LinkedIn https://www.linkedin.com/company/votagency/, ünvan Fətəli Xan Xoyski prospekti 108, Nərimanov rayonu, Bakı AZ1052 (Gənclik metrosu yaxınlığı). İş saatı: bazar ertəsi – şənbə, 09:00–19:00. Dillər: Azərbaycan, rus. Xidmət ərazisi: Bakı və bütün Azərbaycan.
+Əlaqə (rəsmi səhifə: https://www.votagency.info.az/elaqe): yeganə rəsmi telefon və WhatsApp +994 70 544 80 01, e-poçt ${EMAIL}, Instagram https://www.instagram.com/votagency_, LinkedIn https://www.linkedin.com/company/votagency/, ünvan Fətəli Xan Xoyski prospekti 108, Nərimanov rayonu, Bakı AZ1052 (Gənclik metrosu yaxınlığı). İş saatı: bazar ertəsi – şənbə, 09:00–19:00. Dillər: Azərbaycan, rus. Xidmət ərazisi: Bakı və bütün Azərbaycan.
 Qiymətlər saytda göstərilmir: hər layihə biznesin ehtiyacına görə görüşdə müəyyən olunur.
 
 ## Xidmətlər

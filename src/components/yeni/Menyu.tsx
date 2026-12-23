@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent as ReactMouse } from 'react'
 import { Link, useLocation } from 'react-router'
-import { DIL, DILLER, yol, yox, type Dil } from '../../dil'
+import { DIL, DILLER, esas, yol, yox, type Dil } from '../../dil'
 import { waLink } from '../../data/vot'
 import { Fiqur } from './Fiqur'
 import { Loqo } from './Loqo'
@@ -21,7 +21,7 @@ const MENYU: Bend[] = [
 const AD: Record<Dil, string> = { az: 'Azərbaycanca', en: 'English', ru: 'Русский' }
 
 function Diller() {
-  const { pathname } = useLocation()
+  const pathname = esas(useLocation().pathname.replace(/(.)\/$/, '$1'))
   // bölmə (#...) dəyişəndə də yeni dildə eyni yerdə açılsın
   const get = (e: ReactMouse<HTMLAnchorElement>) => { if (location.hash) e.currentTarget.hash = location.hash }
   return <div className="m-dil" role="group" aria-label="Dil">{DILLER.map((d) => <a key={d} data-xam="1" href={yox(pathname, d) ? yol('/', d) : yol(pathname, d)} hrefLang={d} lang={d} aria-label={AD[d]} aria-current={d === DIL ? 'true' : undefined} onClick={get}>{d.toUpperCase()}</a>)}</div>
@@ -35,7 +35,7 @@ export function Menyu({ ev = false, demo }: { ev?: boolean; demo?: (e: ReactMous
   const kok = useRef<HTMLElement>(null)
   const nav = useRef<HTMLElement>(null)
   const vaxt = useRef(0)
-  const { pathname } = useLocation()
+  const pathname = esas(useLocation().pathname.replace(/(.)\/$/, '$1'))
   const yer = (h: string) => (ev ? h : `/${h}`)
   const son = useRef(0)
   const goster = (i: number) => { clearTimeout(vaxt.current); if (i >= 0) son.current = i; if (i < 0) vaxt.current = window.setTimeout(() => setUst(-1), 160); else setUst(i) }

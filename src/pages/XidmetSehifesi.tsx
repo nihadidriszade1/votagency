@@ -4,9 +4,10 @@ import { YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
 import { Menyu } from '../components/yeni/Menyu'
 import { butunIsler, sistemler, saheler, waLink } from '../data/vot'
 import ResmiElaqe from '../components/yeni/ResmiElaqe'
-import { type SeoXidmet } from '../data/seoXidmetler'
+import { seoXidmetler, type SeoXidmet } from '../data/seoXidmetler'
 import { rehberler } from '../data/rehberler'
 import { DIL, ld } from '../dil'
+import { RU_CUT } from '../data/yollar'
 import { usePageSeo, SITE_URL } from '../hooks/usePageSeo'
 import { useSiteData } from '../context/SiteDataContext'
 
@@ -54,7 +55,8 @@ function schema(x: SeoXidmet) {
 
 export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
   const { data } = useSiteData()
-  const x = data.seoServices.find((s) => s.slug === propX.slug) ?? propX
+  const hamisi = data.seoServices.length ? data.seoServices : seoXidmetler
+  const x = hamisi.find((s) => s.slug === propX.slug) ?? propX
   const [faqAciq, setFaqAciq] = useState<number | null>(0)
 
   usePageSeo({
@@ -70,7 +72,7 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
   }, [x.slug])
 
   const rehber = rehberler.filter((r) => r.bagli.some((b) => b.link === `/${x.slug}`))
-  const diger = data.seoServices.filter((d) => d.slug !== x.slug)
+  const diger = hamisi.filter((d) => d.slug !== x.slug)
   const whatsappLink = waLink(`Salam, VOT! "${x.ad}" xidməti haqqında məlumat almaq istəyirəm.`)
   const sahe = x.sahe !== undefined ? saheler[x.sahe] : undefined
   const sistem = x.demo ? sistemler.find((s) => s.demo === x.demo) : undefined
@@ -250,7 +252,7 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
               <div className="v-xrubox">
                 <span>Кратко на русском</span>
                 <p>{x.ruQisa}</p>
-                <a className="v-link" href={whatsappLink} target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+                {RU_CUT[`/${x.slug}`] ? <a className="v-link" href={RU_CUT[`/${x.slug}`]} hrefLang="ru">Подробнее на русском</a> : <a className="v-link" href={whatsappLink} target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>}
               </div>
             </div>
           </section>

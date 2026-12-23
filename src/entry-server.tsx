@@ -17,13 +17,25 @@ import InventoryResourceDemo from './pages/demos/inventory-resource/InventoryRes
 import ECommerceDemo from './pages/demos/ecommerce/ECommerceDemo'
 import AIAutomationDemo from './pages/demos/ai-automation/AIAutomationDemo'
 import AnalyticsBIDemo from './pages/demos/analytics-bi/AnalyticsBIDemo'
+import Daxili from './pages/Daxili'
+import RuSehife from './pages/RuSehife'
+import { KohneUst, KohneAlt } from './pages/KohneQabiq'
+import DemoAlt from './components/yeni/DemoAlt'
 
+export { XIDMET_YOLLARI, REHBER_MENYU, RU_CUT } from './data/yollar'
+export { ruSehifeler } from './data/ruSehifeler'
 export { seoXidmetler } from './data/seoXidmetler'
 
 if (DIL !== 'az') yukle(DIL === 'en' ? en : ru)
 export { t, T, yol } from './dil'
+export { HOME_SEO } from './hooks/usePageSeo'
 
 const ssrDemos: DemoComponentMap = {
+  Daxili,
+  RuSehife,
+  KohneUst,
+  KohneAlt,
+  DemoAlt,
   WebsiteBuilderShowcase,
   CRMDemo,
   AccountingDemo,
@@ -52,4 +64,3 @@ export { ISLER_SEO } from './data/islerSeo'
 export { MESLEHET_SEO } from './data/meslehetSeo'
 export { ELAQE_SEO } from './data/elaqeSeo'
 export { MEXFILIK_SEO } from './data/mexfilikSeo'
-export { HOME_SEO } from './hooks/usePageSeo'

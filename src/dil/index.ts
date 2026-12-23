@@ -1,4 +1,5 @@
 import { acar } from './hash'
+import { RU_CUT } from '../data/yollar'
 
 // Saytın dilləri. Mənbə mətn həmişə Azərbaycancadır; tərcümələr luget.json-dadır (bax: OXU.md).
 export type Dil = 'az' | 'en' | 'ru'
@@ -38,7 +39,7 @@ export function t(s: string): string {
   if (h !== undefined) return h
   const temiz = s.replace(/\u00ad/g, ''), oz = temiz.trim()
   let n = s
-  if (/[a-zəğıöşüç]{2}/i.test(oz) && !/[а-я]{2}/i.test(oz)) {
+  if (/[a-zəğıöşüç]{2}/i.test(oz) && !/[а-я]/i.test(oz)) {
     const v = tap(oz)
     if (v !== undefined) n = temiz.slice(0, temiz.indexOf(oz)) + v + temiz.slice(temiz.indexOf(oz) + oz.length)
     else g.__EKSIK?.add(oz)
@@ -52,9 +53,12 @@ export function t(s: string): string {
 export const yox = (p: string, d: Dil = DIL) => !!g.__YOX?.[d]?.includes(p.split('#')[0])
 export const yol = (p: string, d: Dil = DIL) => {
   if (yox(p, d) || !p.startsWith('/') || p.startsWith('//') || p.startsWith('/demo') || /\.\w{2,5}$/.test(p)) return p
-  const q = d === 'az' ? '' : `/${d}`
+  const q = d === 'az' ? '' : `/${d}`, [ad, bol] = p.split('#')
+  if (d === 'ru' && p !== '/' && RU_CUT[ad]) return RU_CUT[ad] + (bol ? `#${bol}` : '') // rus axtarışına uyğun ünvanı olan səhifələr
   return p === '/' ? q || '/' : p.startsWith('/#') ? (q || '/') + p.slice(1) : q + p
 }
+/** Rusca xüsusi ünvandan (/crm-sistema) Azərbaycanca ünvana (/crm-sistemi) */
+export const esas = (p: string) => (DIL === 'ru' && Object.keys(RU_CUT).find((a) => RU_CUT[a] === `/ru${p}`)) || p
 /** JSON-LD və başqa obyektlər üçün: içindəki bütün mətnlər və sayt linkləri. */
 export function T<X>(x: X): X {
   if (DIL === 'az') return x

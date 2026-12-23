@@ -26,7 +26,8 @@ const diller = (): Plugin => ({
 })
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
+  build: { manifest: !isSsrBuild },
   plugins: [
     diller(),
     react({ jsxImportSource: 'vot-dil' }),
@@ -36,4 +37,4 @@ export default defineConfig({
     'vot-dil/jsx-runtime': fileURLToPath(new URL('./src/dil/jsx-runtime.ts', import.meta.url)),
     'vot-dil/jsx-dev-runtime': fileURLToPath(new URL('./src/dil/jsx-dev-runtime.ts', import.meta.url)),
   } },
-})
+}))

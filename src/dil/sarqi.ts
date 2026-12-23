@@ -15,6 +15,7 @@ export const sar = (f: F): F => DIL === 'az' ? f : (type, props, key, ...q) => {
   if ('children' in p) p.children = usaq(p.children)
   for (const a of ATR) if (typeof p[a] === 'string') p[a] = t(p[a] as string)
   if (type === 'a' && typeof p.href === 'string') p.href = yol(p.href)
+  if (link && typeof p.to === 'string' && DIL === 'ru') p.to = yol(p.to).replace(/^\/ru(?=\/|$)/, '') || '/'
   if (link && typeof p.to === 'string' && (p.to.startsWith('/demo') || yox(p.to))) { const { to, ...qalan } = p; return f('a', { ...qalan, href: to }, key, ...q) }
   return f(type, p, key, ...q)
 }

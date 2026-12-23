@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router'
+import { DIL } from '../../dil'
 import { waLink } from '../../data/vot'
 import { useSiteData } from '../../context/SiteDataContext'
 import { TEL_GOSTER, TEL_URL } from './Qabiq'
@@ -22,7 +23,7 @@ export function MuracietFormu() {
     setXeta(''); setHal('gedir')
     addLead({ name: ad.trim(), phone: tel.trim(), service: secim.join(', ') || 'Demo', message: 'Saytdan demo müraciəti', source: 'contact-form' })
     try {
-      const r = await fetch('/api/muraciet', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ad: ad.trim(), tel: tel.trim(), maraq: secim.join(', '), sayt: new FormData(e.target as HTMLFormElement).get('sayt') }) })
+      const r = await fetch('/api/muraciet', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ad: ad.trim(), tel: tel.trim(), maraq: [secim.join(', '), DIL !== 'az' && `(müştəri ${DIL === 'ru' ? 'rus' : 'ingilis'} dilində yazıb)`].filter(Boolean).join(' '), sayt: new FormData(e.target as HTMLFormElement).get('sayt') }) })
       const c = r.headers.get('content-type')?.includes('json') ? await r.json() : null
       setHal(r.ok && c?.ok ? 'oldu' : 'alinmadi')
     } catch { setHal('alinmadi') }

@@ -280,3 +280,4 @@ main:has(.s-sayt), div:has(> main > .s-sayt) { overflow: visible !important; }
 
 /* Rus dilində sözlər uzundur */
 @media (max-width: 760px) { :lang(ru) .s-dam h2 { font-size: clamp(15px, 4.6vw, 21px); } }
+@media (max-width: 760px) { :lang(ru) .s-alt-bar .s-btn { font-size: 15px; white-space: nowrap; letter-spacing: -.01em; } :lang(ru) .s-alt-bar { grid-template-columns: 1.6fr 1.1fr .8fr; } }

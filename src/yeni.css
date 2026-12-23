@@ -515,3 +515,15 @@
 .v-fhes { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 
 @media (max-width: 760px) { .vy :lang(ru).v-h1, :lang(ru) .vy .v-h1 { font-size: clamp(30px, 8.2vw, 44px); } }
+/* Rusca xidmət səhifələri (RuSehife.tsx) */
+.v-ru :is(h1, h2, h3) { letter-spacing: -.03em; overflow-wrap: break-word; hyphens: manual; }
+.v-ru [id] { scroll-margin-top: 88px; }
+.v-ru .v-rukart .v-dx { position: relative; } .vy.v-ru .v-rukart h3 a { display: inline; min-height: 0; padding: 0; background: none; border: 0; font: inherit; color: var(--ink); } .v-ru .v-rukart h3 a::after { content: ''; position: absolute; inset: 0; } .vy.v-ru .v-rukart .v-dx:hover a { color: var(--acc); }
+.v-ruform .v-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; } .v-ruform .v-wrap > div:first-child > p:last-child { color: #E5DCFF; margin-top: 20px; }
+.v-ruform .v-runom { display: grid; gap: 4px; margin-top: 28px; font-weight: 800; font-size: clamp(20px, 2.2vw, 30px); letter-spacing: -.02em; } .vy .v-ruform .v-runom a { color: #fff; text-decoration: none; padding: 6px 0; }
+.v-ruform .v-ruqutu { background: none; min-width: 0; }
+@media (max-width: 900px) { .v-ruform .v-wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+.vy .v-ruform .v-lead { color: #E5DCFF; }
+@media (min-width: 901px) { .v-butov { white-space: nowrap; } }
+@media (min-width: 1100px) { .vy.v-ru .v-rukart { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 761px) { :lang(ru) .vy .v-h1, .vy.v-ru .v-h1 { font-size: clamp(38px, 5vw, 66px); } }

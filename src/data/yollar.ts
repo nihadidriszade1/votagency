@@ -1,0 +1,47 @@
+// Yüngül siyahı: ana səhifə bütün xidmət və məsləhət mətnlərini yükləməsin deyə yalnız ünvanlar və adlar buradadır.
+// Yeni səhifə əlavə edəndə bura da yazın: scripts/prerender.mjs uyğunsuzluq görsə, build dayanır.
+export const XIDMET_YOLLARI = [
+  'smm-xidmeti',
+  'video-cekilis',
+  'reklam-xidmeti',
+  'seo-xidmeti',
+  'veb-sayt-hazirlanmasi',
+  'tanitim-videosu',
+  'crm-sistemi',
+  'ai-avtomatlasdirma',
+  'erp-sistemi',
+  'anbar-proqrami',
+  'restoran-ucun-proqram',
+  'klinika-ucun-crm',
+  'otel-ucun-proqram',
+  'tedris-merkezi-ucun-proqram',
+  'zavod-ucun-erp',
+  'reqemsal-agentlik',
+  'qr-menyu',
+  'onlayn-magaza-hazirlanmasi',
+  'rezervasiya-sistemi',
+  'muhasibatliq-proqrami',
+]
+
+export const REHBER_MENYU = [
+  { slug: 'biznesi-reqemsallasdirmaq', ad: 'Biznesi rəqəmsallaşdırmaq' },
+  { slug: 'crm-erp-anbar-ferqi', ad: 'CRM, ERP və anbar fərqi' },
+  { slug: 'bakida-smm-agentliyi-nece-secilir', ad: 'SMM agentliyi seçmək' },
+  { slug: 'biznese-crm-lazimdirmi', ad: 'Biznesə CRM lazımdırmı?' },
+  { slug: 'whatsapp-instagram-catbot-nece-qurulur', ad: 'WhatsApp və Instagram çatbotu' },
+]
+
+// Azərbaycanca səhifə → rusca qarşılığı (hreflang və dil düyməsi)
+export const RU_CUT: Record<string, string> = {
+  '/': '/ru',
+  '/crm-sistemi': '/ru/crm-sistema',
+  '/erp-sistemi': '/ru/erp-sistema',
+  '/anbar-proqrami': '/ru/skladskoy-uchet',
+  '/ai-avtomatlasdirma': '/ru/ai-chat-bot',
+  '/qr-menyu': '/ru/qr-menu',
+  '/veb-sayt-hazirlanmasi': '/ru/sozdanie-saytov',
+  '/onlayn-magaza-hazirlanmasi': '/ru/internet-magazin',
+  '/smm-xidmeti': '/ru/smm',
+  '/reklam-xidmeti': '/ru/reklama',
+  '/seo-xidmeti': '/ru/seo-prodvizhenie',
+}

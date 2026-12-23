@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { rehberler } from '../../data/rehberler'
+import { REHBER_MENYU } from '../../data/yollar'
 import { saheler, xidmetler, waLink, TELEFON, EMAIL, INSTAGRAM, LINKEDIN, TIKTOK, UNVAN, IS_SAATI } from '../../data/vot'
 
 export const TEL_GOSTER = '070 544 80 01'
@@ -51,7 +51,7 @@ export function YeniFooter({ ev = false }: { ev?: boolean }) {
           <h3 style={{ marginTop: 20 }}>Məsləhətlər</h3>
           <Link to="/gorduyumuz-isler">Gördüyümüz işlər</Link>
           <Link to="/meslehetler">Bütün məsləhətlər</Link>
-          {rehberler.map((r) => <Link key={r.slug} to={`/${r.slug}`}>{r.ad}</Link>)}
+          {REHBER_MENYU.map((r) => <Link key={r.slug} to={`/${r.slug}`}>{r.ad}</Link>)}
         </nav>
         <div className="v-fcon">
           <h3>Əlaqə</h3>

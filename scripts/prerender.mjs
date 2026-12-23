@@ -13,8 +13,27 @@ globalThis.__EKSIK = new Set()
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(kok, 'dist')
 const SAYT = 'https://www.votagency.info.az'
-const { t, T, yol, render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, ELAQE_SEO, MESLEHET_SEO, EMAIL, HOME_SEO } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
+const { t, T, yol, render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, ELAQE_SEO, MESLEHET_SEO, EMAIL, HOME_SEO, XIDMET_YOLLARI, REHBER_MENYU, RU_CUT, ruSehifeler } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
 const sablon = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8')
+
+// Yüngül siyahılar (data/yollar.ts) əsl məzmunla üst-üstə düşməlidir, yoxsa səhifə menyusuz və ya dil keçidsiz qalar
+{
+  const eyni = (ad, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`data/yollar.ts yenilənməyib: ${ad}`) }
+  eyni('XIDMET_YOLLARI', XIDMET_YOLLARI, seoXidmetler.map((x) => x.slug))
+  eyni('REHBER_MENYU', REHBER_MENYU, rehberler.map(({ slug, ad }) => ({ slug, ad })))
+  eyni('RU_CUT', RU_CUT, Object.fromEntries(ruSehifeler.map((x) => [x.az, x.yol])))
+}
+// Səhifənin öz hissəsi (js/css) gec tapılmasın deyə HTML-ə əvvəlcədən yazılır
+const manifest = JSON.parse(fs.readFileSync(path.join(dist, '.vite/manifest.json'), 'utf-8'))
+const giris = Object.keys(manifest).find((k) => manifest[k].isEntry)
+const hisseler = (acar, gorulen = new Set()) => { if (acar !== giris && !gorulen.has(acar)) { gorulen.add(acar); (manifest[acar].imports ?? []).forEach((i) => hisseler(i, gorulen)) } return gorulen }
+const elaveBas = (url) => {
+  const luget = DIL === 'az' ? [] : Object.keys(manifest).filter((k) => k.includes(`virtual:dil/${DIL}`))
+  const m = url === '/' ? luget : DIL === 'ru' && url !== '/' && RU_CUT[url] ? [...luget, 'src/pages/RuSehife.tsx'] : url.startsWith('/demo/') ? ['src/components/yeni/DemoAlt.tsx'] : [...luget, 'src/pages/Daxili.tsx']
+  const h = [...new Set(m.flatMap((x) => [...hisseler(x)]))]
+  return [...h.flatMap((x) => (manifest[x].css ?? []).map((c) => `<link rel="stylesheet" href="/${c}" />`)), ...h.map((x) => `<link rel="modulepreload" crossorigin href="/${manifest[x].file}" />`)].join('')
+}
+
 const hazir = {} // hansı ünvanın en/ru versiyası var
 if (DIL === 'az') {
   await Promise.all(['en', 'ru'].map((d) => promisify(execFile)(process.execPath, [fileURLToPath(import.meta.url)], { env: { ...process.env, VOT_DIL: d }, maxBuffer: 1e8 }).then((r) => process.stdout.write(r.stdout))))
@@ -127,11 +146,12 @@ const linkler = (url, d1, d2) => ['az', ...['en', 'ru'].filter((d) => d1 || hazi
 
 if (DIL !== 'az') {
   const olan = []
+  const unvan = (u) => (DIL === 'ru' && u !== '/' && RU_CUT[u] ? RU_CUT[u].slice(3) : u)
   // 1-ci keçid: hansı səhifənin tərcüməsi yarımçıqdır? Onlar yaradılmır və linkləri az səhifəyə gedir.
   const eksikler = {}
   for (const s of SEHIFELER.filter((x) => !x.url.startsWith('/demo/'))) {
     globalThis.__EKSIK = new Set(); globalThis.__TEMIZLE?.()
-    render(s.url); t(s.title ?? HOME_SEO.title); t(s.desc ?? HOME_SEO.description)
+    render(unvan(s.url)); t(s.title ?? HOME_SEO.title); t(s.desc ?? HOME_SEO.description)
     if (process.env.VOT_TAM) for (const x of globalThis.__EKSIK) console.log(`~${DIL}~${x}`)
     const e = [...globalThis.__EKSIK].filter((x) => !AD_OLAR.test(x) && !Object.hasOwn(XUSUSI, x))
     if (e.length) eksikler[s.url] = e
@@ -139,8 +159,9 @@ if (DIL !== 'az') {
   globalThis.__YOX = { [DIL]: Object.keys(eksikler) }
   // Demolar yalnız Azərbaycancadır
   for (const s of SEHIFELER.filter((x) => !x.url.startsWith('/demo/'))) {
-    const govde = render(s.url)
-    const title = t(s.title ?? HOME_SEO.title), desc = t(s.desc ?? HOME_SEO.description), tam = SAYT + yol(s.url)
+    const govde = render(unvan(s.url))
+    const rs = DIL === 'ru' && ruSehifeler.find((x) => x.az === s.url)
+    const title = rs ? rs.title : t(s.title ?? HOME_SEO.title), desc = rs ? rs.description : t(s.desc ?? HOME_SEO.description), tam = SAYT + yol(s.url)
     const eksik = eksikler[s.url] ?? []
     if (eksik.length) {
       console.log(`✗ ${DIL} ${s.url}: ${eksik.length} mətnin tərcüməsi yoxdur, səhifə yaradılmadı:\n   ${eksik.slice(0, 40).join('\n   ')}`)
@@ -153,7 +174,7 @@ if (DIL !== 'az') {
       .replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, '')
       .replace(/\s*<meta name="keywords"[^>]*>/, '')
       .replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_, a, b, c) => { const j = T(JSON.parse(b)); const ag = j['@graph'][0]; ag.knowsAbout = ag.knowsAbout.filter((x) => !/[əğıöüşç]/i.test(x)); return a + JSON.stringify(j) + c })
-      .replace('</head>', `${YOX_KOD(globalThis.__YOX)}  ${linkler(s.url, true, (d, u) => `<link rel="alternate" hreflang="${d}" href="${u}" />`).join('\n    ')}\n    <link rel="alternate" hreflang="x-default" href="${SAYT}${s.url}" />\n  </head>`)
+      .replace('</head>', `${YOX_KOD(globalThis.__YOX)}  ${elaveBas(s.url)}${DIL === 'ru' ? '<link rel="preload" href="/fonts/geologica-ru.woff2" as="font" type="font/woff2" crossorigin />' : ''}\n    ${linkler(s.url, true, (d, u) => `<link rel="alternate" hreflang="${d}" href="${u}" />`).join('\n    ')}\n    <link rel="alternate" hreflang="x-default" href="${SAYT}${s.url}" />\n  </head>`)
       .replace(/<a [^>]*href="mailto:[^"]*"[^>]*>.*?<\/a>/g, '<!--email_off-->$&<!--/email_off-->').replace(/\s*<noscript>[\s\S]*?<\/noscript>/, '')
     for (const [k, v] of [['title', title], ['og:title', title], ['twitter:title', title], ['description', desc], ['og:description', desc], ['twitter:description', desc], ['og:url', tam], ['og:locale', DIL === 'en' ? 'en_US' : 'ru_RU'], ['geo.placename', t('Bakı')], ['og:image:alt', t('VOT Agency — Bakıda SMM, SEO, veb-sayt, mobiloqrafiya, CRM və AI həlləri')], ['twitter:image:alt', t('VOT Agency — Bakıda SMM, SEO, veb-sayt, mobiloqrafiya, CRM və AI həlləri')]]) meta(k, v)
     const f = path.join(dist, yol(s.url))
@@ -174,7 +195,7 @@ for (const s of SEHIFELER) {
     .replace(/<link rel="alternate" hreflang="az" href="[^"]*" \/>/, linkler(s.url, false, (d, u) => `<link rel="alternate" hreflang="${d}" href="${u}" />`).join('\n    '))
     .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*" \/>/, `<link rel="alternate" hreflang="x-default" href="${tam}" />`)
     .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${tam}" />`)
-  html = html.replace('</head>', `${YOX_KOD(globalThis.__YOX)}</head>`)
+  html = html.replace('</head>', `${YOX_KOD(globalThis.__YOX)}${elaveBas(s.url)}</head>`)
   if (s.title) {
     html = html
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(s.title)}</title>`)
@@ -256,8 +277,10 @@ ${demolar.join('\n')}
 
 ## Кратко на русском
 VOT Agency — digital-агентство полного цикла в Баку: AI-автоматизация, CRM, ERP, складской учет, QR-меню, чат-боты для WhatsApp и Instagram, сайты и интернет-магазины, SMM, съемка Reels, таргетированная реклама и SEO. Решения для ресторанов, клиник, отелей, учебных центров и производств. Телефон и WhatsApp: +994 70 544 80 01.
+${ruSehifeler.map((x) => `- [${x.yol === '/ru' ? 'Сайт на русском' : x.ad}](${SAYT}${x.yol}): ${x.qisa || x.description}`).join('\n')}
 `
   fs.writeFileSync(path.join(dist, 'llms.txt'), llms)
   console.log('✓ llms.txt')
 }
+fs.rmSync(path.join(dist, '.vite'), { recursive: true, force: true })
 fs.rmSync(path.join(kok, 'dist-ssr'), { recursive: true, force: true })

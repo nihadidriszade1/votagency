@@ -10,8 +10,6 @@ import { useKartIsigi } from './hooks/useKartIsigi'
 export interface DemoComponentMap {
   Daxili: ComponentType
   RuSehife: ComponentType
-  KohneUst: ComponentType
-  KohneAlt: ComponentType
   DemoAlt: ComponentType<{ slug: string }>
   WebsiteBuilderShowcase: ComponentType
   CRMDemo: ComponentType
@@ -32,8 +30,6 @@ const AdminPanel = import.meta.env.DEV ? lazy(() => import('./pages/admin/AdminP
 const clientDemos: DemoComponentMap = {
   Daxili: lazy(() => import('./pages/Daxili')),
   RuSehife: lazy(() => import('./pages/RuSehife')),
-  KohneUst: lazy(() => import('./pages/KohneQabiq').then((m) => ({ default: m.KohneUst }))),
-  KohneAlt: lazy(() => import('./pages/KohneQabiq').then((m) => ({ default: m.KohneAlt }))),
   DemoAlt: lazy(() => import('./components/yeni/DemoAlt')),
   WebsiteBuilderShowcase: lazy(() => import('./pages/demos/website-builder/WebsiteBuilderShowcase')),
   CRMDemo: lazy(() => import('./pages/demos/crm/CRMDemo')),
@@ -58,7 +54,7 @@ function RouteFallback() {
   )
 }
 
-// Yeni dizaynlı səhifələr: köhnə menyu və fon yalnız 404-də (və lokal paneldə) qalıb
+// Geist şrifti lazım olmayan səhifələr (yeni dizayn)
 // Rusca xüsusi ünvanlar (/ru/crm-sistema…); "/ru" hissəsini yönləndirici özü götürür
 const RU_YOL = DIL === 'ru' ? Object.values(RU_CUT).map((x) => x.slice(3)).filter(Boolean) : []
 const YENI_DIZAYN = new Set(['/', '/gorduyumuz-isler', '/mexfilik', '/elaqe', '/meslehetler', ...XIDMET_YOLLARI.map((x) => `/${x}`), ...REHBER_MENYU.map((x) => `/${x.slug}`), ...RU_YOL])
@@ -67,13 +63,11 @@ const GEIST = 'https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;6
 function AppShell({ demos }: { demos: DemoComponentMap }) {
   const location = useLocation()
   const yol = location.pathname.replace(/(.)\/$/, '$1')
-  const isCrmDemo = yol.startsWith('/demo') || YENI_DIZAYN.has(yol)
   const isAdminRoute = location.pathname.startsWith('/admin')
-  const hidePublicChrome = isCrmDemo || isAdminRoute
 
   useKartIsigi()
 
-  // Geist yalnız demolara və 404-ə lazımdır; ana səhifə onu yükləmir
+  // Geist yalnız demolara lazımdır; ana səhifə onu yükləmir
   const geist = !YENI_DIZAYN.has(yol)
   useEffect(() => {
     if (!geist || document.querySelector('link[data-geist]')) return
@@ -85,8 +79,6 @@ function AppShell({ demos }: { demos: DemoComponentMap }) {
   const {
     Daxili,
     RuSehife,
-    KohneUst,
-    KohneAlt,
     DemoAlt,
     WebsiteBuilderShowcase,
     CRMDemo,
@@ -111,7 +103,6 @@ function AppShell({ demos }: { demos: DemoComponentMap }) {
         </a>
       )}
 
-      {!hidePublicChrome && <Suspense fallback={null}><KohneUst /></Suspense>}
 
       <main id="main-content" className="flex-grow w-full relative z-10">
         {location.pathname === '/demo/crm' && <h1 className="sr-only">CRM sistemi: canlı demo</h1>}
@@ -142,7 +133,6 @@ function AppShell({ demos }: { demos: DemoComponentMap }) {
         {yol.startsWith('/demo/') && <Suspense fallback={null}><DemoAlt slug={yol.slice(6)} /></Suspense>}
       </main>
 
-      {!hidePublicChrome && <Suspense fallback={null}><KohneAlt /></Suspense>}
     </div>
   )
 }

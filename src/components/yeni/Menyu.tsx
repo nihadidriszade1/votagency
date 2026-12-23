@@ -12,7 +12,7 @@ type Bend = { h: string; ad: string; f: string; r: 'v' | 'o' | 't' | 'k'; soz: s
 const MENYU: Bend[] = [
   { h: '#xidmetler', ad: 'Xidmətlər', f: 'ahtapot', r: 'v', soz: 'Səkkiz işi bir yerdən görürük.', link: [['/smm-xidmeti', 'SMM'], ['/video-cekilis', 'Video və Reels'], ['/veb-sayt-hazirlanmasi', 'Veb-sayt'], ['/reqemsal-agentlik', 'Bütün xidmətlər']] },
   { h: '#sistemler', ad: 'Sistemlər', f: 'erp', r: 'o', soz: 'Girin, düymələri basın.', link: [['/crm-sistemi', 'CRM sistemi'], ['/erp-sistemi', 'ERP sistemi'], ['/anbar-proqrami', 'Anbar proqramı'], ['/ai-avtomatlasdirma', 'AI avtomatlaşdırma']] },
-  { h: '#saheler', ad: 'Sahələr', f: 'aspaz', r: 't', soz: 'Restorandan zavoda qədər.', link: [['/restoran-ucun-proqram', 'Restoran və kafe'], ['/klinika-ucun-crm', 'Klinika və laboratoriya'], ['/otel-ucun-proqram', 'Otel'], ['/zavod-ucun-erp', 'Sənaye və zavod']] },
+  { h: '#saheler', ad: 'Sahələr', f: 'aspaz', r: 't', soz: 'Restorandan zavoda qədər.', link: [['/restoran-ucun-proqram', 'Restoran və kafe'], ['/klinika-ucun-crm', 'Klinika və laboratoriya'], ['/otel-ucun-proqram', 'Otel'], ['/zavod-ucun-erp', 'Sənaye və zavodlar']] },
   { h: '#isler', ad: 'SMM işləri', f: 'pisik', r: 'k', soz: 'Kamera hazırdır. Bəs siz?', link: [['/gorduyumuz-isler', 'Gördüyümüz işlər'], ['/video-cekilis', 'Video və Reels']] },
   { h: '#komanda', ad: 'Komanda', f: 'qunduz', r: 'v', soz: 'Bir dam, bir komanda.', link: [] },
   { h: '#faq', ad: 'Suallar', f: 'tutuqusu', r: 'o', soz: 'Soruşun, danışmağı sevirik.', link: [['/meslehetler', 'Bütün məsləhətlər'], ['/biznese-crm-lazimdirmi', 'Biznesə CRM lazımdırmı?']] },

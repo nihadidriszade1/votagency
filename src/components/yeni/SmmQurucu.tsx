@@ -1,16 +1,13 @@
 import { useMemo, useState } from 'react'
 import { WHATSAPP } from '../../data/vot'
 import { t } from '../../dil'
-import { smmPaketler, videolar, platformalar, elaveler, type Qiymetler, type SmmPaket } from '../../data/smmPaketler'
+import { smmPaketler, videoTerkibi, videolar, platformalar, elaveler, type Qiymetler, type SmmPaket } from '../../data/smmPaketler'
 
 // "Öz şəhərini qur": hər Reels, post və story şəhərdə bir pəncərə yandırır, hər xidmət öz personajını gətirir.
 type Secim = { v: Record<string, number>; post: number; story: number; pl: string[]; el: string[] }
 const BOS: Secim = { v: { danisiq: 0, mehsul: 0, film: 0, animasiya: 0 }, post: 0, story: 0, pl: ['Instagram'], el: [] }
 const pul = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0')
-const paketden = (p: SmmPaket): Secim => {
-  const an = { seher: 1, paytaxt: 2 }[p.id] ?? 0, film = p.id === 'paytaxt' ? 2 : 0, d = Math.ceil((p.reels - an - film) / 2)
-  return { v: { danisiq: d, mehsul: p.reels - an - film - d, film, animasiya: an }, post: p.post, story: p.story, pl: platformalar.slice(0, p.say), el: p.id === 'mehelle' ? [] : p.id === 'paytaxt' ? ['reklam', 'cavab', 'catbot'] : ['reklam', 'cavab'] }
-}
+const paketden = (p: SmmPaket): Secim => ({ v: videoTerkibi(p), post: p.post, story: p.story, pl: platformalar.slice(0, p.say), el: p.id === 'mehelle' ? [] : p.id === 'paytaxt' ? ['reklam', 'cavab', 'catbot'] : ['reklam', 'cavab'] })
 const videoSay = (s: Secim) => Object.values(s.v).reduce((a, b) => a + b, 0)
 // Seçimin hamısını əhatə edən ən kiçik hazır paket
 const uygun = (s: Secim) => smmPaketler.find((p) => {

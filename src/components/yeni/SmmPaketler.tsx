@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { Fiqur } from './Fiqur'
 import SmmQurucu from './SmmQurucu'
+import { SexsiSecim, sexsiLink, SEXSI_ILK } from './SexsiSecim'
 import { waLink } from '../../data/vot'
 import { DIL } from '../../dil'
-import { smmPaketler, sexsiBrend, qiymetler, tamdir, DAXIL, DAXIL_DEYIL, type Qiymetler, type SmmPaket } from '../../data/smmPaketler'
+import { smmPaketler, sexsiBrend, qiymetler, tamdir, DAXIL, DAXIL_DEYIL, sexsiQiymet, type Sechim, type Qiymetler, type SmmPaket } from '../../data/smmPaketler'
 
 const hamisi = [...smmPaketler, sexsiBrend]
 // eslint-disable-next-line react-refresh/only-export-components
@@ -22,10 +24,10 @@ function Say({ p }: { p: SmmPaket }) {
   return <dl className="v-pk-say"><div><dt>Reels</dt><dd>{p.reels}</dd></div><div><dt>post</dt><dd>{p.post}</dd></div><div><dt>story</dt><dd>{p.story}</dd></div></dl>
 }
 const Siyahi = ({ p }: { p: SmmPaket }) => <ul className="v-pk-s">{[p.cekilis, p.platforma, ...p.daxildir].map((d) => <li key={d}>{d}</li>)}</ul>
-const Duymeler = ({ p, ag, pdf }: { p: SmmPaket; ag?: boolean; pdf: boolean }) => (
+const Duymeler = ({ p, ag, pdf, link }: { p: SmmPaket; ag?: boolean; pdf: boolean; link?: string }) => (
   <div className="v-pk-d">
-    <a className={`v-btn ${ag ? 'v-btn--w' : 'v-btn--p'}`} href={wa(p)} target="_blank" rel="noopener">Bu paketi istəyirəm</a>
-    {pdf && DIL === 'az' && <a className="v-pk-pdf" href={`/paketler/vot-${p.id}-paketi.pdf`} target="_blank" rel="noopener">PDF kimi yüklə</a>}
+    <a className={`v-btn ${ag ? 'v-btn--w' : 'v-btn--p'}`} href={link ?? wa(p)} target="_blank" rel="noopener">Bu paketi istəyirəm</a>
+    <div className="v-pk-iki"><Link to={p.yol}>Ətraflı baxın</Link>{pdf && DIL === 'az' && <a href={`/paketler/vot-${p.id}-paketi.pdf`} target="_blank" rel="noopener">PDF kimi yüklə</a>}</div>
   </div>
 )
 
@@ -37,6 +39,7 @@ const setir: [string, (p: SmmPaket) => string][] = [
 // q yalnız qiymət panelindən gəlir; saytda qiymətlər data/smmPaketler.ts-dəndir
 export default function SmmPaketler({ q = qiymetler, taslaq = false }: { q?: Qiymetler; taslaq?: boolean }) {
   const [ay, setAy] = useState<'1' | '3' | '6'>('1')
+  const [say, setSay] = useState<Sechim>(SEXSI_ILK)
   if (!taslaq && !PAKET_GORUNUR) return null
   const muddet = (['3', '6'] as const).filter((m) => q.endirim[m])
   const faiz = ay === '1' ? 0 : q.endirim[ay] ?? 0
@@ -57,7 +60,7 @@ export default function SmmPaketler({ q = qiymetler, taslaq = false }: { q?: Qiy
             {smmPaketler.slice(0, 3).map((p) => (
               <article key={p.id} className="v-pk-k" data-p={p.id} data-fiqur>
                 <div className="v-pk-f" aria-hidden="true"><Fiqur n={p.fiqur} /></div>
-                <h3>{p.ad}</h3>
+                <h3><Link className="v-pk-ac" to={p.yol}>{p.ad}</Link></h3>
                 <p className="v-pk-kime">{p.kime}</p>
                 <Qiymet q={qiy(p)} />
                 <Say p={p} />
@@ -71,13 +74,13 @@ export default function SmmPaketler({ q = qiymetler, taslaq = false }: { q?: Qiy
             <article key={s.id} className="v-pk-sx" data-p={s.id} data-fiqur>
               <div className="v-pk-f" aria-hidden="true"><Fiqur n={s.fiqur} /></div>
               <div>
-                <h3>{s.ad}</h3>
+                <h3><Link className="v-pk-ac" to={s.yol}>{s.ad}</Link></h3>
                 <p className="v-pk-kime">{s.kime}</p>
                 <p className="v-pk-soz">{s.soz}</p>
-                <Qiymet q={qiy(s)} />
-                <Duymeler p={s} pdf={!taslaq} />
+                <Qiymet q={s === sexsiBrend ? sexsiQiymet(say, q) : qiy(s)} />
+                <Duymeler p={s} pdf={!taslaq} link={s === sexsiBrend ? sexsiLink(say, q) : undefined} />
               </div>
-              <div><Say p={s} /><Siyahi p={s} /></div>
+              <div>{s === sexsiBrend ? <SexsiSecim s={say} set={setSay} /> : <Say p={s} />}<Siyahi p={s} /></div>
             </article>
           ))}
           <details className="v-pk-m">

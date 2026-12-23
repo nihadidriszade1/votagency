@@ -21,7 +21,7 @@ import Daxili from './pages/Daxili'
 import RuSehife from './pages/RuSehife'
 import DemoAlt from './components/yeni/DemoAlt'
 
-export { XIDMET_YOLLARI, REHBER_MENYU, RU_CUT } from './data/yollar'
+export { PAKET_YOLLARI, XIDMET_YOLLARI, REHBER_MENYU, RU_CUT } from './data/yollar'
 export { ruSehifeler } from './data/ruSehifeler'
 export { seoXidmetler } from './data/seoXidmetler'
 
@@ -62,3 +62,4 @@ export { MESLEHET_SEO } from './data/meslehetSeo'
 export { ELAQE_SEO } from './data/elaqeSeo'
 export { MEXFILIK_SEO } from './data/mexfilikSeo'
 export { smmPaketler, sexsiBrend, qiymetler } from './data/smmPaketler'
+export { paketSehifeleri } from './data/paketSehifeleri'

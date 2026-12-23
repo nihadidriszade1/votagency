@@ -3,7 +3,7 @@ import type { ComponentType } from 'react'
 import { Routes, Route, useLocation } from 'react-router'
 import { SiteDataProvider } from './context/SiteDataContext'
 import Home from './pages/SeherHome'
-import { XIDMET_YOLLARI, REHBER_MENYU, RU_CUT } from './data/yollar'
+import { PAKET_YOLLARI, XIDMET_YOLLARI, REHBER_MENYU, RU_CUT } from './data/yollar'
 import { DIL } from './dil'
 import { useKartIsigi } from './hooks/useKartIsigi'
 
@@ -57,7 +57,7 @@ function RouteFallback() {
 // Geist şrifti lazım olmayan səhifələr (yeni dizayn)
 // Rusca xüsusi ünvanlar (/ru/crm-sistema…); "/ru" hissəsini yönləndirici özü götürür
 const RU_YOL = DIL === 'ru' ? Object.values(RU_CUT).map((x) => x.slice(3)).filter(Boolean) : []
-const YENI_DIZAYN = new Set(['/', '/gorduyumuz-isler', '/mexfilik', '/elaqe', '/meslehetler', ...XIDMET_YOLLARI.map((x) => `/${x}`), ...REHBER_MENYU.map((x) => `/${x.slug}`), ...RU_YOL])
+const YENI_DIZAYN = new Set(['/', '/gorduyumuz-isler', '/mexfilik', '/elaqe', '/meslehetler', ...PAKET_YOLLARI.map((x) => `/${x}`), ...XIDMET_YOLLARI.map((x) => `/${x}`), ...REHBER_MENYU.map((x) => `/${x.slug}`), ...RU_YOL])
 const GEIST = 'https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,400;1,500&display=swap'
 
 function AppShell({ demos }: { demos: DemoComponentMap }) {

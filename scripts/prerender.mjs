@@ -13,13 +13,14 @@ globalThis.__EKSIK = new Set()
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(kok, 'dist')
 const SAYT = 'https://www.votagency.info.az'
-const { t, T, yol, render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, ELAQE_SEO, MESLEHET_SEO, EMAIL, HOME_SEO, XIDMET_YOLLARI, REHBER_MENYU, RU_CUT, ruSehifeler, smmPaketler, sexsiBrend, qiymetler } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
+const { t, T, yol, render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, ELAQE_SEO, MESLEHET_SEO, EMAIL, HOME_SEO, XIDMET_YOLLARI, REHBER_MENYU, RU_CUT, ruSehifeler, smmPaketler, sexsiBrend, qiymetler, PAKET_YOLLARI, paketSehifeleri } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
 const sablon = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8')
 
 // Yüngül siyahılar (data/yollar.ts) əsl məzmunla üst-üstə düşməlidir, yoxsa səhifə menyusuz və ya dil keçidsiz qalar
 {
   const eyni = (ad, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`data/yollar.ts yenilənməyib: ${ad}`) }
   eyni('XIDMET_YOLLARI', XIDMET_YOLLARI, seoXidmetler.map((x) => x.slug))
+  eyni('PAKET_YOLLARI', PAKET_YOLLARI, paketSehifeleri.map((x) => x.slug))
   eyni('REHBER_MENYU', REHBER_MENYU, rehberler.map(({ slug, ad }) => ({ slug, ad })))
   eyni('RU_CUT', RU_CUT, Object.fromEntries(ruSehifeler.map((x) => [x.az, x.yol])))
 }
@@ -72,6 +73,7 @@ const SEHIFELER = [
     freq: 'monthly',
     lastmod: r.tarix,
   })),
+  ...paketSehifeleri.map((x) => ({ url: `/${x.slug}`, title: x.title, desc: x.description, keywords: `${x.acarSozler.join(', ')}, VOT Agency, Bakı`, prio: '0.8', freq: 'monthly' })),
   { url: MESLEHET_SEO.path, title: MESLEHET_SEO.title, desc: MESLEHET_SEO.description, keywords: MESLEHET_SEO.keywords, prio: '0.8', freq: 'weekly' },
   { url: ISLER_SEO.path, title: ISLER_SEO.title, desc: ISLER_SEO.description, keywords: ISLER_SEO.keywords, prio: '0.8', freq: 'monthly' },
   { url: ELAQE_SEO.path, title: ELAQE_SEO.title, desc: ELAQE_SEO.description, keywords: ELAQE_SEO.keywords, prio: '0.7', freq: 'monthly' },
@@ -258,6 +260,9 @@ SMM paketləri (Bakı üçün, aylıq): ${[...smmPaketler, sexsiBrend].filter((p
 
 ## Xidmətlər
 ${xidmet.map(sətir).join('\n')}
+
+## SMM paketləri
+${paketSehifeleri.map((x) => `- [${x.title.replace(' | VOT Agency', '')}](${SAYT}/${x.slug}): ${x.description}`).join('\n')}
 
 ## Sahələr üzrə həllər
 ${sahe.map(sətir).join('\n')}

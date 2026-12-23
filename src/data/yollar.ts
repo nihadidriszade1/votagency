@@ -45,3 +45,6 @@ export const RU_CUT: Record<string, string> = {
   '/reklam-xidmeti': '/ru/reklama',
   '/seo-xidmeti': '/ru/seo-prodvizhenie',
 }
+
+// Hər SMM paketinin ətraflı səhifəsi (data/paketSehifeleri.ts)
+export const PAKET_YOLLARI = ['smm-paketi-mehelle', 'smm-paketi-prospekt', 'smm-paketi-seher', 'smm-paketi-paytaxt', 'sexsi-brend-paketi']

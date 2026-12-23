@@ -8,6 +8,8 @@ import ElaqeSehifesi from './ElaqeSehifesi'
 import MexfilikSehifesi from './MexfilikSehifesi'
 import { seoXidmetler } from '../data/seoXidmetler'
 import { rehberler } from '../data/rehberler'
+import PaketSehifesi from './PaketSehifesi'
+import { paketSehifeleri } from '../data/paketSehifeleri'
 
 // Ana səhifədən başqa bütün Azərbaycanca səhifələr. Ayrıca hissə kimi yüklənir ki, ana səhifə tez açılsın.
 export default function Daxili() {
@@ -16,6 +18,8 @@ export default function Daxili() {
   if (x) return <XidmetSehifesi key={slug} x={x} />
   const r = rehberler.find((s) => s.slug === slug)
   if (r) return <RehberSehifesi key={slug} r={r} />
+  const pk = paketSehifeleri.find((s) => s.slug === slug)
+  if (pk) return <PaketSehifesi key={slug} m={pk} />
   if (slug === 'gorduyumuz-isler') return <IslerSehifesi />
   if (slug === 'meslehetler') return <MeslehetlerSehifesi />
   if (slug === 'elaqe') return <ElaqeSehifesi />

@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react'
 // Canlı fiqur: Blender-də render olunmuş 3 saniyəlik təkrarlanan hərəkət (public/seher/c/<ad>.mp4: üst yarı rəng, alt yarı şəffaflıq).
 // Bir WebGL konteksti bütün fiqurları çəkir; görünməyən fiqurun videosu dayanır. Video oynamasa, şəkil qalır.
 const CANLI = new Set(['qunduz', 'aspaz', 'hekim', 'muhendis', 'otel', 'muellim', 'seher', 'ahtapot', 'tovuz', 'pisik', 'tulku', 'it', 'tutuqusu', 'buqelemun', 'ai', 'b2a', 'crm', 'erp', 'anbar', 'muhasib', 'novbe', 'catbot', 'magaza', 'marketinq', 'analitika', 'sayt', 'sistem', 'p-xoruz', 'p-dovsan', 'p-beber', 'p-at', 'p-bayqus'])
+// fiqur dəyişəndə fayl adı da dəyişir ki, köhnəsi brauzer yaddaşında qalmasın
+const fayl = (n: string) => (n === 'qunduz' ? 'qunduz-2' : n)
 const VS = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'
 const FS = 'precision mediump float;varying vec2 v;uniform sampler2D S;void main(){vec3 c=texture2D(S,vec2(v.x,v.y*.498+.001)).rgb;float m=clamp((texture2D(S,vec2(v.x,v.y*.498+.501)).r-.03)*1.06,0.,1.);gl_FragColor=vec4(min(c,vec3(m)),m);}'
 type Film = { v: HTMLVideoElement; tx: WebGLTexture; hazir: boolean; t: number }
@@ -26,7 +28,7 @@ function filmAl(n: string) {
   let f = filmler.get(n)
   if (f) return f
   const { gl } = M!, v = document.createElement('video'), tx = gl.createTexture()!
-  v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = `/seher/c/${n}.mp4`
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = `/seher/c/${fayl(n)}.mp4`
   gl.bindTexture(gl.TEXTURE_2D, tx)
   for (const [k, q] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, q)
   f = { v, tx, hazir: false, t: -1 }; filmler.set(n, f)
@@ -73,5 +75,5 @@ export function Fiqur({ n, src, alt = '' }: { n: string; src?: string; alt?: str
     io.observe(el)
     return () => { io.disconnect(); if (c) { hami.delete(c); film(c.f) } delete el.dataset.canli }
   }, [n, canli])
-  return <span className="s-fiqur" ref={kok}><img src={src ?? (canli ? `/seher/c/${n}.webp` : `/seher/r/${n}.webp`)} alt={alt} loading="lazy" />{canli && <canvas aria-hidden="true" />}</span>
+  return <span className="s-fiqur" ref={kok}><img src={src ?? (canli ? `/seher/c/${fayl(n)}.webp` : `/seher/r/${n}.webp`)} alt={alt} loading="lazy" />{canli && <canvas aria-hidden="true" />}</span>
 }

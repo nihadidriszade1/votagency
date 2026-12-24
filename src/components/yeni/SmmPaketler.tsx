@@ -27,7 +27,7 @@ const Siyahi = ({ p }: { p: SmmPaket }) => <ul className="v-pk-s">{[p.cekilis, p
 const Duymeler = ({ p, ag, pdf, link }: { p: SmmPaket; ag?: boolean; pdf: boolean; link?: string }) => (
   <div className="v-pk-d">
     <a className={`v-btn ${ag ? 'v-btn--w' : 'v-btn--p'}`} href={link ?? wa(p)} target="_blank" rel="noopener">Bu paketi istəyirəm</a>
-    <div className="v-pk-iki"><Link to={p.yol}>Ətraflı baxın</Link>{pdf && DIL === 'az' && <a href={`/paketler/vot-${p.id}-paketi.pdf`} target="_blank" rel="noopener">PDF kimi yüklə</a>}</div>
+    <div className="v-pk-iki"><Link to={p.yol}>Ətraflı baxın</Link>{pdf && DIL === 'az' && <a href={`/paketler/vot-${p.id}-paketi.pdf?v=2`} target="_blank" rel="noopener">PDF kimi yüklə</a>}</div>
   </div>
 )
 

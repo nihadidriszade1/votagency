@@ -433,7 +433,7 @@ function Beledci() {
   return (
     <section className="s-yeni s-beledci" id="beledci">
       <div className="s-en">
-        <div className="s-robot" data-fiqur><Fiqur n="robot" src={S('robot')} alt="VOT bələdçi robotu" /></div>
+        <div className="s-robot" data-fiqur><Fiqur n="beledci" alt="VOT bələdçi robotu" /></div>
         <div className="s-robot-m">
           <span className="s-teze">Şəhərin yeni sakini</span>
           <h2>VOT Bələdçi: soruşun, yolu göstərsin.</h2>

@@ -2,6 +2,8 @@ import { Loqo } from '../src/components/yeni/Loqo'
 import { waLink } from '../src/data/vot'
 import { smmPaketler, sexsiBrend, qiymetler, sexsiQiymet, ayDuzulusu, DAXIL_DEYIL } from '../src/data/smmPaketler'
 
+// PDF üçün böyük ölçülü fiqurlar (sayta düşmür)
+const SEKIL = import.meta.glob<string>('./sekil/*.webp', { eager: true, query: '?url', import: 'default' })
 // Hər paketin 2 səhifəlik PDF-i. scripts/paket-pdf.mjs bu səhifəni çap edir.
 const pul = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0')
 const RENG: Record<string, [string, string]> = { mehelle: ['#F7C948', '#17132A'], prospekt: ['#5B2EE5', '#FFFFFF'], seher: ['#17132A', '#FFFFFF'], paytaxt: ['#4FD8E0', '#17132A'], 'sexsi-brend': ['#7A1F35', '#FFFFFF'] }
@@ -16,7 +18,7 @@ export default function PaketPdf({ id }: { id: string }) {
       <section className="p-1" style={{ background: fon, color: yazi }}>
         <header><Loqo acik={yazi === '#FFFFFF'} /><span>{sexsi ? 'Sayları özünüz seçirsiniz' : 'SMM paketi'}</span></header>
         <h1>{p.ad}</h1><p className="p-soz">{p.soz}</p>
-        <img src={`/seher/r/${p.fiqur}.webp`} alt="" />
+        <img src={SEKIL[`./sekil/${p.fiqur}.webp`]} alt="" />
         <dl><div><dd>{p.reels}</dd><dt>Reels</dt></div><div><dd>{p.post}</dd><dt>post</dt></div><div><dd>{p.story}</dd><dt>story</dt></div><div className="p-q"><dd>{qiy}</dd><dt>{sexsi ? 'ayda, bu nümunə saylarla' : 'ayda'}</dt></div></dl>
       </section>
       <section className="p-2">

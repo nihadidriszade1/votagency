@@ -77,7 +77,7 @@ export default function SmmQurucu({ q }: { q: Qiymetler }) {
                 {PENCERE.map((p, i) => <rect key={i} className="v-qr-p" data-r={isiq[i]} x={p.x} y={p.y} width="9" height="8" rx="1.5" />)}
                 {ad.trim() && <g><rect x={320 - Math.min(150, 26 + ad.trim().length * 6.6)} y="8" width={Math.min(300, 52 + ad.trim().length * 13.2)} height="36" rx="9" fill="#17132A" stroke="#4FD8E0" strokeWidth="2.5" /><text data-xam="1" x="320" y="33" textAnchor="middle" fill="#4FD8E0" fontSize="20" fontWeight="700">{ad.trim().slice(0, 19)}</text></g>}
               </svg>
-              <div className="v-qr-kim">{kimler.filter((k) => k[0]).map(([, f, a]) => <figure key={f}><img src={`/seher/f/${f}-k.webp`} alt="" /><figcaption>{a}</figcaption></figure>)}</div>
+              <div className="v-qr-kim">{kimler.filter((k) => k[0]).map(([, f, a]) => <figure key={f}><img src={`/seher/g/${f}-k.webp`} alt="" /><figcaption>{a}</figcaption></figure>)}</div>
             </div>
             <div className="v-qr-hes">
               <label className="v-qr-ad"><span>Biznesinizin adı</span><input id="qr-ad" value={ad} maxLength={40} onChange={(e) => setAd(e.target.value)} placeholder="Lövhədə yanacaq" autoComplete="organization" /></label>

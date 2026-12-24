@@ -40,7 +40,7 @@ export default function PaketSehifesi({ m }: { m: PaketSehife }) {
   const qonsu = sexsi ? [] : [smmPaketler[i - 1], smmPaketler[i + 1]].filter(Boolean)
   const isler = m.isler.map((x) => butunIsler.find((b) => b.src.endsWith(`/${x}.mp4`))).filter((x) => !!x)
   const al = <a className="v-btn p-ag" href={link} target="_blank" rel="noopener">Bu paketi istəyirəm</a>
-  const pdf = DIL === 'az' ? <a className="p-pdf" href={`/paketler/vot-${p.id}-paketi.pdf`} target="_blank" rel="noopener">PDF kimi yüklə</a> : null
+  const pdf = DIL === 'az' ? <a className="p-pdf" href={`/paketler/vot-${p.id}-paketi.pdf?v=2`} target="_blank" rel="noopener">PDF kimi yüklə</a> : null
   return (
     <div className="vy p-s" data-p={p.id}>
       <Menyu />
@@ -97,7 +97,7 @@ export default function PaketSehifesi({ m }: { m: PaketSehife }) {
           <h2 className="v-h2">Bir pillə aşağı, bir pillə yuxarı</h2>
           <div className="p-qon" data-n={qonsu.length}>{qonsu.map((x) => {
             const f = qiymetler.paket[x.id]! - qiymetler.paket[p.id]!, isare = (n: number) => `${n > 0 ? '+' : '−'}${pul(Math.abs(n))}`
-            return <Link key={x.id} to={x.yol} data-p={x.id}><img src={`/seher/f/${x.fiqur}-k.webp`} alt="" loading="lazy" /><div><h3>{x.ad}</h3><p className="p-frq"><b>{`${isare(f)} ₼`}</b><span>{`${isare(x.reels - p.reels)} Reels`}</span><span>{`${isare(x.post - p.post)} post`}</span>{x.story !== p.story && <span>{`${isare(x.story - p.story)} story`}</span>}</p><p>{x.soz}</p></div></Link>
+            return <Link key={x.id} to={x.yol} data-p={x.id}><img src={`/seher/g/${x.fiqur}-k.webp`} alt="" loading="lazy" /><div><h3>{x.ad}</h3><p className="p-frq"><b>{`${isare(f)} ₼`}</b><span>{`${isare(x.reels - p.reels)} Reels`}</span><span>{`${isare(x.post - p.post)} post`}</span>{x.story !== p.story && <span>{`${isare(x.story - p.story)} story`}</span>}</p><p>{x.soz}</p></div></Link>
           })}</div>
         </div></section>}
 

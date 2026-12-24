@@ -101,7 +101,7 @@ export const seoXidmetler: SeoXidmet[] = [
     slug: 'reklam-xidmeti',
     ad: 'Target reklam',
     qisaTesvir: 'Instagram, Facebook və Google Ads performans reklamları — daha ucuz müraciət, daha yüksək satış.',
-    title: 'Instagram, Facebook və Google target reklam — Bakı | VOT Agency',
+    title: 'Target reklam nədir, necə qurulur? Instagram, Facebook, Google | VOT Agency',
     description:
       'Bakıda Instagram, Facebook (Meta) və Google Ads target reklamı: dəqiq auditoriya, A/B test, retargeting və şəffaf müraciət hesabatı. Büdcənizi ağılla idarə edin.',
     h1: 'Target reklam',

@@ -9,6 +9,8 @@ import { AiBolme } from '../components/yeni/AiBolme'
 import { QrSifaris } from '../components/yeni/Canli'
 import ResmiElaqe from '../components/yeni/ResmiElaqe'
 import { seoXidmetler, type SeoXidmet } from '../data/seoXidmetler'
+import { xidmetDerin } from '../data/xidmetDerin'
+import Bolmeler from '../components/yeni/Bolmeler'
 import { rehberler } from '../data/rehberler'
 import { DIL, ld } from '../dil'
 import { RU_CUT } from '../data/yollar'
@@ -240,6 +242,9 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
             </div>
           </div>
         </section>
+
+        {/* Ətraflı izah */}
+        {xidmetDerin[x.slug] && <section className="v-sec"><div className="v-wrap v-rmetn"><Bolmeler b={xidmetDerin[x.slug]} /></div></section>}
 
         {/* FAQ */}
         <section className="v-sec" id="faq" style={{ paddingTop: 0 }} aria-labelledby="xfaq">

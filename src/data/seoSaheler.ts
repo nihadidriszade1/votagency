@@ -9,7 +9,7 @@ export const seoSaheler: SeoXidmet[] = [
     slug: 'erp-sistemi',
     ad: 'ERP sistemi',
     qisaTesvir: 'Satış, anbar, işçilər və maliyyə bir sistemdə: hər şöbə eyni məlumatla işləyir.',
-    title: 'ERP sistemi nədir? Biznes üçün ERP qurulması — Bakı | VOT Agency',
+    title: 'ERP nədir? ERP sistemi və proqramı, modullar, nümunə | VOT Agency',
     description:
       'ERP sistemi satış, anbar, istehsal, işçi və maliyyəni bir proqramda birləşdirir. VOT Agency Bakıda şirkətinizə uyğun ERP qurur. Canlı ERP demosuna baxın.',
     h1: 'ERP sistemi',

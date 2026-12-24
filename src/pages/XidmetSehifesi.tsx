@@ -4,6 +4,8 @@ import { YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
 import { Menyu } from '../components/yeni/Menyu'
 import { butunIsler, sistemler, saheler, waLink } from '../data/vot'
 import SmmPaketler, { PAKET_GORUNUR, paketTeklif } from '../components/yeni/SmmPaketler'
+import { AiBolme } from '../components/yeni/AiBolme'
+import { QrSifaris } from '../components/yeni/Canli'
 import ResmiElaqe from '../components/yeni/ResmiElaqe'
 import { seoXidmetler, type SeoXidmet } from '../data/seoXidmetler'
 import { rehberler } from '../data/rehberler'
@@ -128,8 +130,11 @@ export default function XidmetSehifesi({ x: propX }: { x: SeoXidmet }) {
           </div>
         </section>
 
+        {(x.sahe === 3 || x.sahe === 1) && <section className="v-sec v-dark a-sec" aria-labelledby="canli"><div className="v-wrap"><h2 id="canli" className="v-h2">{x.sahe === 3 ? 'Restoranda bu işlər özü görülür' : 'Klinikada bu işlər özü görülür'}</h2><AiBolme sahe={x.sahe === 3 ? 'restoran' : 'klinika'} /></div></section>}
+        {x.slug === 'qr-menyu' && <section className="v-sec v-dark a-sec" aria-labelledby="canli"><div className="v-wrap"><h2 id="canli" className="v-h2">QR ilə sifariş belə işləyir</h2><div className="a-sehne a-tek"><QrSifaris /></div></div></section>}
+
         {/* Sahə nümunəsi */}
-        {sahe && (
+        {sahe && x.sahe !== 3 && (
           <section className="v-sec v-dark" aria-labelledby="numune">
             <div className="v-wrap">
               <div className="v-head">

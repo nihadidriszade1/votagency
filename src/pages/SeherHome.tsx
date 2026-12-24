@@ -5,6 +5,10 @@ import '../seher.css'
 import { MuracietFormu } from '../components/yeni/MuracietFormu'
 import { Karusel } from '../components/yeni/Karusel'
 import { Fiqur } from '../components/yeni/Fiqur'
+import { AiBolme } from '../components/yeni/AiBolme'
+import { Siyahi } from '../components/yeni/Siyahi'
+import { Qiymetler } from '../components/yeni/Qiymetler'
+import { QrSifaris } from '../components/yeni/Canli'
 import { seherQur } from '../lib/seherGL'
 import { Menyu } from '../components/yeni/Menyu'
 import { YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
@@ -14,7 +18,7 @@ import { SOZ } from '../data/beledciSoz'
 import { usePageSeo } from '../hooks/usePageSeo'
 import { useSiteData } from '../context/SiteDataContext'
 import {
-  sistemler, aiHeller, saheler, evezEdir, musteriler, elaveMusteriler, saytlar,
+  sistemler, aiHeller, saheler, musteriler, elaveMusteriler, saytlar,
   reyler, komanda, proses, xidmetler, kateqoriyalar, waLink, EMAIL, UNVAN,
 } from '../data/vot'
 
@@ -198,45 +202,19 @@ function Yol({ i }: { i: number }) {
 }
 
 /* Bütün xidmətlər: hər işin öz ustası var */
-type Usta = { f: string; ad: string; soz: string; izah: string; link?: [string, string][]; o: string; r: string }
+type Usta = { f: string; ad: string; soz: string; izah: string; link: [string, string][]; o: string; r: string }
 const USTA: Usta[] = [
   { f: 'qunduz', ad: 'Sayt', soz: 'Taxta-taxta yığır, bir mismar da artıq vurmur.', izah: xid('Sayt').izah, link: [[xid('Sayt').link, xid('Sayt').ad]], o: 'a', r: 'n' },
-  { f: 'ai', ad: 'AI sistemlər', soz: 'Düşünən işi ona verin.', izah: xid('AI').izah, link: [[xid('AI').link, xid('AI').ad]], o: 'b', r: 'v' },
+  { f: 'ai', ad: 'AI sistemlər', soz: 'Düşünən işi ona verin.', izah: 'QR ilə sifariş, boş masa kamerası, analiz cavabının özü getməsi.', link: [[xid('AI').link, xid('AI').ad]], o: 'b', r: 'v' },
   { f: 'tutuqusu', ad: 'Bot', soz: 'Gecə saat 3-də də danışır.', izah: 'WhatsApp, Instagram və saytda müştəriyə 7/24 cavab verən çatbot.', link: [['/demo/ai-automation', 'Botla danışın']], o: 'c', r: 'k' },
   { f: 'ahtapot', ad: 'Rəqəmsal sistemlər', soz: 'Səkkiz qolu var, səkkiz işi bir yerdən görür.', izah: xid('CRM').izah, link: [[xid('CRM').link, 'CRM sistemi'], ['/erp-sistemi', 'ERP sistemi']], o: 'd', r: 'o' },
   { f: 'tovuz', ad: 'SMM', soz: 'Özünü göstərməyi bilir. Sizi də göstərər.', izah: xid('SMM').izah, link: [[xid('SMM').link, xid('SMM').ad]], o: 'e', r: 'k' },
-  { f: 'pisik', ad: 'Video', soz: 'Doqquz canının hamısı çəkilişdədir.', izah: `${xid('Reels').izah} ${xid('Tanıtım').izah}`, link: [[xid('Reels').link, 'Video və Reels'], [xid('Tanıtım').link, 'Tanıtım videosu']], o: 'f', r: 'v' },
+  { f: 'pisik', ad: 'Video', soz: 'Doqquz canının hamısı çəkilişdədir.', izah: 'Ssenari, çəkiliş, montaj, tanıtım filmi və 2D animasiya.', link: [[xid('Reels').link, 'Video və Reels'], [xid('Tanıtım').link, 'Tanıtım videosu']], o: 'f', r: 'v' },
   { f: 'tulku', ad: 'Target reklam', soz: 'Hamıya yox, lazım olana atır.', izah: xid('Reklam').izah, link: [[xid('Reklam').link, xid('Reklam').ad]], o: 'g', r: 'o' },
   { f: 'it', ad: 'SEO', soz: 'Müştərinin izini Google-da tapır.', izah: xid('SEO').izah, link: [[xid('SEO').link, xid('SEO').ad]], o: 'h', r: 'v' },
-  { f: 'buqelemun', ad: 'Dizayn', soz: 'Brendinizin rənginə girir.', izah: 'Loqo, brend üslubu, sosial media vizualları, sayt və tətbiq dizaynı.', o: 'i', r: 'k' },
-  { f: 'b2a', ad: 'B2A', soz: 'Sizin AI müştərinin AI-si ilə danışır.', izah: 'Biznesinizi AI köməkçilərinin tapıb sifariş verə biləcəyi hala gətiririk.', o: 'j', r: 'n' },
+  { f: 'buqelemun', ad: 'Dizayn', soz: 'Brendinizin rənginə girir.', izah: 'Loqo, brend üslubu, sosial media vizualları, sayt və tətbiq dizaynı.', link: [['/loqo-ve-brend-dizayni', 'Loqo və brend'], ['/ui-ux-dizayn', 'UI/UX dizayn']], o: 'i', r: 'k' },
+  { f: 'b2a', ad: 'B2A', soz: 'Sizin AI müştərinin AI-si ilə danışır.', izah: 'Biznesinizi AI köməkçilərinin tapıb sifariş verə biləcəyi hala gətiririk.', link: [['/b2a-xidmeti', 'B2A nədir?']], o: 'j', r: 'n' },
 ]
-type Elifba = [string, [string, string][]][]
-const E_AZ: Elifba = [
-  ['A', [['AI agentlər', '/ai-avtomatlasdirma'], ['Anbar', '/anbar-proqrami']]], ['B', [['Bot', '/demo/ai-automation'], ['B2A', '']]], ['C', [['CRM', '/crm-sistemi']]], ['Ç', [['Çəkiliş', '/video-cekilis']]],
-  ['D', [['Dizayn', ''], ['Dashboard', '/demo/analytics-bi']]], ['E', [['ERP', '/erp-sistemi'], ['E-ticarət', '/demo/ecommerce']]], ['F', [['Fərdi AI proqram', '#sistemler']]], ['G', [['Google reklamı', '/reklam-xidmeti']]],
-  ['H', [['Hesabat paneli', '/demo/analytics-bi']]], ['İ', [['İnteqrasiya', '#sistemler']]], ['K', [['Kontent planı', '/smm-xidmeti']]], ['L', [['Landing', '/veb-sayt-hazirlanmasi'], ['Loqo', '']]],
-  ['M', [['Mühasibatlıq', '/demo/accounting'], ['Montaj', '/video-cekilis']]], ['N', [['Növbə sistemi', '/demo/appointments-project'], ['n8n', '/ai-avtomatlasdirma']]], ['O', [['Onlayn mağaza', '/demo/ecommerce']]], ['Q', [['QR menyu', '/qr-menyu']]],
-  ['R', [['Reels', '/video-cekilis'], ['Rezervasiya', '/demo/appointments-project']]], ['S', [['SMM', '/smm-xidmeti'], ['SEO', '/seo-xidmeti'], ['Ssenari', '/video-cekilis']]], ['T', [['Target', '/reklam-xidmeti'], ['Tanıtım filmi', '/tanitim-videosu']]], ['U', [['UI/UX', '']]], ['V', [['Veb-sayt', '/veb-sayt-hazirlanmasi']]], ['Z', [['Zənglərə AI cavabı', '#sistemler']]],
-]
-const E_EN: Elifba = [
-  ['A', [['AI agents', '/ai-avtomatlasdirma'], ['Accounting', '/muhasibatliq-proqrami']]], ['B', [['Bot', '/ai-avtomatlasdirma'], ['Booking', '/rezervasiya-sistemi'], ['B2A', '']]], ['C', [['CRM', '/crm-sistemi'], ['Custom AI', '#sistemler'], ['Content plan', '/smm-xidmeti']]],
-  ['D', [['Design', ''], ['Dashboard', '/demo/analytics-bi']]], ['E', [['ERP', '/erp-sistemi'], ['E-commerce', '/onlayn-magaza-hazirlanmasi'], ['Editing', '/video-cekilis']]], ['F', [['Filming', '/video-cekilis']]], ['G', [['Google Ads', '/reklam-xidmeti']]],
-  ['I', [['Integration', '#sistemler']]], ['L', [['Landing page', '/veb-sayt-hazirlanmasi'], ['Logo', '']]], ['M', [['Marketing', '/smm-xidmeti']]], ['N', [['n8n', '/ai-avtomatlasdirma']]], ['O', [['Online store', '/onlayn-magaza-hazirlanmasi']]],
-  ['P', [['Promo film', '/tanitim-videosu'], ['Phone AI', '#sistemler']]], ['Q', [['QR menu', '/qr-menyu'], ['Queue system', '/rezervasiya-sistemi']]], ['R', [['Reels', '/video-cekilis'], ['Reports', '/demo/analytics-bi']]], ['S', [['SMM', '/smm-xidmeti'], ['SEO', '/seo-xidmeti'], ['Script', '/video-cekilis']]],
-  ['T', [['Targeting', '/reklam-xidmeti']]], ['U', [['UI/UX', '']]], ['V', [['Video', '/video-cekilis']]], ['W', [['Website', '/veb-sayt-hazirlanmasi'], ['Warehouse', '/anbar-proqrami']]],
-]
-const E_RU: Elifba = [
-  ['А', [['Автоматизация', '/ai-avtomatlasdirma'], ['Аналитика', '/demo/analytics-bi']]], ['Б', [['Бот', '/ai-avtomatlasdirma'], ['Бронирование', '/rezervasiya-sistemi'], ['Бухгалтерия', '/muhasibatliq-proqrami']]], ['В', [['Видео', '/video-cekilis'], ['Веб-сайт', '/veb-sayt-hazirlanmasi']]],
-  ['Д', [['Дизайн', ''], ['Дашборд', '/demo/analytics-bi']]], ['З', [['Звонки с AI', '#sistemler']]], ['И', [['Интернет-магазин', '/onlayn-magaza-hazirlanmasi'], ['Интеграция', '#sistemler']]], ['К', [['Контент-план', '/smm-xidmeti'], ['Клиенты и CRM', '/crm-sistemi']]],
-  ['Л', [['Лендинг', '/veb-sayt-hazirlanmasi'], ['Логотип', '']]], ['М', [['Монтаж', '/video-cekilis'], ['Меню по QR', '/qr-menyu']]], ['О', [['Отчёты', '/demo/analytics-bi'], ['Очередь', '/rezervasiya-sistemi']]], ['П', [['Промо-фильм', '/tanitim-videosu'], ['Продвижение SEO', '/seo-xidmeti']]],
-  ['Р', [['Reels', '/video-cekilis'], ['Реклама в Google', '/reklam-xidmeti']]], ['С', [['SMM', '/smm-xidmeti'], ['Склад', '/anbar-proqrami'], ['Съёмка', '/video-cekilis'], ['Сценарий', '/video-cekilis']]], ['Т', [['Таргет', '/reklam-xidmeti']]], ['У', [['Учёт и ERP', '/erp-sistemi']]], ['Ч', [['Чат-бот', '/ai-avtomatlasdirma']]], ['Э', [['E-commerce', '/onlayn-magaza-hazirlanmasi']]],
-]
-const ELIFBA = DIL === 'en' ? E_EN : DIL === 'ru' ? E_RU : E_AZ
-const sorusLink = (ad: string) => waLink(`Salam, VOT! ${ad} haqqında məlumat almaq istəyirəm.`)
-function Kecid({ to, ad, children }: { to: string; ad: string; children: ReactNode }) {
-  return !to ? <a href={sorusLink(ad)} target="_blank" rel="noopener">{children}</a> : to.startsWith('#') ? <a href={to}>{children}</a> : <Link to={to}>{children}</Link>
-}
 function Ustalar() {
   return (
     <>
@@ -245,26 +223,24 @@ function Ustalar() {
         {USTA.map((u, i) => (
           <article key={u.ad} data-o={u.o} data-r={u.r} data-fiqur data-gel style={{ transitionDelay: `${(i % 3) * 70}ms` }}>
             <div className="s-usta-m"><h3>{u.ad}</h3><p className="s-soz">{u.soz}</p><p className="s-izah">{u.izah}</p>
-              <div>{(u.link ?? [['', 'WhatsApp-da soruşun']] as [string, string][]).map(([to, ad]) => <Kecid key={ad} to={to} ad={u.ad}>{ad} <i aria-hidden="true">→</i></Kecid>)}</div></div>
+              <div>{u.link.map(([to, ad], j) => <Link key={ad} className={j ? 'd-duy' : 'd-duy d-tam'} to={to}>{ad}</Link>)}</div></div>
             <Fiqur n={u.f} />
           </article>
         ))}
       </div>
-      <div className="s-elifba"><h3 className="v-sr-only">Xidmətlərin əlifbası</h3>
-        <ul>{ELIFBA.map(([h, s], i) => <li key={h} className={`s-c${i % 3}`}><b aria-hidden="true">{h}</b><span>{s.map(([ad, to]) => <Kecid key={ad} to={to} ad={ad}>{ad}</Kecid>)}</span></li>)}</ul>
-      </div>
+      <Siyahi />
     </>
   )
 }
 
-/* Video işləri: lunapark karuseli */
+/* Video işləri: sürüşdürülən 9:16 karusel */
 function Kino() {
   return (
     <div className="s-kino" id="isler">
       <div className="s-bolme-bas">
         <h2>SMM və video: çəkirik, montaj edirik, reklama veririk.</h2>
         <div>
-          <p>Ssenari, çəkiliş və montaj öz komandamızdadır. Karuseli fırladın, səsli izləmək üçün videoya toxunun.</p>
+          <p>Ssenari, çəkiliş və montaj öz komandamızdadır. Yana sürüşdürün, səsli izləmək üçün videoya toxunun.</p>
           <a className="s-kecid" href="/smm-xidmeti#paketler">SMM paketləri və qiymətlər</a>
         </div>
       </div>
@@ -343,43 +319,6 @@ function Saytlar() {
   )
 }
 
-/* Gecə 03:00: eyni otaq, iki həyat. Xətti sürüşdürəndə fərq görünür */
-function Evez() {
-  const [f, setF] = useState(50)
-  const kok = useRef<HTMLDivElement>(null)
-  const toxundu = useRef(false)
-  useEffect(() => {
-    // ilk görünəndə xətt özü bir dəfə gəzir ki, sürüşdüyü bilinsin
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let raf = 0
-    const o = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return
-      o.disconnect(); const t0 = performance.now()
-      const k = (n: number) => { if (toxundu.current) return; const t = Math.min(1, (n - t0) / 3200); setF(t < 0.35 ? 50 + 38 * yum(t / 0.35) : 88 - 60 * yum((t - 0.35) / 0.65)); if (t < 1) raf = requestAnimationFrame(k) }
-      raf = requestAnimationFrame(k)
-    }, { threshold: 0.6 })
-    o.observe(kok.current!)
-    return () => { o.disconnect(); cancelAnimationFrame(raf) }
-  }, [])
-  const R = (n: string, alt: string) => <picture><source media="(max-width: 760px)" srcSet={S(`${n}-m`)} /><img src={S(n)} alt={alt} width="1920" height="1080" loading="lazy" draggable={false} /></picture>
-  return (
-    <section className="s-gece3" aria-labelledby="s-g3">
-      <div className="s-en">
-        <div className="s-bolme-bas"><h2 id="s-g3">Gecə saat 03:00. Sizdə hansıdır?</h2><div><p>Xətti sağa-sola sürüşdürün.</p></div></div>
-        <div className="s-muq" ref={kok} style={{ '--f': `${f}%` } as CSSProperties}>
-          {R('sonra', 'VOT ilə: sahibkar kresloda rahat yatır, işi robot görür')}
-          <div className="s-muq-e">{R('evvel', 'Əvvəl: sahibkar gecə saat üçdə kağızların içində işləyir')}</div>
-          <span className="s-muq-y" data-y="e" style={{ opacity: f > 16 ? 1 : 0 }}>İndi</span><span className="s-muq-y" data-y="s" style={{ opacity: f < 84 ? 1 : 0 }}>VOT ilə</span>
-          <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l-6 7 6 7M15 5l6 7-6 7" /></svg></i>
-          <input type="range" min="0" max="100" value={f} aria-label="Əvvəl və VOT ilə müqayisəsi" onPointerDown={() => { toxundu.current = true }} onChange={(e) => { toxundu.current = true; setF(+e.target.value) }} />
-        </div>
-        <h3 className="v-sr-only">Nəyi əvəz edir?</h3>
-        <ul>{evezEdir.map((r) => <li key={r.kohne}><span>{r.kohne}</span><b>{r.yeni}</b></li>)}</ul>
-      </div>
-    </section>
-  )
-}
-
 /* Nə istədilər, nə aldılar: yalnız real işlərdən faktlar */
 function Hekayeler() {
   const sec = ['Talant Tədris Mərkəzi', 'Baloğlan Şadlıq Sarayı', 'Decoria'].map((a) => numuneler.find((n) => n.ad === a)!)
@@ -424,14 +363,14 @@ function Saheler() {
           <a className="s-btn s-btn--p" href={waLink(`Salam, VOT! Öz komandamı yığdım.\nSahəm: ${s.ad}\nSeçdiklərim: ${sec.join(', ') || 'hələ bilmirəm'}`)} target="_blank" rel="noopener">Bu komandanı istəyirəm</a>
         </div>
         <div>
-          <div className="s-filtr s-gor" role="group" aria-label="Görünüş"><button aria-pressed={gor === 'komanda'} onClick={() => setGor('komanda')}>Sizin komandanız</button><button aria-pressed={gor === 'numune'} onClick={() => setGor('numune')}>Real nümunə</button></div>
+          <div className="s-filtr s-gor" role="group" aria-label="Görünüş"><button aria-pressed={gor === 'komanda'} onClick={() => setGor('komanda')}>Sizin komandanız</button><button aria-pressed={gor === 'numune'} onClick={() => setGor('numune')}>{n === 3 ? 'Canlı nümunə' : 'Real nümunə'}</button></div>
           {gor === 'komanda'
             ? <div className="s-meydan">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{sec.map((ad, i) => <line key={ad} x1={YER[0][0]} y1={YER[0][1] - 6} x2={YER[i + 1][0]} y2={YER[i + 1][1] - 8} />)}</svg>
                 <div key={`m${n}`} className="s-tik s-tik--m" style={{ left: `${YER[0][0]}%`, top: `${YER[0][1]}%`, zIndex: 60 }}><Fiqur n={HB[n]} alt={s.ad} /></div>
                 {sec.map((ad, i) => <div key={ad} className="s-tik" data-y={i} style={{ left: `${YER[i + 1][0]}%`, top: `${YER[i + 1][1]}%`, zIndex: YER[i + 1][1], animationDelay: `${i * 110}ms` }}><Fiqur n={KOMEK.find((t) => t.ad === ad)!.b} alt="" /><em>{ad}</em></div>)}
               </div>
-            : <div className="s-sahe-media">
+            : n === 3 ? <QrSifaris /> : <div className="s-sahe-media">
                 {m && <figure>
                   {m.tip === 'slayd' ? <img src={sll[sl]} alt={`${m.izah}, slayd ${sl + 1}`} loading="lazy" /> : m.tip === 'video' ? <video key={m.src} src={m.src} poster={m.poster} controls playsInline preload="none" /> : <img src={m.src} alt={m.izah} loading="lazy" />}
                   <figcaption>{m.izah}
@@ -577,7 +516,10 @@ export default function SeherHome() {
         <div className="s-lent" aria-hidden="true"><div>{[...mus, ...mus].map((m, i) => <span key={i}>{m}</span>)}</div></div>
       </section>
 
-      <Evez />
+      <section className="a-sec" id="ai-sistemler" aria-labelledby="a-h"><div className="s-en">
+        <div className="s-bolme-bas"><h2 id="a-h">Restoranda və klinikada təkrar işi AI görsün.</h2><div><p>Sifariş mətbəxə, analiz cavabı pasiyentə özü çatır. Sistemə toxunun, özünüz sınayın.</p></div></div>
+        <AiBolme />
+      </div></section>
 
       <section className="s-bolme s-r0" id="xidmetler">
         <Yol i={0} />
@@ -603,6 +545,7 @@ export default function SeherHome() {
         </div>
       </section>
 
+      <Qiymetler />
       <Beledci />
       <Seherdir />
 

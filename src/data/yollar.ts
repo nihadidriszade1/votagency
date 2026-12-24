@@ -48,3 +48,6 @@ export const RU_CUT: Record<string, string> = {
 
 // Hər SMM paketinin ətraflı səhifəsi (data/paketSehifeleri.ts)
 export const PAKET_YOLLARI = ['smm-paketi-mehelle', 'smm-paketi-prospekt', 'smm-paketi-seher', 'smm-paketi-paytaxt', 'sexsi-brend-paketi']
+
+// "Bu nə deməkdir?" səhifələri (data/izahlar.ts)
+export const IZAH_YOLLARI = ['loqo-ve-brend-dizayni', 'ui-ux-dizayn', 'kontent-plani', 'ai-zeng-cavablandirma', 'ferdi-ai-proqram', 'sistem-inteqrasiyasi', 'n8n-avtomatlasdirma', 'b2a-xidmeti']

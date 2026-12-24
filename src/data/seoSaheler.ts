@@ -124,7 +124,7 @@ export const seoSaheler: SeoXidmet[] = [
     gostericiler: [
       { deyer: '7/24', etiket: 'WhatsApp və Instagram-da rezerv qəbulu' },
       { deyer: '1 panel', etiket: 'sifariş, anbar və müştəri bir yerdə' },
-      { deyer: 'Video', etiket: 'avtomatik cavab sistemini aşağıda görün' },
+      { deyer: 'QR', etiket: 'sifariş və ödənişi aşağıda özünüz sınayın' },
     ],
     daxildir: [
       { b: 'Masa rezervi', t: 'Boş masalar görünür, rezerv WhatsApp, Instagram və saytdan qəbul olunur, müştəriyə təsdiq gedir.' },

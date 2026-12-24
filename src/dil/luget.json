@@ -2880,5 +2880,19 @@
 ["Vaxt", "Time", "Время"],
 ["Veb platforma", "Web platform", "Веб-платформа"],
 ["n8n pulsuzdur?", "Is n8n free?", "n8n бесплатный?"],
-["{0}. Ssenari, çəkiliş və montaj: VOT Agency, Bakı.", "{0}. Script, filming and editing: VOT Agency, Baku.", "{0}. Сценарий, съёмка и монтаж: VOT Agency, Баку."]
+["{0}. Ssenari, çəkiliş və montaj: VOT Agency, Bakı.", "{0}. Script, filming and editing: VOT Agency, Baku.", "{0}. Сценарий, съёмка и монтаж: VOT Agency, Баку."],
+["VOT Agency haqqında fikrinizi yazın", "Tell us what you think of VOT Agency", "Оставьте отзыв о VOT Agency"],
+["VOT Agency ilə işləmisiniz? Üç qısa suala cavab verin, 2 dəqiqə çəkir.", "Have you worked with VOT Agency? Answer three short questions, it takes 2 minutes.", "Работали с VOT Agency? Ответьте на три коротких вопроса, это займёт 2 минуты."],
+["Bizimlə işləmək necə idi?", "How was it to work with us?", "Как вам работалось с нами?"],
+["Üç qısa sual, 2 dəqiqə. Yaxşısını da, pisini də açıq yazın.", "Three short questions, 2 minutes. Be open about the good and the bad.", "Три коротких вопроса, 2 минуты. Пишите честно и хорошее, и плохое."],
+["Şirkətiniz", "Your company", "Ваша компания"],
+["Sizə nə lazım idi?", "What did you need?", "Что вам было нужно?"],
+["Biz nə etdik, necə keçdi?", "What did we do and how did it go?", "Что мы сделали и как всё прошло?"],
+["Nə dəyişdi? (istəsəniz)", "What changed? (optional)", "Что изменилось? (по желанию)"],
+["Adım və şirkətimlə VOT saytında yerləşdirməyə icazə verirəm", "I allow VOT to publish this on its site with my name and company", "Разрешаю опубликовать отзыв на сайте VOT с моим именем и компанией"],
+["WhatsApp-da göndər", "Send on WhatsApp", "Отправить в WhatsApp"],
+["Bir addım qaldı", "One step left", "Остался один шаг"],
+["WhatsApp açıldı, mesajınız hazırdır. Orada göndər düyməsinə basın ki, bizə çatsın.", "WhatsApp has opened and your message is ready. Press send there so it reaches us.", "WhatsApp открылся, сообщение готово. Нажмите там «отправить», чтобы оно дошло до нас."],
+["WhatsApp-ı yenidən aç", "Open WhatsApp again", "Открыть WhatsApp ещё раз"],
+["Cavabımı düzəlt", "Edit my answer", "Исправить ответ"]
 ]

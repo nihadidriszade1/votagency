@@ -5,6 +5,7 @@ import RehberSehifesi from './RehberSehifesi'
 import IslerSehifesi from './IslerSehifesi'
 import MeslehetlerSehifesi from './MeslehetlerSehifesi'
 import ElaqeSehifesi from './ElaqeSehifesi'
+import ReySehifesi from './ReySehifesi'
 import MexfilikSehifesi from './MexfilikSehifesi'
 import { seoXidmetler } from '../data/seoXidmetler'
 import { rehberler } from '../data/rehberler'
@@ -27,6 +28,7 @@ export default function Daxili() {
   if (slug === 'gorduyumuz-isler') return <IslerSehifesi />
   if (slug === 'meslehetler') return <MeslehetlerSehifesi />
   if (slug === 'elaqe') return <ElaqeSehifesi />
+  if (slug === 'rey') return <ReySehifesi />
   if (slug === 'mexfilik') return <MexfilikSehifesi />
   return <NotFound />
 }

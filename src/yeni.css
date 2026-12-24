@@ -618,3 +618,10 @@
 .p-bas .v-ss { grid-column: auto; max-width: 480px; }
 
 .vy .v-rmenbe { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+
+/* Rəy səhifəsi */
+.r-iki { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; } .vy .r-bas .v-h1 { color: var(--ink); font-size: clamp(38px, 5vw, 68px); } .r-f { height: 330px; margin-top: 30px; } .r-f .s-fiqur { height: 100%; } .r-f .s-fiqur img { object-position: 0 100%; }
+.r-form textarea { border: 1.5px solid var(--line); border-radius: 10px; padding: 13px 16px; font: inherit; font-weight: 400; font-size: 17px; line-height: 1.45; color: var(--ink); background: #fff; resize: vertical; width: 100%; } .r-form textarea:focus-visible { outline: 2px solid var(--acc); outline-offset: 0; border-color: var(--acc); } .r-form input { width: 100%; font-weight: 400; } .r-ad { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .r-form h2 { font-size: 30px; }
+.r-form .r-ic { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; font-weight: 500; font-size: 16px; line-height: 1.4; min-height: 44px; cursor: pointer; } .r-form .r-ic input { width: 24px; height: 24px; min-height: 0; margin: 0; accent-color: var(--acc); }
+@media (max-width: 900px) { .r-iki { grid-template-columns: minmax(0, 1fr); gap: 26px; } .r-s .v-sec { padding-top: 40px; } .r-f { height: 170px; margin-top: 16px; } }
+@media (max-width: 480px) { .r-ad { grid-template-columns: 1fr; gap: 20px; } }

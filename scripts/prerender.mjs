@@ -13,7 +13,7 @@ globalThis.__EKSIK = new Set()
 const kok = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(kok, 'dist')
 const SAYT = 'https://www.votagency.info.az'
-const { t, T, yol, render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, ELAQE_SEO, MESLEHET_SEO, EMAIL, HOME_SEO, XIDMET_YOLLARI, REHBER_MENYU, RU_CUT, ruSehifeler, smmPaketler, sexsiBrend, qiymetler, PAKET_YOLLARI, paketSehifeleri, IZAH_YOLLARI, izahlar } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
+const { t, T, yol, render, seoXidmetler, musteriler, rehberler, ISLER_SEO, MEXFILIK_SEO, ELAQE_SEO, REY_SEO, MESLEHET_SEO, EMAIL, HOME_SEO, XIDMET_YOLLARI, REHBER_MENYU, RU_CUT, ruSehifeler, smmPaketler, sexsiBrend, qiymetler, PAKET_YOLLARI, paketSehifeleri, IZAH_YOLLARI, izahlar } = await import(path.join(kok, 'dist-ssr/entry-server.js'))
 const sablon = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8')
 
 // Yüngül siyahılar (data/yollar.ts) əsl məzmunla üst-üstə düşməlidir, yoxsa səhifə menyusuz və ya dil keçidsiz qalar
@@ -78,6 +78,7 @@ const SEHIFELER = [
   ...izahlar.map((x) => ({ url: `/${x.slug}`, title: x.title, desc: x.description, keywords: `${x.acarSozler.join(', ')}, VOT Agency, Bakı`, prio: '0.7', freq: 'monthly' })),
   { url: MESLEHET_SEO.path, title: MESLEHET_SEO.title, desc: MESLEHET_SEO.description, keywords: MESLEHET_SEO.keywords, prio: '0.8', freq: 'weekly' },
   { url: ISLER_SEO.path, title: ISLER_SEO.title, desc: ISLER_SEO.description, keywords: ISLER_SEO.keywords, prio: '0.8', freq: 'monthly' },
+  { url: REY_SEO.path, title: REY_SEO.title, desc: REY_SEO.description, keywords: REY_SEO.keywords, gizli: true }, // müştəriyə link kimi göndərilir, axtarışda yoxdur
   { url: ELAQE_SEO.path, title: ELAQE_SEO.title, desc: ELAQE_SEO.description, keywords: ELAQE_SEO.keywords, prio: '0.7', freq: 'monthly' },
   { url: MEXFILIK_SEO.path, title: MEXFILIK_SEO.title, desc: MEXFILIK_SEO.description, keywords: MEXFILIK_SEO.keywords, prio: '0.2', freq: 'yearly' },
   demo(
@@ -183,6 +184,7 @@ if (DIL !== 'az') {
     for (const [k, v] of [['title', title], ['og:title', title], ['twitter:title', title], ['description', desc], ['og:description', desc], ['twitter:description', desc], ['og:url', tam], ['og:locale', DIL === 'en' ? 'en_US' : 'ru_RU'], ['geo.placename', t('Bakı')], ['og:image:alt', t('VOT Agency — Bakıda SMM, SEO, veb-sayt, mobiloqrafiya, CRM və AI həlləri')], ['twitter:image:alt', t('VOT Agency — Bakıda SMM, SEO, veb-sayt, mobiloqrafiya, CRM və AI həlləri')]]) meta(k, v)
     const f = path.join(dist, yol(s.url))
     fs.mkdirSync(f, { recursive: true })
+    if (s.gizli) html = html.replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />')
     fs.writeFileSync(path.join(f, 'index.html'), html); fs.writeFileSync(`${f}.html`, html)
     olan.push(s.url)
   }
@@ -216,6 +218,7 @@ for (const s of SEHIFELER) {
   // Cloudflare e-poçtu botlardan gizlətməsin; hazır səhifədə ehtiyat <noscript> mətni lazım deyil
   html = html.replace(/<a [^>]*href="mailto:[^"]*"[^>]*>.*?<\/a>/g, '<!--email_off-->$&<!--/email_off-->').replace(/\s*<noscript>[\s\S]*?<\/noscript>/, '')
   if (s.url.startsWith('/demo/')) html = html.replace(/>([^<>]*[\w.]+@[\w-]+\.[a-z]+[^<>]*)<(?!\/a>|\/script>)/g, '><!--email_off-->$1<!--/email_off--><')
+  if (s.gizli) html = html.replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />')
   const fayl = s.url === '/' ? path.join(dist, 'index.html') : path.join(dist, s.url, 'index.html')
   fs.mkdirSync(path.dirname(fayl), { recursive: true })
   fs.writeFileSync(fayl, html)
@@ -239,7 +242,7 @@ for (const s of SEHIFELER) {
 
 // sitemap.xml — eyni siyahıdan (yeni səhifə əlavə olunanda avtomatik)
 const bugun = new Date().toISOString().slice(0, 10)
-const setirler = SEHIFELER.flatMap((s) => {
+const setirler = SEHIFELER.filter((s) => !s.gizli).flatMap((s) => {
   const alt = linkler(s.url, false, (d, u) => `    <xhtml:link rel="alternate" hreflang="${d}" href="${u}" />\n`)
   return linkler(s.url, false, (d, u) => `  <url>\n    <loc>${u}</loc>\n${alt.length > 1 ? alt.join('') + `    <xhtml:link rel="alternate" hreflang="x-default" href="${SAYT}${s.url}" />\n` : ''}    <lastmod>${s.lastmod ?? bugun}</lastmod>\n    <changefreq>${s.freq ?? 'monthly'}</changefreq>\n    <priority>${s.prio ?? '0.6'}</priority>\n  </url>`)
 })

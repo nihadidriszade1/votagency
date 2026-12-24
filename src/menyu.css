@@ -51,3 +51,4 @@
 @media (min-width: 620px) and (max-width: 1080px) { .m-lovhe { padding-inline: 20px; } .m-lovhe nav { grid-template-columns: repeat(6, 1fr); } .m-bas .m-kart { grid-column: span 2; padding: 18px 20px; } .m-bas .m-kart:first-child { grid-column: 1 / -1; } .m-kart span:not(.s-fiqur) { display: block; margin-top: 6px; max-width: 16ch; } }
 @media (max-width: 1080px) and (max-height: 560px) { .m-lovhe nav { flex: none; } }
 @media (prefers-reduced-motion: reduce) { .m-bas *, .m-lovhe { animation: none !important; transition: none !important; } }
+@media (max-width: 1080px) { .m-bas .m-kart:last-child { grid-column: 1 / -1; } .m-kart:last-child .s-fiqur { width: 40%; height: 92%; } }

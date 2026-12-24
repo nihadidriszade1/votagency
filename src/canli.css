@@ -89,3 +89,6 @@
 @media (min-width: 1081px) { .s-usta article:is([data-o="f"], [data-o="h"], [data-o="j"]) .s-fiqur { height: 40%; } }
 @media (max-width: 760px) { .x-iki:has(> .x-panel:first-child) { grid-template-columns: minmax(0, 1fr); } .q-qiy { gap: 4px; } .q-qiy b { font-size: 27px; } .q-qiy span { font-size: 13px; } .s-usta .d-duy { max-width: 100%; } .s-usta article:not([data-o="a"], [data-o="d"]) .d-duy { font-size: 13px; padding-left: 10px; gap: 5px; hyphens: auto; } .s-usta article:not([data-o="a"], [data-o="d"]) .d-duy::after { width: 24px; background-size: 16px; } }
 @media (max-width: 1080px) { .s-usta article[data-o="a"] { height: auto; } .s-usta article[data-o="a"] .s-fiqur { flex: none; height: min(82vw, 520px); } }
+/* yeni fiqurlar əlindəki əşya ilə daha enlidir */
+@media (min-width: 761px) { .a-sahe button .s-fiqur { width: 140px; } .s-tik { width: 31%; } .s-tik--m { width: 44%; } }
+@media (max-width: 760px) { .s-usta article[data-o="b"] .d-duy { font-size: 12px; letter-spacing: -.02em; padding-left: 8px; } }

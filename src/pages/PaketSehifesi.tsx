@@ -97,7 +97,7 @@ export default function PaketSehifesi({ m }: { m: PaketSehife }) {
           <h2 className="v-h2">Bir pillə aşağı, bir pillə yuxarı</h2>
           <div className="p-qon" data-n={qonsu.length}>{qonsu.map((x) => {
             const f = qiymetler.paket[x.id]! - qiymetler.paket[p.id]!, isare = (n: number) => `${n > 0 ? '+' : '−'}${pul(Math.abs(n))}`
-            return <Link key={x.id} to={x.yol} data-p={x.id}><img src={`/seher/r/${x.fiqur}.webp`} alt="" loading="lazy" /><div><h3>{x.ad}</h3><p className="p-frq"><b>{`${isare(f)} ₼`}</b><span>{`${isare(x.reels - p.reels)} Reels`}</span><span>{`${isare(x.post - p.post)} post`}</span>{x.story !== p.story && <span>{`${isare(x.story - p.story)} story`}</span>}</p><p>{x.soz}</p></div></Link>
+            return <Link key={x.id} to={x.yol} data-p={x.id}><img src={`/seher/f/${x.fiqur}-k.webp`} alt="" loading="lazy" /><div><h3>{x.ad}</h3><p className="p-frq"><b>{`${isare(f)} ₼`}</b><span>{`${isare(x.reels - p.reels)} Reels`}</span><span>{`${isare(x.post - p.post)} post`}</span>{x.story !== p.story && <span>{`${isare(x.story - p.story)} story`}</span>}</p><p>{x.soz}</p></div></Link>
           })}</div>
         </div></section>}
 

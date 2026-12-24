@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import { YeniFooter } from '../components/yeni/Qabiq'
 import { Menyu } from '../components/yeni/Menyu'
 import { Fiqur } from '../components/yeni/Fiqur'
@@ -11,6 +12,8 @@ import { usePageSeo } from '../hooks/usePageSeo'
 // Hazır link: /rey?s=Decoria → şirkət adı əvvəlcədən yazılır.
 export default function ReySehifesi() {
   usePageSeo(REY_SEO)
+  const git = useNavigate()
+  const sondan = !!(useLocation().state as { son?: boolean } | null)?.son
   const [d, setD] = useState({ ad: '', sirket: '', lazim: '', etdik: '', deyisdi: '' })
   const [icaze, setIcaze] = useState(false)
   const [getdi, setGetdi] = useState('')
@@ -27,7 +30,7 @@ export default function ReySehifesi() {
       <Menyu />
       <main>
         <section className="v-sec"><div className="v-wrap r-iki">
-          <div className="r-bas"><h1 className="v-h1">Bizimlə işləmək necə idi?</h1><p className="v-lead">Üç qısa sual, 2 dəqiqə. Yaxşısını da, pisini də açıq yazın.</p><div className="r-f" aria-hidden="true"><Fiqur n="tutuqusu" /></div></div>
+          <div className="r-bas">{sondan && <button type="button" className="r-geri" onClick={() => git(-1)}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>Sayta geri qayıt</button>}<h1 className="v-h1">Bizimlə işləmək necə idi?</h1><p className="v-lead">Üç qısa sual, 2 dəqiqə. Yaxşısını da, pisini də açıq yazın.</p><div className="r-f" aria-hidden="true"><Fiqur n="tutuqusu" /></div></div>
           {getdi
             ? <div className="v-form r-form" role="status"><h2>Bir addım qaldı</h2><p>WhatsApp açıldı, mesajınız hazırdır. Orada göndər düyməsinə basın ki, bizə çatsın.</p><a className="v-btn v-btn--p" href={getdi} target="_blank" rel="noopener">WhatsApp-ı yenidən aç</a><button type="button" className="v-btn v-btn--s" onClick={() => setGetdi('')}>Cavabımı düzəlt</button></div>
             : <form className="v-form r-form" onSubmit={gonder}>

@@ -625,3 +625,14 @@
 .r-form .r-ic { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; font-weight: 500; font-size: 16px; line-height: 1.4; min-height: 44px; cursor: pointer; } .r-form .r-ic input { width: 24px; height: 24px; min-height: 0; margin: 0; accent-color: var(--acc); }
 @media (max-width: 900px) { .r-iki { grid-template-columns: minmax(0, 1fr); gap: 26px; } .r-s .v-sec { padding-top: 40px; } .r-f { height: 170px; margin-top: 16px; } }
 @media (max-width: 480px) { .r-ad { grid-template-columns: 1fr; gap: 20px; } }
+
+/* Səhifənin sonundan rəy səhifəsinə keçid */
+.r-kec { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 95; display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 32px); padding: 16px 16px 16px 24px; border-radius: 20px; background: #fff; color: #17132A; box-shadow: 0 24px 60px -20px rgba(0,0,0,.6); overflow: hidden; animation: r-kec .3s cubic-bezier(.2,.8,.2,1); }
+.r-kec div { display: grid; margin-right: 16px; line-height: 1.35; } .r-kec b { font-size: 18px; } .r-kec span { font-size: 16px; color: #5A5468; }
+.vy .r-kec .v-btn { min-height: 48px; padding: 0 20px; white-space: nowrap; font: inherit; font-size: 16px; font-weight: 700; } .vy .r-kec .v-btn--s { border: 1.5px solid #17132A; }
+.r-kec i { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #5B2EE5; transform-origin: 0 50%; animation: r-vaxt 5s linear forwards; }
+@keyframes r-kec { from { opacity: 0; transform: translate(-50%, 16px); } }
+@keyframes r-vaxt { from { transform: scaleX(0); } }
+.vy .r-geri { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 16px; margin-bottom: 24px; border: 1.5px solid var(--ink); border-radius: 14px; background: transparent; color: var(--ink); font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; } .vy .r-geri:hover { background: var(--ink); color: #fff; }
+@media (max-width: 760px) { .r-kec { left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); transform: none; width: auto; max-width: none; display: grid; grid-template-columns: 1fr 1fr; padding: 16px; animation-name: r-kec-t; } .r-kec div { grid-column: 1 / -1; margin: 0; } .vy .r-kec .v-btn { padding: 0 10px; } }
+@keyframes r-kec-t { from { opacity: 0; transform: translateY(16px); } }

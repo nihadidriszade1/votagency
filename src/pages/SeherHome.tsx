@@ -13,6 +13,7 @@ import { seherQur } from '../lib/seherGL'
 import { Menyu } from '../components/yeni/Menyu'
 import { YeniFooter, YeniFloat, TEL_GOSTER, TEL_URL } from '../components/yeni/Qabiq'
 import { numuneler } from '../data/numuneler'
+import { ReyKecid } from '../components/yeni/ReyKecid'
 import { DIL, ld, t as ter } from '../dil'
 import { SOZ } from '../data/beledciSoz'
 import { usePageSeo } from '../hooks/usePageSeo'
@@ -570,7 +571,7 @@ export default function SeherHome() {
           </div>
         </section>
       </div>
-      <div className="vy s-vy"><YeniFooter ev /><YeniFloat /></div>
+      <div className="vy s-vy"><YeniFooter ev /><YeniFloat /><ReyKecid /></div>
       <div className="s-alt-bar"><a className="s-btn s-btn--p" href="#elaqe" onClick={demoAc}>Pulsuz demo</a><a className="s-btn" href={waLink('Salam, VOT!')} target="_blank" rel="noopener">WhatsApp</a><a className="s-btn" href={TEL_URL}>Zəng</a></div>
       <dialog className="s-dialoq" id="s-demo" aria-labelledby="s-dh" onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
         <div><div className="s-dbas"><h2 id="s-dh">Nömrənizi yazın, sizə zəng edək</h2><form method="dialog"><button>Bağla</button></form></div><MuracietFormu /></div>

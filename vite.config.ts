@@ -25,11 +25,15 @@ const diller = (): Plugin => ({
   },
 })
 
+// Səhifə hazır HTML-lə gəlir: skript əsas şəkil və mətndən sonra yüklənsin
+const skriptSonra = (): Plugin => ({ name: 'vot-skript', enforce: 'post', transformIndexHtml: { order: 'post', handler: (h) => h.replace('<script type="module" crossorigin', '<script type="module" fetchpriority="low" crossorigin') } })
+
 // https://vite.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
   build: { manifest: !isSsrBuild },
   plugins: [
     diller(),
+    skriptSonra(),
     react({ jsxImportSource: 'vot-dil' }),
     tailwindcss(),
   ],

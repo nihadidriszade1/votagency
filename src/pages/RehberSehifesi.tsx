@@ -4,6 +4,7 @@ import { YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
 import { Menyu } from '../components/yeni/Menyu'
 import { waLink } from '../data/vot'
 import { type Rehber } from '../data/rehberler'
+import Bolmeler from '../components/yeni/Bolmeler'
 import ResmiElaqe from '../components/yeni/ResmiElaqe'
 import { DIL, ld } from '../dil'
 import { usePageSeo, SITE_URL } from '../hooks/usePageSeo'
@@ -28,9 +29,10 @@ function schema(r: Rehber) {
       mainEntityOfPage: url,
       inLanguage: 'az',
       image: `${SITE_URL}/og-seher.jpg`,
-      datePublished: '2026-12-23',
+      datePublished: r.derc ?? '2026-12-23',
       dateModified: r.tarix,
       author: { '@type': 'Organization', '@id': `${SITE_URL}/#agency`, name: 'VOT Agency', url: `${SITE_URL}/` },
+      ...(r.menbeler ? { citation: r.menbeler.map((m) => m.url) } : {}),
       publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#agency`, name: 'VOT Agency' },
     },
     {
@@ -83,35 +85,14 @@ export default function RehberSehifesi({ r }: { r: Rehber }) {
 
           <div className="v-sec">
             <div className="v-wrap v-rmetn">
-              {r.bolmeler.map((b) => (
-                <section key={b.h}>
-                  <h2>{b.h}</h2>
-                  {b.p?.map((p) => <p key={p}>{p}</p>)}
-                  {b.siyahi && (
-                    <ul className="v-rsiyahi">
-                      {b.siyahi.map((s) => <li key={s.b}><h3>{s.b}</h3><p>{s.t}</p></li>)}
-                    </ul>
-                  )}
-                  {b.cedvel && (
-                    <div className="v-rcedvel" role="region" aria-label={b.h} tabIndex={0}>
-                      <table>
-                        <thead><tr>{b.cedvel.bas.map((x, i) => (x ? <th key={i} scope="col">{x}</th> : <td key={i} />))}</tr></thead>
-                        <tbody>
-                          {b.cedvel.setir.map((s) => (
-                            <tr key={s[0]}>{s.map((x, i) => (i === 0 ? <th key={i} scope="row">{x}</th> : <td key={i}>{x}</td>))}</tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                </section>
-              ))}
+              <Bolmeler b={r.bolmeler} />
               <section>
                 <h2>Tez-tez verilən suallar</h2>
                 <div className="v-rfaq">
                   {r.faq.map((f) => <div key={f.s}><h3>{f.s}</h3><p>{f.c}</p></div>)}
                 </div>
               </section>
+              {r.menbeler && <section><h2>Mənbələr</h2><ul className="v-rmenbe">{r.menbeler.map((m) => <li key={m.url}><a className="v-link" href={m.url} target="_blank" rel="noopener">{m.ad}</a></li>)}</ul></section>}
             </div>
           </div>
         </article>

@@ -51,7 +51,7 @@ export function YeniFooter({ ev = false }: { ev?: boolean }) {
           <h3 style={{ marginTop: 20 }}>Məsləhətlər</h3>
           <Link to="/gorduyumuz-isler">Gördüyümüz işlər</Link>
           <Link to="/meslehetler">Bütün məsləhətlər</Link>
-          {REHBER_MENYU.map((r) => <Link key={r.slug} to={`/${r.slug}`}>{r.ad}</Link>)}
+          {REHBER_MENYU.slice(-5).map((r) => <Link key={r.slug} to={`/${r.slug}`}>{r.ad}</Link>)}
         </nav>
         <div className="v-fcon">
           <h3>Əlaqə</h3>
@@ -88,7 +88,7 @@ export function YeniFloat() {
 const PERS: Record<string, string> = {
   'smm-xidmeti': 'tovuz', 'video-cekilis': 'pisik', 'reklam-xidmeti': 'tulku', 'seo-xidmeti': 'it', 'veb-sayt-hazirlanmasi': 'qunduz', 'tanitim-videosu': 'pisik', 'crm-sistemi': 'crm', 'ai-avtomatlasdirma': 'ai',
   'erp-sistemi': 'erp', 'anbar-proqrami': 'anbar', 'qr-menyu': 'aspaz', 'restoran-ucun-proqram': 'aspaz', 'otel-ucun-proqram': 'otel', 'klinika-ucun-crm': 'hekim', 'tedris-merkezi-ucun-proqram': 'muellim', 'zavod-ucun-erp': 'muhendis',
-  'reqemsal-agentlik': 'ahtapot', 'onlayn-magaza-hazirlanmasi': 'magaza', 'rezervasiya-sistemi': 'novbe', 'muhasibatliq-proqrami': 'muhasib', 'meslehetler': 'tutuqusu', 'bakida-smm-agentliyi-nece-secilir': 'tovuz', 'biznese-crm-lazimdirmi': 'crm', 'biznesi-reqemsallasdirmaq': 'sistem', 'crm-erp-anbar-ferqi': 'erp', 'whatsapp-instagram-catbot-nece-qurulur': 'tutuqusu', 'gorduyumuz-isler': 'buqelemun',
+  'reqemsal-agentlik': 'ahtapot', 'onlayn-magaza-hazirlanmasi': 'magaza', 'rezervasiya-sistemi': 'novbe', 'muhasibatliq-proqrami': 'muhasib', 'meslehetler': 'tutuqusu', 'bakida-smm-agentliyi-nece-secilir': 'tovuz', 'biznese-crm-lazimdirmi': 'crm', 'biznesi-reqemsallasdirmaq': 'sistem', 'crm-erp-anbar-ferqi': 'erp', 'whatsapp-instagram-catbot-nece-qurulur': 'tutuqusu', 'veb-sayt-qiymeti-neden-asilidir': 'qunduz', 'whatsapp-business-tetbiqi-yoxsa-api': 'catbot', 'onlayn-magazaya-odenis-sistemi': 'magaza', 'restoranda-qr-sifaris-ve-odenis': 'aspaz', 'chatgpt-ve-google-ai-cavablarinda-cixmaq': 'b2a', 'gorduyumuz-isler': 'buqelemun',
 }
 export function Personaj({ slug }: { slug: string }) {
   return PERS[slug] ? <div className="v-pers" data-fiqur aria-hidden="true"><Fiqur n={PERS[slug]} /></div> : null

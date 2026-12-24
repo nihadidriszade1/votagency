@@ -215,6 +215,7 @@ for (const s of SEHIFELER) {
   }
   // Cloudflare e-poçtu botlardan gizlətməsin; hazır səhifədə ehtiyat <noscript> mətni lazım deyil
   html = html.replace(/<a [^>]*href="mailto:[^"]*"[^>]*>.*?<\/a>/g, '<!--email_off-->$&<!--/email_off-->').replace(/\s*<noscript>[\s\S]*?<\/noscript>/, '')
+  if (s.url.startsWith('/demo/')) html = html.replace(/>([^<>]*[\w.]+@[\w-]+\.[a-z]+[^<>]*)<(?!\/a>|\/script>)/g, '><!--email_off-->$1<!--/email_off--><')
   const fayl = s.url === '/' ? path.join(dist, 'index.html') : path.join(dist, s.url, 'index.html')
   fs.mkdirSync(path.dirname(fayl), { recursive: true })
   fs.writeFileSync(fayl, html)

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { YeniFooter, YeniFloat, Personaj } from '../components/yeni/Qabiq'
 import { Menyu } from '../components/yeni/Menyu'
+import { videoTeqleri } from '../data/videoTeq'
 import { butunIsler, sistemler, saheler, waLink } from '../data/vot'
 import SmmPaketler, { PAKET_GORUNUR, paketTeklif } from '../components/yeni/SmmPaketler'
 import { AiBolme } from '../components/yeni/AiBolme'
@@ -54,6 +55,7 @@ function schema(x: SeoXidmet) {
         { '@type': 'ListItem', position: 2, name: x.ad, item: url },
       ],
     },
+    ...(x.slug === 'video-cekilis' ? videoTeqleri(SITE_URL) : []),
   ]
 }
 

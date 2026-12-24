@@ -29,6 +29,11 @@ export const REHBER_MENYU = [
   { slug: 'bakida-smm-agentliyi-nece-secilir', ad: 'SMM agentliyi seçmək' },
   { slug: 'biznese-crm-lazimdirmi', ad: 'Biznesə CRM lazımdırmı?' },
   { slug: 'whatsapp-instagram-catbot-nece-qurulur', ad: 'WhatsApp və Instagram çatbotu' },
+  { slug: 'veb-sayt-qiymeti-neden-asilidir', ad: 'Veb-sayt qiyməti' },
+  { slug: 'whatsapp-business-tetbiqi-yoxsa-api', ad: 'WhatsApp tətbiqi, yoxsa API?' },
+  { slug: 'onlayn-magazaya-odenis-sistemi', ad: 'Onlayn ödəniş qoşmaq' },
+  { slug: 'restoranda-qr-sifaris-ve-odenis', ad: 'Restoranda QR sifariş' },
+  { slug: 'chatgpt-ve-google-ai-cavablarinda-cixmaq', ad: 'ChatGPT və Google AI-də çıxmaq' },
 ]
 
 // Azərbaycanca səhifə → rusca qarşılığı (hreflang və dil düyməsi)

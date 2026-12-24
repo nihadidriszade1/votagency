@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent as ReactMouse, ReactNode } from 'react'
 import { Link } from 'react-router'
 import '../seher.css'
@@ -57,7 +57,7 @@ const ara = (p: number, a: number, b: number) => yum(clamp((p - a) / (b - a)))
 function Seher({ gunduz = false, usaq }: { gunduz?: boolean; usaq?: ReactNode }) {
   return (
     <>
-      <picture><source media="(max-width: 760px)" type="image/avif" srcSet="/seher/gece-m.avif" /><source media="(max-width: 760px)" srcSet={S('gece-m')} /><source type="image/avif" srcSet="/seher/gece.avif" /><img className="s-ada-g" src={S('gece')} alt="VOT şəhəri: bənövşəyi Vizual, firuzəyi Optimizasiya və narıncı Targetinq rayonları" width="3000" height="1688" fetchPriority={gunduz ? 'auto' : 'high'} loading={gunduz ? 'lazy' : 'eager'} /></picture>
+      <picture><source media="(max-width: 760px)" type="image/avif" srcSet="/seher/gece-t.avif" /><source media="(max-width: 760px)" srcSet={S('gece-m')} /><source type="image/avif" srcSet="/seher/gece.avif" /><img className="s-ada-g" src={S('gece')} alt="VOT şəhəri: bənövşəyi Vizual, firuzəyi Optimizasiya və narıncı Targetinq rayonları" width="3000" height="1688" fetchPriority={gunduz ? 'auto' : 'high'} loading={gunduz ? 'lazy' : 'eager'} /></picture>
       {gunduz && <picture><source media="(max-width: 760px)" srcSet={S('gunduz-m')} /><img className="s-ada-d" src={S('gunduz')} alt="" width="3000" height="1688" loading="lazy" /></picture>}
       {usaq}
     </>
@@ -516,41 +516,42 @@ export default function SeherHome() {
         <div className="s-lent" aria-hidden="true"><div>{[...mus, ...mus].map((m, i) => <span key={i}>{m}</span>)}</div></div>
       </section>
 
-      <section className="a-sec" id="ai-sistemler" aria-labelledby="a-h"><div className="s-en">
+      {/* Suspense sərhədləri: brauzer səhifəni bir dəfəyə yox, hissə-hissə canlandırır (telefon donmur) */}
+      <Suspense><section className="a-sec" id="ai-sistemler" aria-labelledby="a-h"><div className="s-en">
         <div className="s-bolme-bas"><h2 id="a-h">Restoranda və klinikada təkrar işi AI görsün.</h2><div><p>Sifariş mətbəxə, analiz cavabı pasiyentə özü çatır. Sistemə toxunun, özünüz sınayın.</p></div></div>
         <AiBolme />
-      </div></section>
+      </div></section></Suspense>
 
       <section className="s-bolme s-r0" id="xidmetler">
         <Yol i={0} />
         <div className="s-en">
-          <Ustalar />
-          <Hekayeler />
-          <Kino />
+          <Suspense><Ustalar /></Suspense>
+          <Suspense><Hekayeler /></Suspense>
+          <Suspense><Kino /></Suspense>
         </div>
       </section>
 
       <section className="s-bolme s-r1" id="optimizasiya">
         <Yol i={1} />
         <div className="s-en">
-          <Sistemler />
-          <Saytlar />
+          <Suspense><Sistemler /></Suspense>
+          <Suspense><Saytlar /></Suspense>
         </div>
       </section>
 
       <section className="s-bolme s-r2" id="targetinq">
         <Yol i={2} />
         <div className="s-en">
-          <Saheler />
+          <Suspense><Saheler /></Suspense>
         </div>
       </section>
 
-      <Qiymetler />
-      <Beledci />
-      <Seherdir />
+      <Suspense><Qiymetler /></Suspense>
+      <Suspense><Beledci /></Suspense>
+      <Suspense><Seherdir /></Suspense>
 
       <div className="s-gunduz">
-        <Komanda />
+        <Suspense><Komanda /></Suspense>
         <section className="s-faq" id="faq">
           <div className="s-en">
             <h2>Tez-tez verilən suallar</h2>

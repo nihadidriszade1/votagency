@@ -9,9 +9,9 @@ import { usePageSeo } from '../hooks/usePageSeo'
 const bolmeler: [string, string][] = [
   ['Hansı məlumatı alırıq?', 'Formu dolduranda yazdığınız adı, telefon nömrəsini və seçdiyiniz xidmətləri. Başqa şəxsi məlumat istəmirik.'],
   ['Nə üçün?', 'Yalnız sizə zəng etmək və ya yazmaq, sualınıza cavab vermək və demo görüşünü təyin etmək üçün.'],
-  ['Kim görür?', 'Müraciəti VOT Agency komandası görür. O bizə Telegram və ya WhatsApp vasitəsilə çatır, sayt isə Vercel serverlərində yerləşir. Məlumatınızı satmırıq və reklam üçün başqasına vermirik.'],
+  ['Kim görür?', 'Müraciəti VOT Agency komandası görür. O, komandamızın daxili sistemində (Supabase serveri) saxlanır və bizə Telegram və ya WhatsApp vasitəsilə çatır, sayt isə Vercel serverlərində yerləşir. Məlumatınızı satmırıq və reklam üçün başqasına vermirik.'],
   ['Brauzerinizdə nə saxlanır?', 'Göndərdiyiniz müraciətin surəti öz brauzerinizin yaddaşında qala bilər. Brauzerin sayt məlumatlarını siləndə o da silinir.'],
-  ['Statistika', 'Saytın neçə dəfə açıldığını saymaq üçün Vercel-in ümumi statistikasından istifadə edirik. O, kukisiz işləyir və sizin kim olduğunuzu göstərmir.'],
+  ['Statistika', 'Sayta neçə nəfərin baxdığını, haradan gəldiyini və hansı səhifənin açıldığını sayırıq: Vercel-in ümumi statistikası və öz sayğacımızla. İkisi də kukisiz işləyir, IP ünvanınız saxlanmır və kim olduğunuz görünmür. Haradan gəldiyinizi göstərən qısa qeyd isə brauzerinizdə yalnız tab bağlanana qədər qalır.'],
 ]
 
 export default function MexfilikSehifesi() {

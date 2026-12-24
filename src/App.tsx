@@ -6,6 +6,7 @@ import Home from './pages/SeherHome'
 import { IZAH_YOLLARI, PAKET_YOLLARI, XIDMET_YOLLARI, REHBER_MENYU, RU_CUT } from './data/yollar'
 import { DIL } from './dil'
 import { useKartIsigi } from './hooks/useKartIsigi'
+import { basmaSay, say } from './lib/sayt'
 
 export interface DemoComponentMap {
   Daxili: ComponentType
@@ -66,6 +67,13 @@ function AppShell({ demos }: { demos: DemoComponentMap }) {
   const isAdminRoute = location.pathname.startsWith('/admin')
 
   useKartIsigi()
+
+  // Gündəlik giriş sayğacı: hər səhifə baxışı, WhatsApp və zəng düymələri
+  useEffect(() => { say() }, [yol])
+  useEffect(() => {
+    document.addEventListener('click', basmaSay, true)
+    return () => document.removeEventListener('click', basmaSay, true)
+  }, [])
 
   // Geist yalnız demolara lazımdır; ana səhifə onu yükləmir
   const geist = !YENI_DIZAYN.has(yol)

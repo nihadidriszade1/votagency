@@ -487,7 +487,7 @@ function Seherdir() {
 }
 
 const inisial = (n: string) => ter(n).split(' ').map((p) => p[0]).slice(0, 2).join('')
-const FOTO: Record<string, string> = { 'Tamerlan Nəsrullayev': '/komanda/tamerlan-resmi.webp', 'Rafiq Safarov': '/komanda/rafiq-resmi.webp', 'Nihat İdriszadə': '/komanda/nihat-resmi.webp' }
+const FOTO: Record<string, string> = { 'Tamerlan Nəsrullayev': '/komanda/tamerlan-kostyum.webp', 'Rafiq Safarov': '/komanda/rafiq-resmi.webp', 'Nihat İdriszadə': '/komanda/nihat-resmi.webp' }
 
 export default function SeherHome() {
   const { data } = useSiteData()

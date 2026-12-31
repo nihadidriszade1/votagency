@@ -2,6 +2,8 @@ import { Link } from 'react-router'
 import { REHBER_MENYU } from '../../data/yollar'
 import { saheler, xidmetler, waLink, TELEFON, EMAIL, INSTAGRAM, LINKEDIN, TIKTOK, UNVAN, IS_SAATI } from '../../data/vot'
 
+// Komanda və tələbələrin giriş səhifəsi: dərslər yalnız girişdən sonra açılır
+const DERSLER = 'https://vot-komanda.vizit-api.workers.dev/#/train'
 export const TEL_GOSTER = '070 544 80 01'
 export const TEL_URL = `tel:+994${TELEFON.slice(1)}`
 import { Fiqur } from './Fiqur'
@@ -35,6 +37,7 @@ export function YeniFooter({ ev = false }: { ev?: boolean }) {
           <h3>Keçidlər</h3>
           <a href={k('#xidmetler')}>Xidmətlər</a><a href={k('#sistemler')}>Sistemlər və demolar</a><a href={k('#saheler')}>Sahələr</a>
           <a href={k('#isler')}>SMM işləri</a><a href={k('#komanda')}>Komanda</a><a href={k('#faq')}>Suallar (FAQ)</a><a href={k('#elaqe')}>Əlaqə</a>
+          <a href={DERSLER} target="_blank" rel="nofollow noopener">Dərslərimiz</a>
           <h3 style={{ marginTop: 20 }}>Sahələr</h3>
           {saheler.filter((x) => x.sehife).map((x) => <Link key={x.sehife} to={x.sehife!}>{x.ad}</Link>)}
         </nav>
